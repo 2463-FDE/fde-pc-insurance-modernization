@@ -62,7 +62,7 @@ Key files: `tests/conftest.py`, `tests/test_business_journey.py`, `tests/test_se
 
 The Python manifest locks runtime intent. The engineering-evidence schema supports a file-only, domain-light handoff to the team payments project without introducing a live dependency.
 
-Key files: `pyproject.toml`, `handoff/engineering-evidence-v1.schema.json`, and `handoff/example-engineering-evidence.json`.
+Key files: `pyproject.toml`, `handoff/engineering-evidence-v1.schema.json`, `handoff/example-engineering-evidence.json`, and `handoff/payments-insurance-evidence.json`.
 
 ### 8. Documentation and decisions
 
@@ -119,7 +119,7 @@ Core navigation and forms work through ordinary server requests. `app/static/js/
 | UI | `app/templates/`, `app/static/` | Accessible workbench and progressive enhancement |
 | Learning | `app/modernization/`, `training/` | Extension contracts, baselines, requests, evaluations |
 | Validation | `tests/`, `scripts/render_hallmark_snapshots.py`, `docs/validation/browser-matrix.md` | Executable behavior, composed-page lint, and contained browser evidence |
-| Handoff | `handoff/`, `docs/handoff.md` | File-only engineering evidence exchange |
+| Handoff | `handoff/`, `docs/handoff.md` | Producer evidence truth and the explicit payments-compatible projection |
 
 ## Complexity hotspots
 

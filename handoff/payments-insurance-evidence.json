@@ -1,0 +1,116 @@
+{
+  "contractVersion": "1.0",
+  "sourceProject": "fde-pc-insurance-modernization",
+  "exportedAt": "2026-10-30T05:24:00Z",
+  "syntheticOnly": true,
+  "compatibilityStatus": "example-only-not-tested",
+  "decisions": [
+    {
+      "id": "ADR-0001",
+      "title": "Start with one modular FastAPI application",
+      "status": "accepted",
+      "summary": "Keep one local modular application until lifecycle, scaling, authority, or data-ownership evidence justifies extraction."
+    },
+    {
+      "id": "ADR-0002",
+      "title": "Keep claim decisions outside model authority",
+      "status": "accepted",
+      "summary": "Keep final state changes behind explicit human permission and server enforcement while automation remains advisory."
+    }
+  ],
+  "evaluationBaselines": [
+    {
+      "name": "Deterministic fallback disclosure",
+      "metric": "Fallback identity and zero estimated model cost are explicit",
+      "fixture": "tests/test_modernization_baseline.py::test_deterministic_gateway_discloses_fallback_and_zero_cost",
+      "result": true,
+      "limitations": "This proves a local extractive fallback contract, not model quality or provider integration."
+    },
+    {
+      "name": "Scoped keyword retrieval",
+      "metric": "Exact-term retrieval stays inside the requested synthetic record scope",
+      "fixture": "tests/test_modernization_baseline.py::test_keyword_retrieval_is_claim_scoped",
+      "result": true,
+      "limitations": "Keyword overlap is not semantic retrieval and intentionally misses the documented paraphrase case."
+    },
+    {
+      "name": "Server authority boundary",
+      "metric": "A direct forbidden mutation is rejected independently of interface visibility",
+      "fixture": "tests/test_security.py::test_server_rejects_forbidden_mutation_even_when_called_directly",
+      "result": true,
+      "limitations": "The local role picker is a synthetic teaching boundary, not production identity."
+    },
+    {
+      "name": "Contained browser acceptance",
+      "metric": "Responsive, keyboard, reduced-motion, no-JavaScript, permission, and native-zoom checks",
+      "fixture": "docs/validation/browser-matrix.md",
+      "result": "passed in source project",
+      "limitations": "The consumer must rerun its own checks; this is not payments-project acceptance evidence."
+    }
+  ],
+  "graphPatterns": [
+    {
+      "name": "Human authority gate",
+      "purpose": "Prevent advisory automation from owning consequential state changes.",
+      "portablePattern": "Enforce permission in the server adapter, enforce lifecycle invariants in the service, and append an audit record in the same transaction.",
+      "insuranceSpecificFieldsExcluded": [
+        "policy_number",
+        "claim_number",
+        "coverage_snapshot"
+      ]
+    },
+    {
+      "name": "Append-only engineering evidence",
+      "purpose": "Preserve prior meaning while recording review outcomes and operational changes.",
+      "portablePattern": "Append immutable evidence and event entries rather than overwriting submitted material; link each accepted mutation to actor and timestamp evidence.",
+      "insuranceSpecificFieldsExcluded": [
+        "evidence_number",
+        "loss_description",
+        "coverage_fields"
+      ]
+    },
+    {
+      "name": "Bounded relationship export",
+      "purpose": "Explore relationship modeling without coupling the consumer to the source database.",
+      "portablePattern": "Export typed nodes and edges from a read-only repository boundary, label the local substitute honestly, and keep mutation tools out of the graph adapter.",
+      "insuranceSpecificFieldsExcluded": [
+        "holder_name",
+        "policy_id",
+        "claim_id",
+        "evidence_id"
+      ]
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "handoff/example-engineering-evidence.json",
+      "sha256": "6a90903c2c2dec8832c04cf542a7da84868d85b686abb1a173236faabf9e7b93",
+      "description": "The richer producer-owned engineering-evidence/v1 manifest from which this consumer projection is derived."
+    },
+    {
+      "path": "docs/adr/0001-modular-monolith.md",
+      "sha256": "f726ac390900e3e567d9a2e43ec10626d76a16c8e16156841ce6dc0616716219",
+      "description": "Source decision for the modular application boundary."
+    },
+    {
+      "path": "docs/adr/0002-human-authority.md",
+      "sha256": "b350b85b6a54ea86ecee051dc5a2784f86a8d2960ad29fdef3624a55ac7cbbf5",
+      "description": "Source decision for human and server authority."
+    },
+    {
+      "path": "tests/test_modernization_baseline.py",
+      "sha256": "9d638659b3c7631a42f0543c2fea3009d666940806a78a289fd64e6a0ea6fc96",
+      "description": "Executable local evidence for fallback, retrieval, and relationship-export boundaries."
+    },
+    {
+      "path": "tests/test_security.py",
+      "sha256": "26ac97384a9fc2e343df0e4779d18747c700e00c19e2358dbddb13fe42540c0b",
+      "description": "Executable local evidence for permission, CSRF, escaping, and response controls."
+    },
+    {
+      "path": "docs/validation/browser-matrix.md",
+      "sha256": "b84dea46b7c953503440d209c68ee12cdd1a21d34b56eb995ce59f2d0e6f7ece",
+      "description": "Contained source-project browser evidence and its explicit scope."
+    }
+  ]
+}

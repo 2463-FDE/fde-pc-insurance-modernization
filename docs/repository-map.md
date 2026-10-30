@@ -15,7 +15,7 @@
 │   ├── repositories.py  # Joined reads and transactional write facade
 │   └── seed.py          # Deterministic synthetic state
 ├── docs/                # Architecture, security, curriculum, ADRs, validation
-├── handoff/             # File-only engineering-evidence schema and example
+├── handoff/             # Producer evidence contract plus payments-compatible projection
 ├── scripts/             # Reset, scenario, docs, and composed-page checks
 ├── tests/               # Journey, security, fixture, page, seam, handoff tests
 ├── training/            # Change requests, delayed threads, retrieval cases
@@ -50,5 +50,6 @@ Templates and static assets depend on route-provided view models. They do not ca
 | Change a page | relevant route | template, CSS, page/security tests |
 | Work a learner request | `training/change_requests.json` | `app/modernization/`, teaching debt |
 | Inspect security | `docs/roles-and-security.md` | `app/auth.py`, route mutation, security tests |
+| Validate the team handoff | `docs/handoff.md` | producer manifest, payments projection, handoff tests |
 | Reset a scenario | `scripts/reset_db.py` | `app/seed.py` |
 | Refresh architecture evidence | `AGENTS.md` | `.ua/`, `.archify/`, onboarding guide |

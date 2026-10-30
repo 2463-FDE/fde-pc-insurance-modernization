@@ -12,10 +12,21 @@ The team project can consume one small engineering-evidence fixture from this re
 
 The fixture is deliberately domain-light so a payments team can inherit evidence practices without inheriting insurance customer semantics.
 
+## Payments-compatible projection
+
+`handoff/payments-insurance-evidence.json` is the smallest consumer-specific projection of the producer manifest. It matches the payments repository's committed `insurance-evidence.schema.json` contract exactly:
+
+- `contractVersion`: `1.0`
+- `sourceProject`: `fde-pc-insurance-modernization`
+- `compatibilityStatus`: `example-only-not-tested`
+- decision titles, evaluation baselines, portable graph patterns, and SHA-256-bound source evidence
+
+The projection preserves `handoff/example-engineering-evidence.json` as the richer producer truth. `example-only-not-tested` means the source project validated the shape locally; it does not claim that the payments owner accepted it.
+
 ## Consumer behavior
 
-The team repository may validate the payload against its copied schema and convert entries into its own ADR/evidence backlog. It should preserve `source_project`, schema version, decision IDs, evidence kinds, and limitation text. It must not call Loss Desk, assume the local SQLite file exists, or treat a passing solo-project command as evidence for the payments project.
+The team repository may independently validate `handoff/payments-insurance-evidence.json` and convert entries into its own ADR/evidence backlog. It should preserve the source project, contract version, decision IDs, compatibility status, limitations, and evidence digests. It must not call Loss Desk, assume the local SQLite file exists, or treat a passing solo-project command as evidence for the payments project.
 
-## Alignment prerequisite
+## Alignment status
 
-No compatibility prerequisite blocks independent work. The only final coordination item is the schema version string: both projects should reference `engineering-evidence/v1` if the payments starter chooses to consume this fixture. A future schema change must be additive or use a new version.
+The producer manifest remains `engineering-evidence/v1`. The committed payments projection matches the consumer's existing `contractVersion: 1.0` shape rather than replacing either contract. Any acceptance or change to `compatibilityStatus` belongs to the payments owner after its own validation.
