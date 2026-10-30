@@ -19,8 +19,8 @@
       "Uvicorn"
     ],
     "description": "Synthetic local P&C policy, claim, and evidence brownfield for Weeks 1-5. It implements a synthetic local policy, claim, and evidence journey with bounded Weeks 1-5 modernization seams.",
-    "analyzedAt": "2026-10-30T05:21:44.849399Z",
-    "gitCommitHash": "1597eed16b9c507d2bf37ce2ee1472ef82843744"
+    "analyzedAt": "2026-10-30T05:23:49.210027Z",
+    "gitCommitHash": "c6073716343f22274917c8fce407c181db405717"
   },
   "nodes": [
     {
@@ -1994,7 +1994,7 @@
       "type": "document",
       "name": "handoff.md",
       "filePath": "docs/handoff.md",
-      "summary": "Defines the file-only engineering-evidence handoff that the team payments project can consume without a live dependency.",
+      "summary": "Defines the richer producer evidence contract and the exact contractVersion 1.0 payments-compatible projection without claiming consumer acceptance.",
       "tags": [
         "documentation",
         "onboarding",
@@ -2020,7 +2020,7 @@
       "type": "document",
       "name": "repository-map.md",
       "filePath": "docs/repository-map.md",
-      "summary": "Documentation for repository map in the Loss Desk starter.",
+      "summary": "Maps runtime, workflow, validation, learning artifacts, and the explicit producer-to-payments handoff path.",
       "tags": [
         "documentation",
         "onboarding",
@@ -2440,8 +2440,8 @@
       "name": "test_engineering_evidence_example_validates_and_contains_no_records",
       "filePath": "tests/test_handoff.py",
       "lineRange": [
-        11,
-        18
+        12,
+        19
       ],
       "summary": "Executable test that proves engineering evidence example validates and contains no records.",
       "tags": [
@@ -2457,8 +2457,8 @@
       "name": "test_handoff_is_file_only_and_domain_light",
       "filePath": "tests/test_handoff.py",
       "lineRange": [
-        21,
-        25
+        50,
+        54
       ],
       "summary": "Executable test that proves handoff is file only and domain light.",
       "tags": [
@@ -2504,6 +2504,36 @@
         40
       ],
       "summary": "Executable test that proves the evidence form remains available without JavaScript.",
+      "tags": [
+        "test",
+        "executable-evidence",
+        "behavior"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:handoff/payments-insurance-evidence.json",
+      "type": "config",
+      "name": "payments-insurance-evidence.json",
+      "filePath": "handoff/payments-insurance-evidence.json",
+      "summary": "Consumer-specific synthetic projection of the richer producer manifest, matching the payments insurance-evidence contractVersion 1.0 shape with source-bound SHA-256 evidence.",
+      "tags": [
+        "handoff",
+        "schema",
+        "cross-project"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_handoff.py:test_payments_projection_matches_consumer_shape_and_source_evidence",
+      "type": "function",
+      "name": "test_payments_projection_matches_consumer_shape_and_source_evidence",
+      "filePath": "tests/test_handoff.py",
+      "lineRange": [
+        22,
+        47
+      ],
+      "summary": "Executable test that proves the payments projection shape and every committed source-evidence digest.",
       "tags": [
         "test",
         "executable-evidence",
@@ -4276,6 +4306,27 @@
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_handoff.py",
+      "target": "function:tests/test_handoff.py:test_payments_projection_matches_consumer_shape_and_source_evidence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/handoff.md",
+      "target": "config:handoff/payments-insurance-evidence.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:handoff/payments-insurance-evidence.json",
+      "target": "config:handoff/example-engineering-evidence.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.7
     }
   ],
   "layers": [
@@ -4401,7 +4452,8 @@
         "function:tests/test_business_journey.py:test_complete_claim_evidence_and_decision_journey",
         "function:tests/test_security.py:test_server_rejects_forbidden_mutation_even_when_called_directly",
         "function:tests/test_handoff.py:test_engineering_evidence_example_validates_and_contains_no_records",
-        "function:tests/test_pages.py:test_evidence_form_remains_available_without_javascript"
+        "function:tests/test_pages.py:test_evidence_form_remains_available_without_javascript",
+        "function:tests/test_handoff.py:test_payments_projection_matches_consumer_shape_and_source_evidence"
       ]
     },
     {
@@ -4411,7 +4463,8 @@
       "nodeIds": [
         "config:pyproject.toml",
         "config:handoff/engineering-evidence-v1.schema.json",
-        "config:handoff/example-engineering-evidence.json"
+        "config:handoff/example-engineering-evidence.json",
+        "config:handoff/payments-insurance-evidence.json"
       ],
       "supportingNodeIds": []
     },
@@ -4545,7 +4598,8 @@
         "document:docs/validation/browser-matrix.md",
         "document:docs/visualizations/README.md",
         "config:handoff/engineering-evidence-v1.schema.json",
-        "document:docs/teaching-debt.md"
+        "document:docs/teaching-debt.md",
+        "config:handoff/payments-insurance-evidence.json"
       ]
     }
   ]

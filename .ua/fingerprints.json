@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "1597eed16b9c507d2bf37ce2ee1472ef82843744",
-  "generatedAt": "2026-10-30T05:21:45.058Z",
+  "gitCommitHash": "c6073716343f22274917c8fce407c181db405717",
+  "generatedAt": "2026-10-30T05:23:49.385Z",
   "files": {
     "AGENTS.md": {
       "filePath": "AGENTS.md",
@@ -1568,7 +1568,7 @@
     },
     "docs/UA_ONBOARDING.md": {
       "filePath": "docs/UA_ONBOARDING.md",
-      "contentHash": "b201e0eff7d1d2a063351c44f43a47fceba30c07adadf93b96d0bb6d21fab5a8",
+      "contentHash": "45171e9374a6e97aaffd50dbb2607707e311460c98c070147878b76c764bbdad",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1628,12 +1628,12 @@
     },
     "docs/handoff.md": {
       "filePath": "docs/handoff.md",
-      "contentHash": "861fc6de5e1ff33bb55b4ba6bcb60425b2880a3c028873597be4bd7706869441",
+      "contentHash": "2f398f554ede106d26a6bbe89883d775eb42614573fc52d7dc9f86d39efe3586",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 22,
+      "totalLines": 33,
       "hasStructuralAnalysis": false
     },
     "docs/product-direction.md": {
@@ -1648,12 +1648,12 @@
     },
     "docs/repository-map.md": {
       "filePath": "docs/repository-map.md",
-      "contentHash": "d851d00440d9de2fdee550f8bb00eb4fda970fa028222feb78dcf44e615108c3",
+      "contentHash": "0dce33e1481c470a6e90634e05b3bf7b690f69c5fc85a2ca655c730c451e221a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 55,
+      "totalLines": 56,
       "hasStructuralAnalysis": false
     },
     "docs/roles-and-security.md": {
@@ -1754,6 +1754,16 @@
       "imports": [],
       "exports": [],
       "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "handoff/payments-insurance-evidence.json": {
+      "filePath": "handoff/payments-insurance-evidence.json",
+      "contentHash": "13bcbb84bad51be2f2b5cbd21b99c8af37432b14498df81134595f2a06de1ded",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 117,
       "hasStructuralAnalysis": false
     },
     "pyproject.toml": {
@@ -2162,13 +2172,19 @@
     },
     "tests/test_handoff.py": {
       "filePath": "tests/test_handoff.py",
-      "contentHash": "10112a3569b7b610fa61e1471c6b4360223d720737c4b7dc9d9bf125aaf87ac3",
+      "contentHash": "83d1c7d36b9c7b1f13addfccc1c113711fc6ade6a68541d6efb11a80f598616a",
       "functions": [
         {
           "name": "test_engineering_evidence_example_validates_and_contains_no_records",
           "params": [],
           "exported": true,
           "lineCount": 8
+        },
+        {
+          "name": "test_payments_projection_matches_consumer_shape_and_source_evidence",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
         },
         {
           "name": "test_handoff_is_file_only_and_domain_light",
@@ -2179,6 +2195,12 @@
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
         {
           "source": "json",
           "specifiers": [
@@ -2200,9 +2222,10 @@
       ],
       "exports": [
         "test_engineering_evidence_example_validates_and_contains_no_records",
+        "test_payments_projection_matches_consumer_shape_and_source_evidence",
         "test_handoff_is_file_only_and_domain_light"
       ],
-      "totalLines": 26,
+      "totalLines": 55,
       "hasStructuralAnalysis": true
     },
     "tests/test_modernization_baseline.py": {
