@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><h1>System evidence</h1><p>Inspect the local seams and audit trail before changing architecture.</p></header>
+<section class="system-split">
+  <div>
+    <h2>Deterministic modernization seams</h2>
+    <p>The starter runs a local rules gateway and keyword retriever. No model, vector store, agent runtime, orchestration engine, or graph database is active.</p>
+    <div class="tool-register">
+      {% for tool in tool_specs %}
+      <article><h3>{{ tool.name }}</h3><p>{{ tool.description }}</p><dl><div><dt>Permission</dt><dd>{{ tool.permission }}</dd></div><div><dt>Input</dt><dd><code>{{ tool.input_schema.properties.keys()|join(', ') }}</code></dd></div></dl></article>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2>Inherited limits</h2>
+    <ul class="constraint-list"><li>SQLite serializes local writes and does not model production PostgreSQL behavior.</li><li>The policy mirror is synthetic and refreshes only when the seed changes.</li><li>Evidence is plain text; no PDF parser or document store is present.</li><li>The relationship endpoint exports JSON from relational records. It does not execute Cypher or Neo4j.</li><li>All provider, cloud, model, and email paths are documentation-only.</li></ul>
+  </div>
+</section>
+<section class="audit-section" aria-labelledby="audit-title">
+  <h2 id="audit-title">Recent audit records</h2>
+  {% if audit %}
+  <div class="ledger-table-wrap"><table class="ledger-table"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody>{% for item in audit %}<tr><td data-label="Time">{{ item.created_at }}</td><td data-label="Actor">{{ item.actor_name }}<span>{{ item.actor_title }}</span></td><td data-label="Action"><code>{{ item.action }}</code></td><td data-label="Entity">{{ item.entity_type }}<span>{{ item.entity_id }}</span></td><td data-label="Details"><code>{{ item.details }}</code></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty-state"><strong>No local mutations yet.</strong><span>Create or update a synthetic record to populate the audit trail.</span></div>{% endif %}
+</section>
+{% endblock %}

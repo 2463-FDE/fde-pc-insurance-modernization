@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "fictional": true,
+  "requests": [
+    {
+      "id": "JVM-101",
+      "week": 1,
+      "title": "Put a budgeted model gateway behind claim summaries",
+      "request": "The claims director wants a concise evidence summary before morning review, but the starter must remain useful when no provider is configured.",
+      "business_pressure": "Supervisors are manually reading every evidence note before assigning work.",
+      "inherited_constraint": "The current deterministic gateway is extractive, the legacy case reference cannot leave the server, and no model may change claim state.",
+      "service_seam": "app.modernization.contracts.ModelGateway",
+      "local_evidence": "Use synthetic claim fixtures, record provider/model/version/unit counts/cost estimates, and prove the deterministic fallback.",
+      "acceptance_boundaries": [
+        "Keep the local rules provider as the default and test it without credentials.",
+        "Return validated structured output with a prompt version and explicit fallback signal.",
+        "Enforce a per-request output ceiling, retry/backoff policy, and a feature budget record.",
+        "Document AWS, GCP, and parity-check mappings without making live provider calls.",
+        "Do not expose policyholder fields beyond the minimum synthetic context required."
+      ],
+      "coaching_prompts": [
+        "Which failures belong in the gateway and which belong in the caller?",
+        "How will you prove a fallback happened rather than silently presenting it as model output?",
+        "What budget dimension can be tested deterministically?"
+      ]
+    },
+    {
+      "id": "JVM-202",
+      "week": 2,
+      "title": "Retrieve the right evidence, then prove it",
+      "request": "Adjusters need cited answers about a claim’s evidence. Keyword overlap currently misses paraphrases and cannot explain retrieval quality.",
+      "business_pressure": "Evidence reviewers are repeating document searches when terms differ between the caller and the estimate.",
+      "inherited_constraint": "Evidence is synthetic plain text, metadata scopes every search to one claim, and SQLite is the system of record for this starter.",
+      "service_seam": "app.modernization.contracts.EvidenceRetriever",
+      "local_evidence": "Run the committed evaluation cases and report context recall, answer relevance, faithfulness, and known misses.",
+      "acceptance_boundaries": [
+        "Build a reproducible ingestion and chunking path over the synthetic corpus.",
+        "Use Chroma locally with persistent and ephemeral modes documented honestly.",
+        "Return evidence citations and reject cross-claim leakage.",
+        "Compare at least two retrieval strategies and one reranking choice.",
+        "Preserve optional ECS/GKE and BigQuery/Vertex AI Search mappings as later profiles only."
+      ],
+      "coaching_prompts": [
+        "Which chunk boundary preserves the claim fact the current baseline loses?",
+        "What negative case proves metadata filtering is not cosmetic?",
+        "Which metric can improve while answer quality gets worse?"
+      ]
+    },
+    {
+      "id": "JVM-303",
+      "week": 3,
+      "title": "Add a bounded adjuster assistant with inspectable tools",
+      "request": "The technical lead wants one agent that identifies missing evidence and drafts a next-step note. It must never decide a claim or widen its own authority.",
+      "business_pressure": "Adjusters spend time comparing the same coverage, evidence, and state fields before requesting one more item.",
+      "inherited_constraint": "The starter exposes two read-only tool schemas, server permissions remain authoritative, and every tool call needs an audit correlation.",
+      "service_seam": "app.modernization.local_baseline.TOOL_SPECS",
+      "local_evidence": "Replay a synthetic claim run from traces and show tool error, retry, confidence, and human-approval behavior.",
+      "acceptance_boundaries": [
+        "Use LangChain v1 single-agent patterns and justify the selected pattern.",
+        "Validate tool inputs against explicit schemas and preserve idempotency.",
+        "Require human approval before any drafted request becomes a claim event.",
+        "Emit structured logs and OpenTelemetry-compatible spans with no synthetic PII in attributes.",
+        "Keep MCP resources and tools scoped to the same server authorization rules."
+      ],
+      "coaching_prompts": [
+        "What happens when a tool returns a valid empty result?",
+        "Where is the final authority checked if the model asks for a forbidden action?",
+        "Which trace attributes help replay without copying evidence text?"
+      ]
+    },
+    {
+      "id": "JVM-404",
+      "week": 4,
+      "title": "Coordinate catastrophe intake without a chatty agent swarm",
+      "request": "A simulated wind event creates several related claims. The lead asks for coordinated intake, evidence triage, and assignment with a durable human interruption.",
+      "business_pressure": "The existing single-claim flow makes cross-claim coordination manual during a surge.",
+      "inherited_constraint": "One modular application remains the deployment unit. The starter includes no orchestration runtime and no hidden background workers.",
+      "service_seam": "app.modernization.contracts.WorkflowCheckpointStore",
+      "local_evidence": "Demonstrate conditional routing, checkpoint recovery, token-budget limits, provider swap, and a human resume path on synthetic fixtures.",
+      "acceptance_boundaries": [
+        "Defend LangGraph, CrewAI Flow, or a smaller alternative against the actual workflow.",
+        "Use typed shared state and structural handoffs rather than conversation transcripts.",
+        "Bound retries, fan-out, recursion, and per-agent token budgets.",
+        "Persist checkpoints locally and prove resume after interruption.",
+        "Correlate traces across every worker and preserve the deterministic no-provider path."
+      ],
+      "coaching_prompts": [
+        "Which step truly needs an agent rather than a function?",
+        "What state must survive a process restart?",
+        "How will a human know what changed while the run was paused?"
+      ]
+    },
+    {
+      "id": "JVM-505",
+      "week": 5,
+      "title": "Model policy, claim, and evidence relationships as context",
+      "request": "The claims architect wants relationship-aware context for recurring locations and evidence, without pretending the relational export is already a knowledge graph.",
+      "business_pressure": "Flat retrieval cannot answer path questions such as which evidence supports claims against the same policy snapshot.",
+      "inherited_constraint": "The starter’s `/api/relationships` endpoint is a relational JSON export only. Neo4j, Cypher, and GraphRAG are not active.",
+      "service_seam": "app.modernization.local_baseline.relationship_export",
+      "local_evidence": "Commit the graph model, constraints, import run, Cypher quality cases, context assembly evidence, and a relational/vector/graph trade-off ADR.",
+      "acceptance_boundaries": [
+        "Design labels, relationships, properties, constraints, and indexes before import.",
+        "Run Neo4j locally in an optional profile and keep the application usable without it.",
+        "Test variable-length and filtered Cypher paths against synthetic cases.",
+        "Compare Chroma plus Neo4j context with each store alone.",
+        "Document self-managed and Aura deployment topology without provisioning either."
+      ],
+      "coaching_prompts": [
+        "Which business rule belongs in the graph and which remains application logic?",
+        "What query would expose a poor relationship direction?",
+        "How will you detect an expensive context-assembly path before an agent calls it?"
+      ]
+    }
+  ]
+}

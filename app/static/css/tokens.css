@@ -1,0 +1,64 @@
+/* Hallmark · v2.0.0 · shape: app-screen workbench · theme: custom survey field book · genre: modern-minimal · job: process synthetic claims · posture: restrained · axes: cool-paper/grotesk-workhorse/orange-signal · hero: none, operate surface · nav: persistent work rail · footer: none, bounded application · signature: evidence line · seed: 315005ef */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, dense claim forms could drift; fixed with one field recipe and role-specific controls */
+:root {
+  --color-paper: oklch(97% 0.008 165);
+  --color-paper-2: oklch(94% 0.013 165);
+  --color-paper-3: oklch(90% 0.018 165);
+  --color-ink: oklch(22% 0.025 168);
+  --color-ink-2: oklch(38% 0.025 168);
+  --color-muted: oklch(51% 0.022 168);
+  --color-rule: oklch(78% 0.018 168);
+  --color-accent: oklch(53% 0.17 37);
+  --color-accent-hover: oklch(47% 0.16 37);
+  --color-accent-ink: oklch(97% 0.01 80);
+  --color-focus: oklch(58% 0.19 37);
+  --color-success: oklch(43% 0.09 155);
+  --color-success-soft: oklch(92% 0.035 155);
+  --color-warning: oklch(50% 0.12 80);
+  --color-warning-soft: oklch(93% 0.04 80);
+  --color-error: oklch(47% 0.17 27);
+  --color-error-soft: oklch(93% 0.035 27);
+  --color-info: oklch(43% 0.08 240);
+  --color-info-soft: oklch(93% 0.025 240);
+  --color-rail: oklch(19% 0.028 168);
+  --color-rail-2: oklch(25% 0.03 168);
+  --color-rail-ink: oklch(93% 0.015 165);
+  --color-rail-muted: oklch(73% 0.02 165);
+  --color-shadow: oklch(20% 0.02 168 / 0.12);
+
+  --font-body: Aptos, "Segoe UI", system-ui, sans-serif;
+  --font-display: Aptos, "Segoe UI", system-ui, sans-serif;
+  --font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-title: 1.375rem;
+  --text-section: 1.75rem;
+  --text-page: 2.5rem;
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --container: 86rem;
+  --rail-width: 15rem;
+  --control-height: 2.75rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --radius-pill: 999px;
+  --shadow-raised: 0 0.5rem 1.5rem var(--color-shadow);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+}

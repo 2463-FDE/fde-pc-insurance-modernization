@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head page-head--split">
+  <div>
+    <h1>Open work</h1>
+    <p>Start with the oldest decision or the clearest missing evidence.</p>
+  </div>
+  {% if 'create_claim' in permissions %}
+  <a class="button button--primary" href="/claims/new">Record first notice</a>
+  {% endif %}
+</header>
+
+<section class="work-ledger" aria-labelledby="queue-title">
+  <div class="section-heading">
+    <h2 id="queue-title">Claims needing attention</h2>
+    <a href="/claims">Open the full register</a>
+  </div>
+  {% if dashboard.recent_claims %}
+  <div class="ledger-table-wrap">
+    <table class="ledger-table">
+      <thead><tr><th>Claim</th><th>Policyholder</th><th>Loss</th><th>Incident</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for claim in dashboard.recent_claims %}
+      <tr>
+        <td data-label="Claim"><a href="/claims/{{ claim.claim_number }}"><code>{{ claim.claim_number }}</code></a><span><code>{{ claim.policy_number }}</code></span></td>
+        <td data-label="Policyholder">{{ claim.holder_name }}</td>
+        <td data-label="Loss">{{ claim.loss_type }}</td>
+        <td data-label="Incident"><time datetime="{{ claim.incident_date }}">{{ claim.incident_date }}</time></td>
+        <td data-label="Status"><span class="status status--{{ claim.status|lower }}">{{ claim.status|replace('_', ' ')|title }}</span></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No claims are open.</strong><span>Record a first notice to begin the evidence trail.</span></div>
+  {% endif %}
+</section>
+
+<section class="boundary-band" aria-labelledby="boundary-title">
+  <div>
+    <h2 id="boundary-title">Your current boundary</h2>
+    <p>{{ current_actor.title }} actions are checked by the server on every mutation. Switching the visible role changes the same enforced permission set.</p>
+  </div>
+  <dl class="boundary-list">
+    {% for permission in permissions|sort %}
+    <div><dt>{{ permission|replace('_', ' ')|title }}</dt><dd>Allowed</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}

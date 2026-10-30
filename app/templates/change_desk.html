@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><h1>Modernization change desk</h1><p>Five unsolved requests map to the solo curriculum. They describe work; they do not contain hidden solutions or grades.</p></header>
+<section class="change-stack" aria-label="Learner change requests">
+  {% for item in change_requests %}
+  <article class="change-request" id="{{ item.id }}">
+    <header><div><a href="#{{ item.id }}">{{ item.id }}</a><h2>{{ item.title }}</h2></div><span class="week-marker">Week {{ item.week }}</span></header>
+    <p>{{ item.request }}</p>
+    <dl class="change-facts"><div><dt>Business pressure</dt><dd>{{ item.business_pressure }}</dd></div><div><dt>Inherited constraint</dt><dd>{{ item.inherited_constraint }}</dd></div><div><dt>Service seam</dt><dd><code>{{ item.service_seam }}</code></dd></div><div><dt>Local evidence</dt><dd>{{ item.local_evidence }}</dd></div></dl>
+    <details><summary>Acceptance boundaries</summary><ul>{% for boundary in item.acceptance_boundaries %}<li>{{ boundary }}</li>{% endfor %}</ul></details>
+    <details><summary>Formative coaching prompts</summary><ul>{% for prompt in item.coaching_prompts %}<li>{{ prompt }}</li>{% endfor %}</ul></details>
+  </article>
+  {% endfor %}
+</section>
+<section class="thread-section" aria-labelledby="thread-title">
+  <h2 id="thread-title">Synthetic stakeholder threads</h2>
+  <p>Reply delays are deterministic scenario facts. They model ambiguity and pushback without sending email or grading communication.</p>
+  <div class="thread-list">
+    {% for thread in stakeholder_threads %}
+    <article><header><strong>{{ thread.request_id }}</strong><span>{{ thread.channel }}</span></header><ol>{% for message in thread.messages %}<li><span>Available after {{ message.available_after_minutes }} minutes</span><strong>{{ message.from_role }}</strong><p>{{ message.text }}</p></li>{% endfor %}</ol></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engineering-evidence-v1.schema.json",
+  "title": "Local brownfield engineering evidence handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_project", "fictional", "decisions", "evidence", "limits"],
+  "properties": {
+    "schema": {"const": "engineering-evidence/v1"},
+    "source_project": {"type": "string", "minLength": 1},
+    "fictional": {"const": true},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "summary", "document"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ADR-[0-9]{4}$"},
+          "status": {"enum": ["accepted", "proposed", "superseded"]},
+          "summary": {"type": "string", "minLength": 1},
+          "document": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "command", "scope"],
+        "properties": {
+          "kind": {"enum": ["test", "lint", "security", "evaluation", "documentation"]},
+          "command": {"type": "string", "minLength": 1},
+          "scope": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limits": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

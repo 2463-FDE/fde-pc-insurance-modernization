@@ -1,0 +1,95 @@
+# Juniper Vale Mutual Loss Desk
+
+A fictional local property-and-casualty policy, claim, and evidence application for solo Weeks 1–5 work. Every organization, person, address, policy, claim, document, event, and message is synthetic.
+
+Loss Desk is a functioning inherited modular monolith, not a blank AI demo. A service representative can confirm coverage and record first notice of loss. Evidence can be appended and reviewed. An adjuster can move a claim through guarded states and record a human decision. A technical lead can inspect explicit modernization seams and unsolved learner requests.
+
+## Run locally
+
+Requirements: Python 3.12+ and [`uv`](https://docs.astral.sh/uv/). Docker, Node, cloud credentials, model credentials, email, and global installs are not required.
+
+```bash
+uv sync --locked --group dev
+uv run python -m scripts.reset_db
+uv run python run.py
+```
+
+Confirm the exact loopback app before opening it:
+
+```bash
+curl -s http://127.0.0.1:8765/api/health
+```
+
+Expected identity:
+
+```json
+{"status":"ok","application":"juniper-vale-loss-desk","environment":"synthetic-local","data":"synthetic"}
+```
+
+Then visit `http://127.0.0.1:8765/welcome` and choose a committed synthetic role.
+
+## First business journey
+
+1. Choose **Maya Chen**, the policy service representative.
+2. Open policy `JVM-HO-20481` and inspect the overnight-mirror timestamp and coverage.
+3. Record a new first notice. The service copies a frozen coverage snapshot into the claim.
+4. Append a synthetic evidence record.
+5. Switch to **Priya Nair**, the evidence reviewer, and verify received evidence.
+6. Switch to **Eli Brooks**, the adjuster, and move the claim through its allowed states. Two verified records are required before decision review.
+7. Record an approval or denial with a human rationale.
+8. Switch to **Theo Martin**, the technical lead, and inspect System Evidence and the Change Desk.
+
+Every mutation is authorized on the server, recorded in `claim_events`, and appended to `audit_log`.
+
+## Inspect state
+
+The local SQLite file is `.local/loss-desk.db` and is ignored by Git.
+
+```bash
+sqlite3 .local/loss-desk.db '.tables'
+sqlite3 -header -column .local/loss-desk.db 'select claim_number,status,legacy_case_ref from claims;'
+```
+
+Reset it at any time with `uv run python -m scripts.reset_db`.
+
+## Tests and checks
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest
+uv run python -m scripts.check_docs
+```
+
+The tests exercise business behavior, direct authorization failures, CSRF, escaped evidence output, deterministic fixtures, retrieval limits, local security headers, links, handoff schemas, and documentation freshness. Composed-page Hallmark validation is documented in [docs/validation/hallmark.md](docs/validation/hallmark.md).
+
+## What is implemented and what is not
+
+| Kind | Included |
+| --- | --- |
+| Implemented baseline | policy/claim/evidence journey, role authorization, CSRF, audit log, deterministic seed, same-origin UI/API |
+| Deterministic simulation | extractive summary fallback, keyword evidence retrieval, delayed stakeholder messages |
+| Learner task | provider gateway, Chroma RAG and evaluation, one bounded agent, durable orchestration, Neo4j/GraphRAG |
+| Optional future integration | AWS, GCP, or Both mappings in `docs/cloud-paths.md`; no active cloud resources |
+
+SQLite is not PostgreSQL. The keyword retriever is not Chroma. The relationship export is not Neo4j. The role picker is not production authentication. See `docs/teaching-debt.md`.
+
+## First-days map
+
+Start with the [Understand Anything onboarding guide](docs/UA_ONBOARDING.md), then use:
+
+- [Architecture and limits](docs/architecture.md)
+- [Roles and security](docs/roles-and-security.md)
+- [Curriculum map](docs/curriculum-map.md)
+- [Source alignment](docs/source-alignment.md)
+- [Teaching debt](docs/teaching-debt.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Repository map](docs/repository-map.md)
+- [Architecture views](docs/visualizations/README.md)
+- [Engineering evidence handoff](docs/handoff.md)
+
+The committed `.ua/knowledge-graph.json` and Archify HTML are generated learning artifacts. Learners can read their Markdown and static HTML entrypoints without installing either authoring tool.
+
+## Safety and provenance
+
+No private curriculum PDF, learner submission, real-client code, sanitizer material, production URL, credential, model response, or customer record is committed. Current official LTM alignment and the browser-boundary correction record are documented under `docs/`.

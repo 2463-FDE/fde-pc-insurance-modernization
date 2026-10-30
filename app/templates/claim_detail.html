@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/claims">Claims</a><span aria-hidden="true">/</span><code>{{ claim.claim_number }}</code></nav>
+<header class="claim-head">
+  <div>
+    <div class="claim-id-line"><h1>{{ claim.claim_number }}</h1><span class="status status--{{ claim.status|lower }}">{{ claim.status|replace('_', ' ')|title }}</span></div>
+    <p>{{ claim.loss_type }} on {{ claim.incident_date }}, {{ claim.location }}</p>
+  </div>
+  <dl>
+    <div><dt>Assigned</dt><dd>{{ claim.assigned_name }}</dd></div>
+    <div><dt>Legacy case</dt><dd>{{ claim.legacy_case_ref }}</dd></div>
+  </dl>
+</header>
+
+<section class="claim-survey" aria-label="Claim evidence line">
+  <div class="survey-block survey-block--coverage">
+    <h2>Coverage snapshot</h2>
+    <p><a href="/policies/{{ claim.policy_number }}"><code>{{ claim.policy_number }}</code></a>, {{ claim.holder_name }}</p>
+    <dl class="fact-grid fact-grid--compact">
+      {% for key, value in claim.coverage_snapshot.items() %}<div><dt>{{ key|replace('_', ' ')|title }}</dt><dd>{{ value|money }}</dd></div>{% endfor %}
+    </dl>
+    <small>Frozen when the claim was created. Mirror updated {{ claim.mirror_updated_at }}.</small>
+  </div>
+  <div class="survey-block survey-block--account">
+    <h2>Reported account</h2>
+    <p>{{ claim.summary }}</p>
+    <dl class="fact-grid fact-grid--compact"><div><dt>Created</dt><dd>{{ claim.created_at }}</dd></div><div><dt>Verified evidence</dt><dd>{{ claim.verified_count }} of {{ claim.evidence|length }}</dd></div></dl>
+  </div>
+</section>
+
+{% if 'transition_claim' in permissions or 'decide_claim' in permissions %}
+<section class="action-bench" aria-labelledby="action-title">
+  <div><h2 id="action-title">Next authorized action</h2><p>Automation may advise later. This starter changes state only through an authorized human form.</p></div>
+  <div class="action-forms">
+    {% if 'transition_claim' in permissions and transitions %}
+    <form action="/claims/{{ claim.claim_number }}/transition" method="post" data-progressive-form>
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <div class="field"><label for="target">Move claim to</label><select id="target" name="target" required>{% for target in transitions %}<option value="{{ target }}">{{ target|replace('_', ' ')|title }}</option>{% endfor %}</select><small>Ready for decision requires two verified evidence records.</small></div>
+      <div class="field"><label for="transition-note">Reason for state change</label><input id="transition-note" name="note" required minlength="8" placeholder="Evidence review complete"><small>This reason is appended to the claim timeline.</small></div>
+      <button type="submit" class="button button--primary">Update claim state</button>
+    </form>
+    {% endif %}
+    {% if 'decide_claim' in permissions and claim.status == 'READY_DECISION' %}
+    <form action="/claims/{{ claim.claim_number }}/decision" method="post" data-progressive-form>
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <div class="field"><label for="decision">Human decision</label><select id="decision" name="decision" required><option value="APPROVED">Approve claim</option><option value="DENIED">Deny claim</option></select></div>
+      <div class="field"><label for="decision-reason">Decision rationale</label><textarea id="decision-reason" name="reason" required minlength="20" rows="4" placeholder="State the coverage and evidence basis."></textarea><small>At least 20 characters. No model can submit this form.</small></div>
+      <button type="submit" class="button button--primary">Record human decision</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% else %}
+<div class="permission-state"><strong>Read-only for {{ current_actor.title|lower }}.</strong><span>State and decision controls are withheld because the server does not grant this role that authority.</span></div>
+{% endif %}
+
+<section class="evidence-section" aria-labelledby="evidence-title">
+  <div class="section-heading">
+    <div><h2 id="evidence-title">Evidence register</h2><p>Evidence is append-only. Review changes status, never the submitted text or checksum.</p></div>
+    {% if 'add_evidence' in permissions %}<button class="button button--secondary" type="button" data-disclosure-button="evidence-form" aria-expanded="false">Add evidence</button>{% endif %}
+  </div>
+  {% if 'add_evidence' in permissions %}
+  <form id="evidence-form" class="work-form work-form--inline" action="/claims/{{ claim.claim_number }}/evidence" method="post" hidden data-progressive-form>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <div class="field-grid">
+      <div class="field"><label for="evidence-title-input">Evidence title</label><input id="evidence-title-input" name="title" required placeholder="Repair estimate"></div>
+      <div class="field"><label for="category">Category</label><select id="category" name="category" required><option value="estimate">Estimate</option><option value="statement">Statement</option><option value="photo_note">Photo note</option><option value="report">Report</option></select></div>
+      <div class="field field--wide"><label for="source">Synthetic source</label><input id="source" name="source" required placeholder="Policyholder portal simulation"><small>Name the simulated origin, not a real person or provider.</small></div>
+      <div class="field field--wide"><label for="evidence-body">Evidence text</label><textarea id="evidence-body" name="body" rows="5" minlength="20" required placeholder="Enter synthetic evidence text only."></textarea><small>Rendered as escaped text. Do not paste real customer or production data.</small></div>
+    </div>
+    <button type="submit" class="button button--primary">Append evidence record</button>
+  </form>
+  {% endif %}
+
+  <div class="evidence-ledger">
+  {% for item in claim.evidence %}
+    <article class="evidence-entry">
+      <header><div><a id="{{ item.evidence_number }}" href="#{{ item.evidence_number }}"><code>{{ item.evidence_number }}</code></a><h3>{{ item.title }}</h3></div><span class="status status--{{ item.status|lower }}">{{ item.status|title }}</span></header>
+      <pre>{{ item.body }}</pre>
+      <dl><div><dt>Source</dt><dd>{{ item.source }}</dd></div><div><dt>Category</dt><dd>{{ item.category|replace('_', ' ')|title }}</dd></div><div><dt>Checksum</dt><dd><code>{{ item.sha256[:16] }}…</code></dd></div><div><dt>Added by</dt><dd>{{ item.added_name }}, {{ item.created_at }}</dd></div>{% if item.verified_name %}<div><dt>Reviewed by</dt><dd>{{ item.verified_name }}, {{ item.verified_at }}</dd></div>{% endif %}</dl>
+      {% if 'verify_evidence' in permissions and item.status == 'RECEIVED' %}
+      <form class="review-form" action="/evidence/{{ item.evidence_number }}/review" method="post" data-progressive-form>
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <div class="field"><label for="review-status-{{ item.id }}">Review outcome</label><select id="review-status-{{ item.id }}" name="review_status">{% for review_status in evidence_statuses %}<option value="{{ review_status }}">{{ review_status|title }}</option>{% endfor %}</select></div>
+        <div class="field field--grow"><label for="review-note-{{ item.id }}">Review note</label><input id="review-note-{{ item.id }}" name="note" required minlength="8" placeholder="Source and text are internally consistent"></div>
+        <button type="submit" class="button button--secondary">Record review</button>
+      </form>
+      {% endif %}
+    </article>
+  {% else %}
+    <div class="empty-state"><strong>No evidence has been recorded.</strong><span>Add a synthetic statement or estimate to begin review.</span></div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="timeline-section" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">Claim timeline</h2>
+  <ol class="timeline">
+    {% for event in claim.events %}<li><time datetime="{{ event.created_at }}">{{ event.created_at }}</time><strong>{{ event.event_type|replace('_', ' ')|title }}</strong><p>{{ event.note }}</p><span>{{ event.actor_name }}, {{ event.actor_title }}</span></li>{% endfor %}
+  </ol>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+coverage.xml
+htmlcov/
+.archify/**/browser-check/
+.archify/**/review-*/
+.ua/intermediate/
+.ua/tmp/
+.local-tools/
+.impeccable/review/

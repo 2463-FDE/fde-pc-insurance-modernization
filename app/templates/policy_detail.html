@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/policies">Policies</a><span aria-hidden="true">/</span><code>{{ policy.policy_number }}</code></nav>
+<header class="page-head page-head--split">
+  <div><h1>{{ policy.policy_number }}</h1><p>{{ policy.holder_name }}, {{ policy.property_address }}</p></div>
+  {% if 'create_claim' in permissions %}<a class="button button--primary" href="/claims/new?policy_number={{ policy.policy_number }}">Record loss</a>{% endif %}
+</header>
+<section class="record-grid">
+  <div class="record-sheet">
+    <h2>Coverage on the mirror</h2>
+    <dl class="fact-grid">
+      {% for key, value in policy.coverage.items() %}
+      <div><dt>{{ key|replace('_', ' ')|title }}</dt><dd>{{ value|money }}</dd></div>
+      {% endfor %}
+      <div><dt>Policy term</dt><dd>{{ policy.effective_date }} to {{ policy.expiry_date }}</dd></div>
+      <div><dt>Mirror refreshed</dt><dd>{{ policy.mirror_updated_at }}</dd></div>
+    </dl>
+    <p class="constraint-note">Inherited constraint: the mirror refreshes overnight. A new claim freezes this coverage JSON so later mirror changes do not rewrite loss-date evidence.</p>
+  </div>
+  <div class="record-sheet">
+    <h2>Claim history</h2>
+    {% if policy.claims %}
+    <ol class="event-list">
+      {% for claim in policy.claims %}
+      <li><a href="/claims/{{ claim.claim_number }}"><code>{{ claim.claim_number }}</code></a><span>{{ claim.loss_type }}</span><span class="status status--{{ claim.status|lower }}">{{ claim.status|replace('_', ' ')|title }}</span></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <div class="empty-state"><strong>No claims on this policy.</strong><span>The first notice action starts a synthetic claim.</span></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

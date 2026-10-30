@@ -1,0 +1,51 @@
+{
+  "schema": "engineering-evidence/v1",
+  "source_project": "fde-pc-insurance-modernization",
+  "fictional": true,
+  "decisions": [
+    {
+      "id": "ADR-0001",
+      "status": "accepted",
+      "summary": "Begin with one modular application and extract only from evidence.",
+      "document": "docs/adr/0001-modular-monolith.md"
+    },
+    {
+      "id": "ADR-0002",
+      "status": "accepted",
+      "summary": "Keep business decisions behind explicit human and server authority.",
+      "document": "docs/adr/0002-human-authority.md"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "command": "uv run pytest",
+      "scope": "business transitions, authorization, fixtures, APIs, and failure paths"
+    },
+    {
+      "kind": "lint",
+      "command": "uv run ruff check .",
+      "scope": "first-party Python source and tests"
+    },
+    {
+      "kind": "security",
+      "command": "uv run pytest tests/test_security.py",
+      "scope": "server permissions, CSRF, escaping, and same-origin response policy"
+    },
+    {
+      "kind": "evaluation",
+      "command": "uv run pytest tests/test_modernization_baseline.py",
+      "scope": "deterministic fallback and documented retrieval limitations"
+    },
+    {
+      "kind": "documentation",
+      "command": "uv run python scripts/check_docs.py",
+      "scope": "links, graph coverage, visualization sources, and freshness manifest"
+    }
+  ],
+  "limits": [
+    "Commands prove only this local synthetic starter and must be rerun in the consumer project.",
+    "The payload carries no insurance records or live service dependency.",
+    "SQLite, keyword retrieval, and relationship JSON are local substitutes, not production services."
+  ]
+}

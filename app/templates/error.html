@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-state">
+  <span>{{ status_code }}</span>
+  <h1>Request stopped</h1>
+  <p>{{ detail }}</p>
+  <div><a class="button button--secondary" href="/">Return to open work</a>{% if status_code == 403 %}<a class="button button--quiet" href="/welcome">Choose another role</a>{% endif %}</div>
+</section>
+{% endblock %}
+{% block welcome %}
+<section class="error-state"><span>{{ status_code }}</span><h1>Request stopped</h1><p>{{ detail }}</p><a class="button button--secondary" href="/welcome">Choose a synthetic role</a></section>
+{% endblock %}

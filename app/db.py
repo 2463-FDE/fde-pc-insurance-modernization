@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+SCHEMA = """
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS app_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS actors (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    role TEXT NOT NULL,
+    title TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS policies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    policy_number TEXT NOT NULL UNIQUE,
+    holder_name TEXT NOT NULL,
+    property_address TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    expiry_date TEXT NOT NULL,
+    status TEXT NOT NULL,
+    coverage_json TEXT NOT NULL,
+    mirror_updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS claims (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    claim_number TEXT NOT NULL UNIQUE,
+    policy_id INTEGER NOT NULL REFERENCES policies(id),
+    incident_date TEXT NOT NULL,
+    loss_type TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    location TEXT NOT NULL,
+    coverage_snapshot_json TEXT NOT NULL,
+    status TEXT NOT NULL,
+    assigned_actor_id TEXT REFERENCES actors(id),
+    created_by TEXT NOT NULL REFERENCES actors(id),
+    created_at TEXT NOT NULL,
+    decision TEXT,
+    decision_reason TEXT,
+    decided_at TEXT,
+    legacy_case_ref TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS evidence (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    claim_id INTEGER NOT NULL REFERENCES claims(id),
+    evidence_number TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    body TEXT NOT NULL,
+    source TEXT NOT NULL,
+    status TEXT NOT NULL,
+    added_by TEXT NOT NULL REFERENCES actors(id),
+    created_at TEXT NOT NULL,
+    verified_by TEXT REFERENCES actors(id),
+    verified_at TEXT,
+    sha256 TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS claim_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    claim_id INTEGER NOT NULL REFERENCES claims(id),
+    event_type TEXT NOT NULL,
+    from_status TEXT,
+    to_status TEXT,
+    note TEXT NOT NULL,
+    actor_id TEXT NOT NULL REFERENCES actors(id),
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actor_id TEXT NOT NULL REFERENCES actors(id),
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    details_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_claims_policy ON claims(policy_id);
+CREATE INDEX IF NOT EXISTS idx_claims_status ON claims(status);
+CREATE INDEX IF NOT EXISTS idx_evidence_claim ON evidence(claim_id);
+CREATE INDEX IF NOT EXISTS idx_events_claim ON claim_events(claim_id);
+"""
+
+
+def connect(path: Path) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(path, timeout=10, check_same_thread=False)
+    connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
+
+
+def initialize(path: Path) -> None:
+    with connect(path) as connection:
+        connection.executescript(SCHEMA)
+
+
+@contextmanager
+def transaction(path: Path) -> Iterator[sqlite3.Connection]:
+    connection = connect(path)
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()

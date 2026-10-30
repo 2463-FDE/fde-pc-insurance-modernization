@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "fictional": true,
+  "threads": [
+    {
+      "request_id": "JVM-101",
+      "channel": "simulated technical-lead thread",
+      "messages": [
+        {"available_after_minutes": 0, "from_role": "Claims director", "text": "A summary that saves no reading time will not help. Keep the evidence links visible."},
+        {"available_after_minutes": 35, "from_role": "Platform lead", "text": "The AWS path matters first, but I still need a provider-neutral contract and a documented GCP parity check."},
+        {"available_after_minutes": 90, "from_role": "Risk partner", "text": "Do not put a decision recommendation in the first release. State uncertainty and let the adjuster decide."}
+      ]
+    },
+    {
+      "request_id": "JVM-202",
+      "channel": "simulated stakeholder note",
+      "messages": [
+        {"available_after_minutes": 0, "from_role": "Evidence operations lead", "text": "Citations must open the exact synthetic evidence record, not a generic claim page."},
+        {"available_after_minutes": 45, "from_role": "Claims adjuster", "text": "We use different words than repair shops. Exact keyword matches are why the current search fails."},
+        {"available_after_minutes": 120, "from_role": "Data architect", "text": "Show the retrieval miss set. A single average score will hide the cases I care about."}
+      ]
+    },
+    {
+      "request_id": "JVM-303",
+      "channel": "simulated design review",
+      "messages": [
+        {"available_after_minutes": 0, "from_role": "Technical lead", "text": "Start with one assistant and two read-only tools. More agents are not evidence of better architecture."},
+        {"available_after_minutes": 30, "from_role": "Claims manager", "text": "A drafted evidence request needs a visible human approval step and a reason if it is rejected."},
+        {"available_after_minutes": 75, "from_role": "Security engineer", "text": "The model cannot grant itself a role. Show me the server check after the tool request is parsed."}
+      ]
+    },
+    {
+      "request_id": "JVM-404",
+      "channel": "simulated architecture defense",
+      "messages": [
+        {"available_after_minutes": 0, "from_role": "Operations lead", "text": "The surge workflow must resume after lunch without repeating approved work."},
+        {"available_after_minutes": 50, "from_role": "Finance partner", "text": "Parallel work is acceptable only if the token and provider budget remains visible per claim."},
+        {"available_after_minutes": 110, "from_role": "Principal engineer", "text": "If a normal function can do the step, do not turn it into a conversational worker."}
+      ]
+    },
+    {
+      "request_id": "JVM-505",
+      "channel": "simulated data-model review",
+      "messages": [
+        {"available_after_minutes": 0, "from_role": "Claims architect", "text": "A JSON edge list is an export, not a deployed graph service. Label that boundary everywhere."},
+        {"available_after_minutes": 40, "from_role": "Compliance analyst", "text": "Do not create relationships that imply fraud, identity, or real-world household membership from these samples."},
+        {"available_after_minutes": 95, "from_role": "Platform lead", "text": "I want query cost and index evidence before an agent is allowed to assemble graph context."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "rag-001",
+      "claim_number": "JVM-CL-260014",
+      "question": "What part of the detached structure needs repair?",
+      "expected_evidence": ["JVM-EV-260041"],
+      "must_not_return": ["JVM-EV-260043"],
+      "note": "Paraphrase case; the keyword baseline is expected to miss or rank weakly."
+    },
+    {
+      "id": "rag-002",
+      "claim_number": "JVM-CL-260014",
+      "question": "When did the wind begin?",
+      "expected_evidence": ["JVM-EV-260042"],
+      "must_not_return": ["JVM-EV-260043"],
+      "note": "Time fact with claim metadata isolation."
+    },
+    {
+      "id": "rag-003",
+      "claim_number": "JVM-CL-260015",
+      "question": "Was the insured vehicle moving?",
+      "expected_evidence": ["JVM-EV-260043"],
+      "must_not_return": ["JVM-EV-260041", "JVM-EV-260042"],
+      "note": "Negation and cross-claim leakage case."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block welcome %}
+<section class="welcome-panel">
+  <div class="welcome-copy">
+    <a class="wordmark wordmark--welcome" href="/welcome">
+      <span>Juniper Vale Mutual</span>
+      <strong>Loss Desk</strong>
+    </a>
+    <h1>Choose the work you need to see.</h1>
+    <p>This local role simulator demonstrates server-enforced boundaries. It is not production authentication.</p>
+    <div class="local-proof">
+      <strong>Local by construction</strong>
+      <span>SQLite data, same-origin assets, deterministic adapters, no external sends.</span>
+    </div>
+  </div>
+  <div class="role-ledger" aria-labelledby="role-ledger-title">
+    <h2 id="role-ledger-title">Synthetic roles</h2>
+    {% for actor in actors %}
+    <form action="/session" method="post" class="role-entry">
+      <input type="hidden" name="actor_id" value="{{ actor.id }}">
+      <div>
+        <strong>{{ actor.name }}</strong>
+        <span>{{ actor.title }}</span>
+      </div>
+      <button type="submit" class="button button--secondary">Work as {{ actor.name.split(' ')[0] }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

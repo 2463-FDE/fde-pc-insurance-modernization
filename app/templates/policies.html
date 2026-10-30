@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <h1>Policy register</h1>
+  <p>The overnight mirror is read-only here. Coverage is copied into a claim at the date of loss.</p>
+</header>
+<form class="filter-bar" action="/policies" method="get" role="search">
+  <label for="policy-query">Policy, holder, or address</label>
+  <div class="filter-row">
+    <input id="policy-query" name="q" value="{{ query }}" placeholder="JVM-HO-20481" autocomplete="off">
+    <button class="button button--secondary" type="submit">Search policies</button>
+  </div>
+</form>
+<section class="register-list" aria-label="Policy results">
+  {% for policy in policies %}
+  <article class="register-row">
+    <div>
+      <a class="record-link" href="/policies/{{ policy.policy_number }}"><code>{{ policy.policy_number }}</code></a>
+      <strong>{{ policy.holder_name }}</strong>
+      <span>{{ policy.property_address }}</span>
+    </div>
+    <dl>
+      <div><dt>Term</dt><dd>{{ policy.effective_date }} to {{ policy.expiry_date }}</dd></div>
+      <div><dt>Claims</dt><dd>{{ policy.claim_count }}</dd></div>
+      <div><dt>Status</dt><dd><span class="status status--active">{{ policy.status|title }}</span></dd></div>
+    </dl>
+  </article>
+  {% else %}
+  <div class="empty-state"><strong>No policies match that search.</strong><span>Try a policy prefix, synthetic holder name, or city.</span><a href="/policies">Clear search</a></div>
+  {% endfor %}
+</section>
+{% endblock %}
