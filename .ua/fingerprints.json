@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "115fa15ea3b424203d12872772e17a8d72c608b4",
-  "generatedAt": "2026-10-30T04:59:45.724Z",
+  "gitCommitHash": "bd4f90cf85ee212d2f3fd0227a344915821fd920",
+  "generatedAt": "2026-10-30T05:01:18.088Z",
   "files": {
     "AGENTS.md": {
       "filePath": "AGENTS.md",
@@ -1688,7 +1688,7 @@
     },
     "docs/troubleshooting.md": {
       "filePath": "docs/troubleshooting.md",
-      "contentHash": "509040f95fd97222892365f191d23df2c49c581a63237f9b1bc0ecb0deccb4b2",
+      "contentHash": "ac476a650767b23031dfdbb5f51910df17f25d7b1edbcbfed727a4c730872518",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1698,12 +1698,12 @@
     },
     "docs/validation/browser-boundary-incident.md": {
       "filePath": "docs/validation/browser-boundary-incident.md",
-      "contentHash": "848188c0486306cbf526835fd645dd29db24fc4174bbc6572971be41a6a5c854",
+      "contentHash": "87f0cb2bc75ecdb59a421037fced873af6e481a78875020854dcef60cd90f7e5",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 31,
+      "totalLines": 14,
       "hasStructuralAnalysis": false
     },
     "docs/validation/hallmark.md": {
@@ -1718,7 +1718,7 @@
     },
     "docs/visualizations/README.md": {
       "filePath": "docs/visualizations/README.md",
-      "contentHash": "db9a737fd7a703a6994585127db7da9802377e2454766c2e2568141de271b993",
+      "contentHash": "fa2e1a560b03bcca34abc00a25f7dd51de9644b50e79bd34a3601e449d236f04",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1738,7 +1738,7 @@
     },
     "handoff/example-engineering-evidence.json": {
       "filePath": "handoff/example-engineering-evidence.json",
-      "contentHash": "794dd0f5f488d104efd5e133d35a20e218d2304a44dcb5bb14f53ad8c3682779",
+      "contentHash": "6a90903c2c2dec8832c04cf542a7da84868d85b686abb1a173236faabf9e7b93",
       "functions": [],
       "classes": [],
       "imports": [],
