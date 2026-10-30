@@ -84,7 +84,7 @@
         "Defend LangGraph, CrewAI Flow, or a smaller alternative against the actual workflow.",
         "Use typed shared state and structural handoffs rather than conversation transcripts.",
         "Bound retries, fan-out, recursion, and per-agent token budgets.",
-        "Persist checkpoints locally and prove resume after interruption, mirroring the outbox dispatcher's crash-after rehearsal.",
+        "Persist checkpoints locally and prove resume after interruption, mirroring the outbox dispatcher’s crash-after rehearsal.",
         "Keep the v1 bridge contract tests green; the surge replay must produce identical acknowledgements before and after orchestration.",
         "Correlate traces across every worker and preserve the deterministic no-provider path."
       ],

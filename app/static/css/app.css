@@ -207,7 +207,7 @@ button { color: inherit; }
 .status--denied, .status--rejected { background: var(--color-error-soft); color: var(--color-error); }
 .status--under_review, .status--ready_decision { background: var(--color-info-soft); color: var(--color-info); }
 .status--expired, .status--cancelled { background: var(--color-paper-3); color: var(--color-ink-2); }
-.generation-badge { display: inline-flex; align-items: center; min-height: 1.75rem; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); font-family: var(--font-code); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
+.generation-badge { display: inline-flex; align-items: center; min-height: 1.75rem; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
 .generation-badge--g1 { background: var(--color-warning-soft); color: var(--color-warning); }
 .generation-badge--g2 { background: var(--color-info-soft); color: var(--color-info); }
 .unmigrated-mark { display: inline-flex; padding: 0 var(--space-2xs); background: var(--color-warning-soft); color: var(--color-warning); font-size: var(--text-sm); font-weight: 700; }

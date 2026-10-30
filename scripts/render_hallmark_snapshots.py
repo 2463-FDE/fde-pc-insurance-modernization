@@ -30,7 +30,8 @@ def main() -> None:
     args = parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     args.database.parent.mkdir(parents=True, exist_ok=True)
-    os.environ["FDE_DATABASE_PATH"] = str(args.database.resolve())
+    args.database.unlink(missing_ok=True)
+    os.environ["LOSS_DESK_DB"] = str(args.database.resolve())
 
     from app.main import create_app
 
@@ -48,6 +49,7 @@ def main() -> None:
         ("policy", "/policies/JVM-HO-20481", "service_rep"),
         ("claims", "/claims", "adjuster"),
         ("claim", "/claims/JVM-CL-260014", "adjuster"),
+        ("claim-legacy", "/claims/JVM-CL-250902", "adjuster"),
         ("claim-new", "/claims/new?policy_number=JVM-HO-20481", "service_rep"),
         ("change-desk", "/change-desk", "technical_lead"),
         ("system", "/system", "technical_lead"),
