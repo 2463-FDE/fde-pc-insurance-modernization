@@ -39,7 +39,7 @@
     },
     {
       "kind": "documentation",
-      "command": "uv run python scripts/check_docs.py",
+      "command": "uv run python -m scripts.check_docs",
       "scope": "links, graph coverage, visualization sources, and freshness manifest"
     }
   ],

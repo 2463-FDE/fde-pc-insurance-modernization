@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Claim authority lifecycle",
+    "locale": "en",
+    "output": "docs/visualizations/claim-authority-lifecycle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@localhost:fde-pc-insurance-modernization.git",
+      "link_mode": "local-only",
+      "revision": "115fa15ea3b424203d12872772e17a8d72c608b4"
+    }
+  },
+  "mainPath": ["submitted", "under_review", "ready_decision", "approved"],
+  "states": [
+    {
+      "id": "submitted",
+      "type": "start",
+      "label": "Submitted",
+      "sublabel": "first notice recorded",
+      "tag": "service representative",
+      "step": "01",
+      "sources": [
+        {"path": "app/services/claims.py", "line": 14, "end_line": 80},
+        {"path": "app/domain.py", "line": 14, "end_line": 20}
+      ]
+    },
+    {
+      "id": "under_review",
+      "type": "active",
+      "label": "Under review",
+      "sublabel": "adjuster owns state",
+      "tag": "adjuster",
+      "step": "02",
+      "sources": [
+        {"path": "app/domain.py", "line": 78, "end_line": 87},
+        {"path": "app/routes/web.py", "line": 238, "end_line": 257}
+      ]
+    },
+    {
+      "id": "ready_decision",
+      "type": "decision",
+      "label": "Ready for decision",
+      "sublabel": "two verified records",
+      "tag": "hard prerequisite",
+      "step": "03",
+      "sources": [{"path": "app/services/claims.py", "line": 99, "end_line": 129}]
+    },
+    {
+      "id": "approved",
+      "type": "success",
+      "label": "Approved",
+      "sublabel": "human rationale stored",
+      "tag": "terminal",
+      "step": "04",
+      "sources": [{"path": "app/services/claims.py", "line": 131, "end_line": 176}]
+    },
+    {
+      "id": "evidence_required",
+      "type": "waiting",
+      "label": "Evidence required",
+      "sublabel": "append and review more proof",
+      "tag": "recoverable",
+      "sources": [
+        {"path": "app/domain.py", "line": 78, "end_line": 87},
+        {"path": "app/services/claims.py", "line": 105, "end_line": 109}
+      ]
+    },
+    {
+      "id": "denied",
+      "type": "neutral",
+      "label": "Denied",
+      "sublabel": "human rationale stored",
+      "tag": "terminal",
+      "sources": [{"path": "app/services/claims.py", "line": 131, "end_line": 176}]
+    }
+  ],
+  "transitions": [
+    {"id": "submitted-review", "from": "submitted", "to": "under_review", "label": "adjuster begins review"},
+    {"id": "review-ready", "from": "under_review", "to": "ready_decision", "label": "two records verified", "variant": "security"},
+    {"id": "ready-approved", "from": "ready_decision", "to": "approved", "label": "human approve", "variant": "emphasis"},
+    {"id": "review-evidence", "from": "under_review", "to": "evidence_required", "label": "more proof needed", "variant": "security"},
+    {"id": "evidence-review", "from": "evidence_required", "to": "under_review", "label": "one verified"},
+    {"id": "ready-denied", "from": "ready_decision", "to": "denied", "label": "deny", "variant": "security"}
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "State owner",
+      "items": ["The service representative creates the submitted claim", "Only the adjuster transitions claim state and records the final decision"]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidence gate",
+      "items": ["Decision review requires two verified evidence records", "Evidence required is recoverable after at least one verified record"]
+    },
+    {
+      "dot": "rose",
+      "title": "No automated exit",
+      "items": ["Approved and denied are terminal", "No model, retriever, tool, or agent can submit either transition"]
+    }
+  ]
+}

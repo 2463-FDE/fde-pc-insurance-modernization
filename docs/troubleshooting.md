@@ -3,7 +3,7 @@
 ## The app does not start
 
 1. Confirm `python3 --version` is 3.12 or newer and `uv --version` works.
-2. Run `uv sync --dev` from the repository root.
+2. Run `uv sync --locked --group dev` from the repository root.
 3. Reset synthetic state with `uv run python -m scripts.reset_db`.
 4. Start on the documented loopback listener: `uv run python run.py`.
 5. Confirm identity before browsing: `curl -s http://127.0.0.1:8765/api/health` must report `juniper-vale-loss-desk`, `synthetic-local`, and `synthetic`.
@@ -26,4 +26,4 @@ Run the reset command. The local database under `.local/` is disposable and igno
 
 ## Ownership
 
-Use `docs/architecture.md` for code ownership, `docs/roles-and-security.md` for authority, `docs/curriculum-map.md` for objective placement, and `docs/teaching-debt.md` before changing a seam. New learners should start with `docs/ONBOARDING.md`.
+Use `docs/architecture.md` for code ownership, `docs/roles-and-security.md` for authority, `docs/curriculum-map.md` for objective placement, and `docs/teaching-debt.md` before changing a seam. New learners should start with `docs/UA_ONBOARDING.md`.

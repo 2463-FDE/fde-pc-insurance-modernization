@@ -1,30 +1,13 @@
-# Browser boundary correction record
+# Browser boundary correction
 
-Date: 2026-10-30 UTC
+An early public-source research context did not have independently proven local isolation or pre-navigation egress denial. Its browser activity is excluded from passing QA evidence, and the context is permanently ineligible for reuse by this project.
 
-This record preserves a task-owned validation mistake so later evidence does not overstate browser isolation.
+The detailed exposure record is held in the task’s private Firstmate workspace rather than in learner documentation. This repository records only the resulting practice:
 
-## What happened
+- Verify public-source facts through bounded unauthenticated reads of exact official URLs.
+- Treat a session label or failed visible command as insufficient proof of browser ownership, isolation, or blocked navigation.
+- Use browser QA only in a fresh context whose task ownership and local/synthetic boundary are independently established.
+- Establish egress denial before the context’s first navigation.
+- Do not inspect unrelated tabs, history, profiles, cookies, or shared browser processes.
 
-Before the common build contract explicitly said the browser boundary applied to research contexts, the task-owned isolated browser session `fde-insurance-research` attempted an external Google search three times. The command reported that no page was selected, but each attempt still created an external tab that reached a Google automated-traffic interstitial. There was no pre-navigation egress denial, so these were external requests, not blocked-navigation proof.
-
-After selecting an existing blank target, that same session reached these public pages:
-
-- `https://www.ltimindtree.com/industries/insurance/`, which redirected to `https://www.ltm.com/industries/insurance`
-- `https://www.ltm.com/industries/insurance/digital-engineering`
-- `https://www.ltm.com/industries/insurance/leapfrog.html`, which normalized to the extensionless LTM URL
-
-The selected Leapfrog page showed 157 browser network requests. The main LTM document and same-site assets returned responses, and at least one third-party Adobe tag asset also returned a response. Because egress denial was absent, page subresource egress was possible. The earlier statement that source navigation was authorized or proved isolated was incorrect.
-
-## Bounded evidence and uncertainty
-
-- Evidence inspected after correction was limited to the task-owned session’s target list and selected-page request list.
-- No forbidden URL was replayed.
-- No authenticated or personal browser profile was attached.
-- No forms were submitted and no real customer, learner, or production data was entered.
-- Cookies were not inspected. Public pages may have set ordinary site cookies; this remains unverified.
-- The research browser is no longer used for source verification or QA.
-
-## Corrected practice
-
-Official-source facts are reverified with bounded unauthenticated HTTP reads of exact official URLs. Every later browser QA context must be a fresh task-owned context with local-only name resolution or equivalent egress denial established before its first navigation. This incident is excluded from passing browser QA evidence.
+The committed application and its automated tests do not require browser access or public network egress.

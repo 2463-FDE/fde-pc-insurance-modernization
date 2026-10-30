@@ -7,4 +7,4 @@ These standalone local HTML views are generated with Archify from committed repo
 - [SQLite data model](loss-desk-erd.html) — actors, policies, claims, evidence, events, and audit records
 - [Claim authority lifecycle](claim-authority-lifecycle.html) — guarded states and role-owned exits
 
-The candidates and automated delivery receipts live under `.archify/`. Regenerate a view when its cited source ranges or architecture meaning changes.
+The committed candidates live under `.archify/`; machine-specific delivery receipts are ignored. Regenerate a view when its cited source ranges or architecture meaning changes.

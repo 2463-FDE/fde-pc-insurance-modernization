@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Loss Desk claim and evidence journey",
+    "locale": "en",
+    "output": "docs/visualizations/claim-journey.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@localhost:fde-pc-insurance-modernization.git",
+      "link_mode": "local-only",
+      "revision": "115fa15ea3b424203d12872772e17a8d72c608b4"
+    }
+  },
+  "lanes": [
+    {"id": "service_rep", "label": "Policy service representative"},
+    {"id": "evidence_reviewer", "label": "Evidence reviewer"},
+    {"id": "adjuster", "label": "Adjuster"},
+    {"id": "system", "label": "Loss Desk system"},
+    {"id": "exception", "label": "Evidence exception", "variant": "exception"}
+  ],
+  "phases": [
+    {"id": "intake", "label": "Coverage and first notice", "fromCol": 0, "toCol": 1},
+    {"id": "evidence", "label": "Evidence and review", "fromCol": 2, "toCol": 3, "variant": "emphasis"},
+    {"id": "decision", "label": "Decision readiness", "fromCol": 4, "toCol": 5, "variant": "security"}
+  ],
+  "groups": [
+    {"id": "system_evidence", "label": "Append-only evidence trail", "lane": "system", "fromCol": 1, "toCol": 5, "variant": "dashed"},
+    {"id": "rework", "label": "Recoverable evidence loop", "lane": "exception", "fromCol": 2, "toCol": 4, "variant": "security"}
+  ],
+  "mainPath": ["confirm_policy", "record_notice", "append_evidence", "review_evidence", "ready_decision", "human_decision"],
+  "semanticChecks": {
+    "allowedRoots": ["confirm_policy"],
+    "allowedTerminals": ["human_decision", "audit_log"],
+    "requiredEdges": [
+      {"from": "record_notice", "to": "coverage_snapshot"},
+      {"from": "human_decision", "to": "audit_log"}
+    ],
+    "requiredPaths": [
+      {"from": "confirm_policy", "to": "human_decision"},
+      {"from": "record_notice", "to": "audit_log"}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "confirm_policy",
+      "lane": "service_rep",
+      "col": 0,
+      "type": "frontend",
+      "label": "Confirm active policy",
+      "sublabel": "overnight mirror",
+      "sources": [{"path": "app/routes/web.py", "line": 83, "end_line": 104}]
+    },
+    {
+      "id": "record_notice",
+      "lane": "service_rep",
+      "col": 1,
+      "type": "frontend",
+      "label": "Record first notice",
+      "sublabel": "loss date + account",
+      "sources": [{"path": "app/routes/web.py", "line": 125, "end_line": 164}]
+    },
+    {
+      "id": "append_evidence",
+      "lane": "service_rep",
+      "col": 2,
+      "type": "frontend",
+      "label": "Append evidence",
+      "sublabel": "synthetic text only",
+      "sources": [
+        {"path": "app/routes/web.py", "line": 188, "end_line": 211},
+        {"path": "app/services/evidence.py", "line": 15, "end_line": 76}
+      ]
+    },
+    {
+      "id": "review_evidence",
+      "lane": "evidence_reviewer",
+      "col": 3,
+      "type": "security",
+      "label": "Verify or reject",
+      "sublabel": "reviewer note",
+      "sources": [
+        {"path": "app/routes/web.py", "line": 214, "end_line": 235},
+        {"path": "app/services/evidence.py", "line": 78, "end_line": 136}
+      ]
+    },
+    {
+      "id": "ready_decision",
+      "lane": "adjuster",
+      "col": 4,
+      "type": "security",
+      "label": "Move to decision review",
+      "sublabel": "two verified records",
+      "sources": [{"path": "app/services/claims.py", "line": 82, "end_line": 129}]
+    },
+    {
+      "id": "human_decision",
+      "lane": "adjuster",
+      "col": 5,
+      "type": "external",
+      "label": "Record human decision",
+      "sublabel": "approve or deny",
+      "tag": "adjuster only",
+      "sources": [
+        {"path": "app/routes/web.py", "line": 260, "end_line": 279},
+        {"path": "app/services/claims.py", "line": 131, "end_line": 176}
+      ]
+    },
+    {
+      "id": "coverage_snapshot",
+      "lane": "system",
+      "col": 1,
+      "type": "database",
+      "label": "Freeze coverage snapshot",
+      "sublabel": "policy facts at notice",
+      "sources": [{"path": "app/services/claims.py", "line": 29, "end_line": 80}]
+    },
+    {
+      "id": "audit_log",
+      "lane": "system",
+      "col": 5,
+      "type": "database",
+      "label": "Append events and audit",
+      "sublabel": "same transaction",
+      "sources": [
+        {"path": "app/services/claims.py", "line": 160, "end_line": 176},
+        {"path": "app/services/evidence.py", "line": 110, "end_line": 135}
+      ]
+    },
+    {
+      "id": "evidence_required",
+      "lane": "exception",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Evidence required",
+      "sublabel": "return for more proof",
+      "sources": [
+        {"path": "app/domain.py", "line": 78, "end_line": 87},
+        {"path": "app/services/claims.py", "line": 99, "end_line": 109}
+      ]
+    }
+  ],
+  "edges": [
+    {"id": "policy-notice", "from": "confirm_policy", "to": "record_notice", "label": "active term", "variant": "emphasis", "role": "main"},
+    {"id": "notice-evidence", "from": "record_notice", "to": "append_evidence", "label": "claim submitted", "variant": "emphasis", "role": "main"},
+    {"id": "evidence-review", "from": "append_evidence", "to": "review_evidence", "label": "received", "variant": "emphasis", "role": "main"},
+    {"id": "review-ready", "from": "review_evidence", "to": "ready_decision", "label": "verified set", "variant": "security", "role": "main"},
+    {"id": "ready-human", "from": "ready_decision", "to": "human_decision", "label": "authority retained", "variant": "security", "role": "main"},
+    {"id": "freeze", "from": "record_notice", "to": "coverage_snapshot", "label": "copy coverage", "variant": "dashed", "role": "branch"},
+    {"id": "snapshot-audit", "from": "coverage_snapshot", "to": "audit_log", "label": "claim created", "variant": "dashed", "role": "async"},
+    {"id": "decision-audit", "from": "human_decision", "to": "audit_log", "label": "decision + rationale", "variant": "dashed", "role": "branch"},
+    {"id": "review-rework", "from": "review_evidence", "to": "evidence_required", "label": "insufficient proof", "variant": "security", "role": "error"},
+    {"id": "rework-evidence", "from": "evidence_required", "to": "append_evidence", "label": "add or replace source", "variant": "dashed", "role": "return"}
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Happy path",
+      "items": ["Coverage is confirmed before first notice", "Evidence is reviewed before decision readiness", "An adjuster records the terminal decision"]
+    },
+    {
+      "dot": "rose",
+      "title": "Authority boundary",
+      "items": ["Every mutation passes server permission and CSRF checks", "Automation may advise later but cannot approve or deny"]
+    },
+    {
+      "dot": "amber",
+      "title": "Recoverable loop",
+      "items": ["Insufficient evidence returns the claim for more proof", "Events and audit evidence remain append-only"]
+    }
+  ]
+}
