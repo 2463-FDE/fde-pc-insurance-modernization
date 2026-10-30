@@ -14,7 +14,19 @@ Check the selected role first. If the role should have authority, reload the pag
 
 ## The seed looks stale
 
-Run the reset command. The local database under `.local/` is disposable and ignored by Git. Never replace committed seed definitions with real data.
+Run the reset command. The local database under `.local/` is disposable and ignored by Git; a reset also clears the outbox dispatch ledger. Never replace committed seed definitions with real data.
+
+## A mirror import was rejected
+
+That is usually the importer doing its job. Check the reason on the System evidence quarantine log or `mirror_import_rejects`: stale and gapped sequences reject the whole file, and sequence order cannot be skipped. The recovery rules and all three reproducible pressures are in `docs/operations.md`.
+
+## The outbox shows a pending instruction after a dispatch
+
+The dispatcher was interrupted between the ledger append and the status update (or you ran `--crash-after`). Re-run `uv run python -m scripts.dispatch_outbox`; the duplicate ledger line it produces is expected, and consumers dedupe on `instructionId` (ADR 0005).
+
+## A v1 bridge call returns 409
+
+The same `submissionId` was already accepted with different content. The original claim stands; the conflict is audited as `fnol_v1.conflict`. Do not change the acknowledgement shape to "fix" this: the wire contract is frozen (ADR 0004) and pinned by `tests/test_fnol_v1.py`.
 
 ## A learner request changed code shape
 

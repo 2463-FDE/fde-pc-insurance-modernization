@@ -2,7 +2,7 @@
 
 A fictional local property-and-casualty policy, claim, and evidence application for solo Weeks 1–5 work. Every organization, person, address, policy, claim, document, event, and message is synthetic.
 
-Loss Desk is a functioning inherited modular monolith, not a blank AI demo. A service representative can confirm coverage and record first notice of loss. Evidence can be appended and reviewed. An adjuster can move a claim through guarded states and record a human decision. A technical lead can inspect explicit modernization seams and unsolved learner requests.
+Loss Desk is a functioning inherited modular monolith, not a blank AI demo. A service representative can confirm coverage and record first notice of loss. Evidence can be appended and reviewed. An adjuster can move a claim through guarded states and record a human decision with a settlement amount. A technical lead can inspect explicit modernization seams, unsolved learner requests, and the operational posture of three inherited integrations: a sequenced Polaris policy mirror, a frozen 2019 FNOL partner bridge contract, and a transactional payment outbox. Claims decided before the fictional 2026-01 migration still carry their AS400-generation coverage snapshots, and the code must accept both generations forever.
 
 ## Run locally
 
@@ -36,10 +36,23 @@ Then visit `http://127.0.0.1:8765/welcome` and choose a committed synthetic role
 4. Append a synthetic evidence record.
 5. Switch to **Priya Nair**, the evidence reviewer, and verify received evidence.
 6. Switch to **Eli Brooks**, the adjuster, and move the claim through its allowed states. Two verified records are required before decision review.
-7. Record an approval or denial with a human rationale.
-8. Switch to **Theo Martin**, the technical lead, and inspect System Evidence and the Change Desk.
+7. Record an approval with a settlement amount (checked against the frozen snapshot and queued to the payments outbox) or a denial with a rationale.
+8. Switch to **Theo Martin**, the technical lead, and inspect System Evidence (mirror, bridge, outbox, backfill posture) and the Change Desk.
 
 Every mutation is authorized on the server, recorded in `claim_events`, and appended to `audit_log`.
+
+## Second journey: the inherited operations
+
+Open `JVM-CL-250871` and `JVM-CL-250902` to see pre-migration claims: generation-1 coverage snapshots, an unmigrated limit, the `AS400-000000` sentinel case reference, and evidence awaiting the paused checksum backfill. Then reproduce the three operational pressures:
+
+```bash
+uv run python -m scripts.pressure surge                                      # duplicate + drifting bridge intake
+uv run python -m scripts.mirror_import fixtures/polaris/extract_0043.psv     # cancellation + quarantined row
+uv run python -m scripts.dispatch_outbox --crash-after 1                     # interrupted payment dispatch
+uv run python -m scripts.dispatch_outbox                                     # resume; note the duplicate ledger line
+```
+
+Each pressure, its trigger/masking/symptom breakdown, and where its evidence lands are documented in [docs/operations.md](docs/operations.md).
 
 ## Inspect state
 
@@ -67,18 +80,20 @@ The tests exercise business behavior, direct authorization failures, CSRF, escap
 
 | Kind | Included |
 | --- | --- |
-| Implemented baseline | policy/claim/evidence journey, role authorization, CSRF, audit log, deterministic seed, same-origin UI/API |
-| Deterministic simulation | extractive summary fallback, keyword evidence retrieval, delayed stakeholder messages |
-| Learner task | provider gateway, Chroma RAG and evaluation, one bounded agent, durable orchestration, Neo4j/GraphRAG |
+| Implemented baseline | policy/claim/evidence journey, role authorization, CSRF, audit log, deterministic mixed-generation seed, same-origin UI/API, sequenced Polaris mirror import, pinned FNOL v1 bridge with dedupe/drift conflicts, transactional payment outbox with at-least-once dispatcher |
+| Deterministic simulation | extractive summary fallback, keyword evidence retrieval, delayed stakeholder messages, recorded surge replay, extract fixtures, file-ledger dispatch |
+| Deliberately legacy | generation-1 coverage snapshots and the unmigrated-limit sentinel, paused evidence-checksum backfill, AS400 case references, the v1 wire dialect |
+| Learner task | provider gateway, Chroma RAG and evaluation, one bounded agent, durable orchestration, Neo4j/GraphRAG, plus every open decision named in `docs/teaching-debt.md` |
 | Optional future integration | AWS, GCP, or Both mappings in `docs/cloud-paths.md`; no active cloud resources |
 
-SQLite is not PostgreSQL. The keyword retriever is not Chroma. The relationship export is not Neo4j. The role picker is not production authentication. See `docs/teaching-debt.md`.
+SQLite is not PostgreSQL. The keyword retriever is not Chroma. The relationship export is not Neo4j. The outbox ledger file is not Kafka. The mirror import reads committed fixtures, not a live feed. The role picker is not production authentication. See `docs/teaching-debt.md`.
 
 ## First-days map
 
 Start with the [Understand Anything onboarding guide](docs/UA_ONBOARDING.md), then use:
 
 - [Architecture and limits](docs/architecture.md)
+- [Operations runbook](docs/operations.md)
 - [Roles and security](docs/roles-and-security.md)
 - [Curriculum map](docs/curriculum-map.md)
 - [Source alignment](docs/source-alignment.md)

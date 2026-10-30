@@ -5,19 +5,23 @@
 Loss Desk is one FastAPI modular monolith with server-rendered HTML, progressive JavaScript, and SQLite. The application has one process, one database file, one authorization model, and no background worker. This is intentionally smaller than a microservice platform.
 
 ```text
-Browser
-  -> FastAPI web/API routes
-     -> authorization and CSRF boundary
-     -> claim/evidence business services
+Browser                         Legacy FNOL bridge v1 (pinned wire contract)
+  -> FastAPI web/API routes       -> POST /api/v1/fnol + X-Bridge-Key
+     -> authorization and CSRF       -> submissionId dedupe / drift conflict
+     -> claim/evidence services  <---'
      -> repositories
      -> SQLite synthetic state
+          ^                             v (same decision transaction)
+Polaris extract files             payment_instructions outbox
+  -> scripts.mirror_import         -> scripts.dispatch_outbox
+     (sequenced, quarantine)          -> .local/outbox-dispatch.log (at-least-once)
 
 Modernization seams
   -> deterministic ModelGateway fallback
   -> keyword EvidenceRetriever
   -> read-only tool schemas
   -> empty workflow checkpoint protocol
-  -> relational relationship export
+  -> relational relationship export (predates bridge/outbox/mirror tables)
 ```
 
 ## Why this stack
@@ -30,17 +34,23 @@ Modernization seams
 
 ## Honest limits
 
-SQLite is not PostgreSQL. It serializes writes differently, lacks comparable operational behavior, and is not a production scaling claim. The keyword retriever is not Chroma or semantic retrieval. The relationship export is not Neo4j or GraphRAG. The deterministic gateway is not a model. The stakeholder thread is not email. The application has no production identity provider, network integration, hosted telemetry backend, cloud resources, or external document store.
+SQLite is not PostgreSQL. It serializes writes differently, lacks comparable operational behavior, and is not a production scaling claim. The keyword retriever is not Chroma or semantic retrieval. The relationship export is not Neo4j or GraphRAG. The deterministic gateway is not a model. The stakeholder thread is not email. The outbox dispatcher writes a local ledger file; it is not Kafka, a broker, or a payments connection. The Polaris mirror is fed by committed fixture files; there is no live policy-administration feed. The application has no production identity provider, network integration, hosted telemetry backend, cloud resources, or external document store.
 
 ## Inherited constraints
 
-- Policy data is a synthetic overnight mirror and is read-only in Loss Desk.
-- Claim creation freezes the policy coverage JSON at the loss date.
-- Legacy case references remain visible because downstream reconciliation still expects them.
+These are executable, not narrative; each has tests and a reproducible pressure (see `docs/operations.md`).
+
+- Policy data is a read-only mirror of the fictional Polaris system, fed by sequenced pipe-delimited extracts. Stale or gapped files are rejected whole, malformed rows are quarantined, and re-applying a recorded file is an idempotent no-op (ADR 0003).
+- Claim creation freezes the policy coverage JSON at the loss date. Later mirror changes, including cancellation, affect only new intake.
+- Coverage snapshots exist in two permanent generations: pre-migration `schemaVersion: 1` (cents, mainframe codes, and the `lim: 0` unmigrated sentinel) and current `schema_version: 2`. `app/legacy/coverage.py` is the only reader.
+- Partners submit first notice through the frozen 2019 v1 wire contract: MMDDYYYY dates, cause codes, `X-Bridge-Key`, pinned acknowledgements, idempotent `submissionId` dedupe, and audited payload-drift conflicts (ADR 0004).
+- Approvals require a settlement amount checked against the frozen snapshot and queue a `payment-instruction/v1` outbox row in the same transaction. Dispatch is at-least-once; consumers dedupe on `instructionId` (ADR 0005).
+- The evidence-sha256 backfill paused mid-run: migrated evidence may carry an empty checksum, and the `backfill_jobs` ledger says so.
+- Legacy case references remain visible because downstream reconciliation still expects them; `AS400-000000` marks a pre-migration unknown.
 - Evidence is append-only. Review changes status and appends events; it never edits submitted text or checksum.
-- Claims require two verified evidence records before decision review.
-- Only adjusters can change claim state or record a decision.
-- The local role switcher demonstrates authorization behavior; it is explicitly not production authentication.
+- Decided claims are immutable and the audit log is append-only, which is why none of the above history can be cleaned up.
+- Claims require two verified evidence records before decision review, and only adjusters change claim state or record a decision.
+- The local role switcher demonstrates authorization behavior; it is explicitly not production authentication. The `fnol.bridge` system actor is not a persona.
 
 ## Service ownership
 
@@ -48,11 +58,13 @@ SQLite is not PostgreSQL. It serializes writes differently, lacks comparable ope
 | --- | --- | --- |
 | HTTP and security headers | `app/main.py`, `app/routes/` | local entrypoints, CSP, forms, JSON responses |
 | Authorization | `app/auth.py`, `app/domain.py` | role permissions, CSRF, actor cookie lookup |
-| Claim behavior | `app/services/claims.py` | first notice, state gates, human decisions, audit events |
+| Claim behavior | `app/services/claims.py` | first notice, state gates, human decisions, frozen-limit checks, audit events |
 | Evidence behavior | `app/services/evidence.py` | append-only evidence and review outcomes |
+| Legacy integrations | `app/legacy/` | snapshot generations, Polaris extract import, v1 bridge contract |
+| Payment outbox | `app/services/outbox.py`, `scripts/dispatch_outbox.py` | transactional enqueue and at-least-once local dispatch |
 | Persistence | `app/db.py`, `app/repositories.py`, `app/seed.py` | schema, deterministic fixtures, query shape |
 | Curriculum seams | `app/modernization/` | deterministic baseline interfaces and planned extension points |
-| Scenario content | `training/` | unsolved requests, delayed messages, visible eval cases |
+| Scenario content | `training/`, `fixtures/` | unsolved requests, delayed messages, eval cases, recorded extracts and surge traffic |
 
 ## Request trace
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "fictional": true,
   "requests": [
     {
@@ -7,21 +7,22 @@
       "week": 1,
       "title": "Put a budgeted model gateway behind claim summaries",
       "request": "The claims director wants a concise evidence summary before morning review, but the starter must remain useful when no provider is configured.",
-      "business_pressure": "Supervisors are manually reading every evidence note before assigning work.",
-      "inherited_constraint": "The current deterministic gateway is extractive, the legacy case reference cannot leave the server, and no model may change claim state.",
+      "business_pressure": "Supervisors are manually reading every evidence note before assigning work, and surge mornings after a wind event double the queue.",
+      "inherited_constraint": "The current deterministic gateway is extractive. Summaries must handle both coverage snapshot generations: a generation-1 claim can carry a 'Not migrated' limit the summary must not invent a number for. The legacy case reference (AS400-*) cannot leave the server, and no model may change claim state.",
       "service_seam": "app.modernization.contracts.ModelGateway",
-      "local_evidence": "Use synthetic claim fixtures, record provider/model/version/unit counts/cost estimates, and prove the deterministic fallback.",
+      "local_evidence": "Use synthetic claim fixtures including JVM-CL-250871 and JVM-CL-250902 (generation-1 snapshots, one unmigrated limit), record provider/model/version/unit counts/cost estimates, and prove the deterministic fallback.",
       "acceptance_boundaries": [
         "Keep the local rules provider as the default and test it without credentials.",
         "Return validated structured output with a prompt version and explicit fallback signal.",
+        "Summaries of generation-1 claims must state the unmigrated-limit gap, never a fabricated amount.",
         "Enforce a per-request output ceiling, retry/backoff policy, and a feature budget record.",
         "Document AWS, GCP, and parity-check mappings without making live provider calls.",
-        "Do not expose policyholder fields beyond the minimum synthetic context required."
+        "Do not expose policyholder fields or AS400 case references beyond the minimum synthetic context required."
       ],
       "coaching_prompts": [
         "Which failures belong in the gateway and which belong in the caller?",
         "How will you prove a fallback happened rather than silently presenting it as model output?",
-        "What budget dimension can be tested deterministically?"
+        "What should a summary say about a limit that never left Polaris?"
       ]
     },
     {
@@ -30,20 +31,21 @@
       "title": "Retrieve the right evidence, then prove it",
       "request": "Adjusters need cited answers about a claim’s evidence. Keyword overlap currently misses paraphrases and cannot explain retrieval quality.",
       "business_pressure": "Evidence reviewers are repeating document searches when terms differ between the caller and the estimate.",
-      "inherited_constraint": "Evidence is synthetic plain text, metadata scopes every search to one claim, and SQLite is the system of record for this starter.",
+      "inherited_constraint": "Evidence is synthetic plain text, metadata scopes every search to one claim, and SQLite is the system of record. Rows migrated from the AS400 document store carry a '[AS400 DMS migration 2026-01-15]' prefix and, where the paused evidence-sha256-backfill never ran, an empty checksum; ingestion must carry that provenance instead of treating migrated noise as content.",
       "service_seam": "app.modernization.contracts.EvidenceRetriever",
-      "local_evidence": "Run the committed evaluation cases and report context recall, answer relevance, faithfulness, and known misses.",
+      "local_evidence": "Run the committed evaluation cases and report context recall, answer relevance, faithfulness, and known misses, including the migrated-prefix cases on JVM-CL-250871.",
       "acceptance_boundaries": [
-        "Build a reproducible ingestion and chunking path over the synthetic corpus.",
+        "Build a reproducible ingestion and chunking path over the synthetic corpus, preserving migration provenance and the missing-checksum flag as metadata.",
         "Use Chroma locally with persistent and ephemeral modes documented honestly.",
         "Return evidence citations and reject cross-claim leakage.",
         "Compare at least two retrieval strategies and one reranking choice.",
+        "Show at least one evaluation case where the migration prefix would pollute retrieval if ingested naively.",
         "Preserve optional ECS/GKE and BigQuery/Vertex AI Search mappings as later profiles only."
       ],
       "coaching_prompts": [
         "Which chunk boundary preserves the claim fact the current baseline loses?",
         "What negative case proves metadata filtering is not cosmetic?",
-        "Which metric can improve while answer quality gets worse?"
+        "Should a migrated record with no checksum rank the same as a verified one, and who decides?"
       ]
     },
     {
@@ -52,13 +54,14 @@
       "title": "Add a bounded adjuster assistant with inspectable tools",
       "request": "The technical lead wants one agent that identifies missing evidence and drafts a next-step note. It must never decide a claim or widen its own authority.",
       "business_pressure": "Adjusters spend time comparing the same coverage, evidence, and state fields before requesting one more item.",
-      "inherited_constraint": "The starter exposes two read-only tool schemas, server permissions remain authoritative, and every tool call needs an audit correlation.",
+      "inherited_constraint": "The starter exposes two read-only tool schemas, server permissions remain authoritative, and every tool call needs an audit correlation. Claims created by the FNOL partner bridge are attributed to a system actor, and a tool reading a generation-1 claim will see 'Not migrated' limits the assistant must surface rather than guess around.",
       "service_seam": "app.modernization.local_baseline.TOOL_SPECS",
-      "local_evidence": "Replay a synthetic claim run from traces and show tool error, retry, confidence, and human-approval behavior.",
+      "local_evidence": "Replay a synthetic claim run from traces, including one bridge-created claim and one generation-1 claim, and show tool error, retry, confidence, and human-approval behavior.",
       "acceptance_boundaries": [
         "Use LangChain v1 single-agent patterns and justify the selected pattern.",
         "Validate tool inputs against explicit schemas and preserve idempotency.",
         "Require human approval before any drafted request becomes a claim event.",
+        "Surface unmigrated generation-1 limits as an explicit gap in the draft, never as an estimated figure.",
         "Emit structured logs and OpenTelemetry-compatible spans with no synthetic PII in attributes.",
         "Keep MCP resources and tools scoped to the same server authorization rules."
       ],
@@ -72,22 +75,23 @@
       "id": "JVM-404",
       "week": 4,
       "title": "Coordinate catastrophe intake without a chatty agent swarm",
-      "request": "A simulated wind event creates several related claims. The lead asks for coordinated intake, evidence triage, and assignment with a durable human interruption.",
-      "business_pressure": "The existing single-claim flow makes cross-claim coordination manual during a surge.",
-      "inherited_constraint": "One modular application remains the deployment unit. The starter includes no orchestration runtime and no hidden background workers.",
+      "request": "A simulated wind event creates several related claims through the legacy bridge. The lead asks for coordinated intake, evidence triage, and assignment with a durable human interruption.",
+      "business_pressure": "Run `uv run python -m scripts.pressure surge` to reproduce the morning: duplicate bridge retries, a payload-drift conflict, a retired cause code, and an expired policy arrive together while the single-claim flow stays manual.",
+      "inherited_constraint": "One modular application remains the deployment unit. The FNOL bridge dedupes on submissionId and the v1 acknowledgement contract is pinned by golden tests; orchestration must sit behind that contract, not replace it. The payment outbox is at-least-once with consumer-side dedupe, which is the same durability discipline a resumable workflow needs. The starter includes no orchestration runtime and no hidden background workers.",
       "service_seam": "app.modernization.contracts.WorkflowCheckpointStore",
-      "local_evidence": "Demonstrate conditional routing, checkpoint recovery, token-budget limits, provider swap, and a human resume path on synthetic fixtures.",
+      "local_evidence": "Demonstrate conditional routing, checkpoint recovery, token-budget limits, provider swap, and a human resume path on the replayed surge fixtures, including the payload-drift conflict as a human-escalation branch.",
       "acceptance_boundaries": [
         "Defend LangGraph, CrewAI Flow, or a smaller alternative against the actual workflow.",
         "Use typed shared state and structural handoffs rather than conversation transcripts.",
         "Bound retries, fan-out, recursion, and per-agent token budgets.",
-        "Persist checkpoints locally and prove resume after interruption.",
+        "Persist checkpoints locally and prove resume after interruption, mirroring the outbox dispatcher's crash-after rehearsal.",
+        "Keep the v1 bridge contract tests green; the surge replay must produce identical acknowledgements before and after orchestration.",
         "Correlate traces across every worker and preserve the deterministic no-provider path."
       ],
       "coaching_prompts": [
         "Which step truly needs an agent rather than a function?",
         "What state must survive a process restart?",
-        "How will a human know what changed while the run was paused?"
+        "The drifted second call for RB-7731 reports worse damage. Who should see that, and through which state?"
       ]
     },
     {
@@ -95,15 +99,16 @@
       "week": 5,
       "title": "Model policy, claim, and evidence relationships as context",
       "request": "The claims architect wants relationship-aware context for recurring locations and evidence, without pretending the relational export is already a knowledge graph.",
-      "business_pressure": "Flat retrieval cannot answer path questions such as which evidence supports claims against the same policy snapshot.",
-      "inherited_constraint": "The starter’s `/api/relationships` endpoint is a relational JSON export only. Neo4j, Cypher, and GraphRAG are not active.",
+      "business_pressure": "The wind-event surge files several claims around Alder Fork in one night. Flat retrieval cannot answer path questions such as which open claims share a location and a cause with a prior approved loss.",
+      "inherited_constraint": "The starter’s `/api/relationships` endpoint is a relational JSON export only, and it predates the depth work: it does not know fnol_submissions, payment_instructions, or mirror_extracts exist, and it flattens both coverage snapshot generations. Neo4j, Cypher, and GraphRAG are not active.",
       "service_seam": "app.modernization.local_baseline.relationship_export",
-      "local_evidence": "Commit the graph model, constraints, import run, Cypher quality cases, context assembly evidence, and a relational/vector/graph trade-off ADR.",
+      "local_evidence": "Commit the graph model, constraints, import run, Cypher quality cases, context assembly evidence, and a relational/vector/graph trade-off ADR, including at least one path query over the surge claims and one over the Polaris mirror lineage.",
       "acceptance_boundaries": [
-        "Design labels, relationships, properties, constraints, and indexes before import.",
+        "Design labels, relationships, properties, constraints, and indexes before import, deciding explicitly how bridge submissions, payment instructions, and extract lineage enter the model.",
         "Run Neo4j locally in an optional profile and keep the application usable without it.",
         "Test variable-length and filtered Cypher paths against synthetic cases.",
         "Compare Chroma plus Neo4j context with each store alone.",
+        "Represent snapshot generation and the unmigrated sentinel honestly rather than coercing them into one shape.",
         "Document self-managed and Aura deployment topology without provisioning either."
       ],
       "coaching_prompts": [
