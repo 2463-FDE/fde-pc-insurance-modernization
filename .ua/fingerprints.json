@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "bd4f90cf85ee212d2f3fd0227a344915821fd920",
-  "generatedAt": "2026-10-30T05:01:18.088Z",
+  "gitCommitHash": "1597eed16b9c507d2bf37ce2ee1472ef82843744",
+  "generatedAt": "2026-10-30T05:21:45.058Z",
   "files": {
     "AGENTS.md": {
       "filePath": "AGENTS.md",
@@ -35,7 +35,7 @@
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "603827b56c6ed2fb5781f21a9195e0f37f3ae7a0fdd137ae747ac9a259376e04",
+      "contentHash": "f3fc70019dbd3a0eef8e752c3521504e19b75209d0a21b82f65d4e284bd1f9f1",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1428,12 +1428,12 @@
     },
     "app/static/css/app.css": {
       "filePath": "app/static/css/app.css",
-      "contentHash": "90e633258f0f45f58577819e6299017b42f135aae6558e263f7930f9497ebc83",
+      "contentHash": "dc892b90619f9ed5b2d7bc94c68e706aa1be095808f14b19cac322bbfafe1361",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 412,
+      "totalLines": 413,
       "hasStructuralAnalysis": false
     },
     "app/static/css/tokens.css": {
@@ -1448,7 +1448,7 @@
     },
     "app/static/js/app.js": {
       "filePath": "app/static/js/app.js",
-      "contentHash": "e74c17954f90a760aec0fa47f4d0b86e03aa3e4913d5070b7963458885c9704d",
+      "contentHash": "31901d74542e181233c91a67025f032d32bd3be7abbe89054ad52032c93f86e9",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1478,7 +1478,7 @@
     },
     "app/templates/claim_detail.html": {
       "filePath": "app/templates/claim_detail.html",
-      "contentHash": "cd97aa7aca58ab1a3b3ab638f4f78e9ec2e57ecf55e22d5ce6d34ad9c912be63",
+      "contentHash": "1536675bd41319cc05e726c16a4969f09182764a7b93e90e4aec4380a4047a4e",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1568,7 +1568,7 @@
     },
     "docs/UA_ONBOARDING.md": {
       "filePath": "docs/UA_ONBOARDING.md",
-      "contentHash": "77bdba2e5617591f9eacb992272e63fe5b93103d1360c1bb25faf621f44c030d",
+      "contentHash": "b201e0eff7d1d2a063351c44f43a47fceba30c07adadf93b96d0bb6d21fab5a8",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1706,14 +1706,24 @@
       "totalLines": 14,
       "hasStructuralAnalysis": false
     },
-    "docs/validation/hallmark.md": {
-      "filePath": "docs/validation/hallmark.md",
-      "contentHash": "2107c87b574f496a6ebe74f1d23901e1c822abb1302c34b1fb76301c489fd7c4",
+    "docs/validation/browser-matrix.md": {
+      "filePath": "docs/validation/browser-matrix.md",
+      "contentHash": "b84dea46b7c953503440d209c68ee12cdd1a21d34b56eb995ce59f2d0e6f7ece",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 18,
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "docs/validation/hallmark.md": {
+      "filePath": "docs/validation/hallmark.md",
+      "contentHash": "a7812295e46e55987831bf9cf9f3413ab6ea278a8c50c3637a276ecbf0a051d8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
       "hasStructuralAnalysis": false
     },
     "docs/visualizations/README.md": {
@@ -2259,7 +2269,7 @@
     },
     "tests/test_pages.py": {
       "filePath": "tests/test_pages.py",
-      "contentHash": "5a2c7a017564f4d0a595265d1f0405c2caf67820f7fb1e6fcd5ff0183d365faf",
+      "contentHash": "359e177bbd2fc09f7bf3ff9ccef31ec5b164fcb4da4ee067fd001867e6124eec",
       "functions": [
         {
           "name": "test_role_specific_navigation_and_permission_state",
@@ -2278,6 +2288,14 @@
           "lineCount": 7
         },
         {
+          "name": "test_evidence_form_remains_available_without_javascript",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
           "name": "test_claim_and_policy_links_resolve",
           "params": [
             "client"
@@ -2289,6 +2307,12 @@
       "classes": [],
       "imports": [
         {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
           "source": "tests.conftest",
           "specifiers": [
             "choose_role"
@@ -2298,9 +2322,10 @@
       "exports": [
         "test_role_specific_navigation_and_permission_state",
         "test_empty_error_and_not_found_states",
+        "test_evidence_form_remains_available_without_javascript",
         "test_claim_and_policy_links_resolve"
       ],
-      "totalLines": 44,
+      "totalLines": 55,
       "hasStructuralAnalysis": true
     },
     "tests/test_security.py": {

@@ -19,8 +19,8 @@
       "Uvicorn"
     ],
     "description": "Synthetic local P&C policy, claim, and evidence brownfield for Weeks 1-5. It implements a synthetic local policy, claim, and evidence journey with bounded Weeks 1-5 modernization seams.",
-    "analyzedAt": "2026-10-30T05:01:17.948228Z",
-    "gitCommitHash": "bd4f90cf85ee212d2f3fd0227a344915821fd920"
+    "analyzedAt": "2026-10-30T05:21:44.849399Z",
+    "gitCommitHash": "1597eed16b9c507d2bf37ce2ee1472ef82843744"
   },
   "nodes": [
     {
@@ -1309,8 +1309,8 @@
       "name": "test_role_specific_navigation_and_permission_state",
       "filePath": "tests/test_pages.py",
       "lineRange": [
-        6,
-        20
+        8,
+        22
       ],
       "summary": "Executable test that proves role specific navigation and permission state.",
       "tags": [
@@ -1326,8 +1326,8 @@
       "name": "test_empty_error_and_not_found_states",
       "filePath": "tests/test_pages.py",
       "lineRange": [
-        23,
-        29
+        25,
+        31
       ],
       "summary": "Executable test that proves empty error and not found states.",
       "tags": [
@@ -1343,8 +1343,8 @@
       "name": "test_claim_and_policy_links_resolve",
       "filePath": "tests/test_pages.py",
       "lineRange": [
-        32,
-        43
+        43,
+        54
       ],
       "summary": "Executable test that proves claim and policy links resolve.",
       "tags": [
@@ -1825,7 +1825,7 @@
       "type": "file",
       "name": "claim_detail.html",
       "filePath": "app/templates/claim_detail.html",
-      "summary": "Core claim workspace joining frozen coverage, reported account, role-gated actions, append-only evidence, reviewer forms, checksums, and timeline.",
+      "summary": "Core claim workspace joining frozen coverage, role-gated actions, append-only evidence, reviewer forms, checksums, timeline, and a no-JavaScript evidence fallback.",
       "tags": [
         "ui",
         "server-rendered",
@@ -2163,7 +2163,7 @@
       "type": "file",
       "name": "app.css",
       "filePath": "app/static/css/app.css",
-      "summary": "Responsive application styling for the work rail, ledgers, forms, evidence line, permission states, mobile tables, welcome view, focus, and reduced motion.",
+      "summary": "Responsive workbench styling for rails, ledgers, forms, progressive disclosures, permission states, mobile tables, focus, and reduced motion.",
       "tags": [
         "ui",
         "design-system",
@@ -2478,6 +2478,36 @@
         "training",
         "synthetic-data",
         "curriculum"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/validation/browser-matrix.md",
+      "type": "document",
+      "name": "browser-matrix.md",
+      "filePath": "docs/validation/browser-matrix.md",
+      "summary": "Records the independently contained Chrome viewport, keyboard, permission, error, reduced-motion, no-JavaScript, and native 200% zoom acceptance evidence.",
+      "tags": [
+        "documentation",
+        "onboarding",
+        "project-evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_pages.py:test_evidence_form_remains_available_without_javascript",
+      "type": "function",
+      "name": "test_evidence_form_remains_available_without_javascript",
+      "filePath": "tests/test_pages.py",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Executable test that proves the evidence form remains available without JavaScript.",
+      "tags": [
+        "test",
+        "executable-evidence",
+        "behavior"
       ],
       "complexity": "simple"
     }
@@ -4197,6 +4227,55 @@
       "type": "defines_schema",
       "direction": "forward",
       "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_pages.py",
+      "target": "function:tests/test_pages.py:test_evidence_form_remains_available_without_javascript",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/validation/browser-matrix.md",
+      "target": "file:app/templates/claim_detail.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/validation/browser-matrix.md",
+      "target": "file:app/static/css/app.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/validation/browser-matrix.md",
+      "target": "file:app/static/js/app.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/validation/browser-matrix.md",
+      "target": "file:tests/test_pages.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/validation/browser-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/validation/hallmark.md",
+      "target": "document:docs/validation/browser-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
     }
   ],
   "layers": [
@@ -4321,7 +4400,8 @@
       "supportingNodeIds": [
         "function:tests/test_business_journey.py:test_complete_claim_evidence_and_decision_journey",
         "function:tests/test_security.py:test_server_rejects_forbidden_mutation_even_when_called_directly",
-        "function:tests/test_handoff.py:test_engineering_evidence_example_validates_and_contains_no_records"
+        "function:tests/test_handoff.py:test_engineering_evidence_example_validates_and_contains_no_records",
+        "function:tests/test_pages.py:test_evidence_form_remains_available_without_javascript"
       ]
     },
     {
@@ -4359,7 +4439,8 @@
         "document:docs/adr/0002-human-authority.md",
         "document:docs/validation/browser-boundary-incident.md",
         "document:docs/validation/hallmark.md",
-        "document:docs/visualizations/README.md"
+        "document:docs/visualizations/README.md",
+        "document:docs/validation/browser-matrix.md"
       ],
       "supportingNodeIds": []
     }
@@ -4455,12 +4536,13 @@
     {
       "order": 8,
       "title": "Finish with evidence, diagrams, and handoff",
-      "description": "Run security, documentation, Hallmark, and handoff checks; then use the visual index and teaching-debt register to verify that architecture claims and intentional limits remain current.",
+      "description": "Run security, documentation, Hallmark, contained real-browser, and handoff checks; then use the visual index and teaching-debt register to verify that architecture claims and intentional limits remain current.",
       "nodeIds": [
         "function:tests/test_security.py:test_server_rejects_forbidden_mutation_even_when_called_directly",
         "function:tests/test_handoff.py:test_engineering_evidence_example_validates_and_contains_no_records",
         "file:scripts/check_docs.py",
         "file:scripts/render_hallmark_snapshots.py",
+        "document:docs/validation/browser-matrix.md",
         "document:docs/visualizations/README.md",
         "config:handoff/engineering-evidence-v1.schema.json",
         "document:docs/teaching-debt.md"
