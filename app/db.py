@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS actors (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     role TEXT NOT NULL,
-    title TEXT NOT NULL
+    title TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'person'
 );
 
 CREATE TABLE IF NOT EXISTS policies (
@@ -86,6 +87,59 @@ CREATE TABLE IF NOT EXISTS audit_log (
     entity_id TEXT NOT NULL,
     details_json TEXT NOT NULL,
     created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS fnol_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    submission_id TEXT NOT NULL UNIQUE,
+    payload_sha256 TEXT NOT NULL,
+    claim_id INTEGER NOT NULL REFERENCES claims(id),
+    received_count INTEGER NOT NULL DEFAULT 1,
+    conflict_count INTEGER NOT NULL DEFAULT 0,
+    first_received_at TEXT NOT NULL,
+    last_received_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS mirror_extracts (
+    sequence INTEGER PRIMARY KEY,
+    extract_file TEXT NOT NULL,
+    extract_sha256 TEXT NOT NULL,
+    generated_at TEXT NOT NULL,
+    applied_at TEXT NOT NULL,
+    row_count INTEGER NOT NULL,
+    applied_count INTEGER NOT NULL,
+    rejected_count INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS mirror_import_rejects (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sequence INTEGER NOT NULL,
+    line_number INTEGER NOT NULL,
+    raw_line TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS payment_instructions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    instruction_id TEXT NOT NULL UNIQUE,
+    message_version TEXT NOT NULL,
+    claim_id INTEGER NOT NULL REFERENCES claims(id),
+    payload_json TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    dispatch_attempts INTEGER NOT NULL DEFAULT 0,
+    dispatched_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS backfill_jobs (
+    job_name TEXT PRIMARY KEY,
+    description TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    completed_at TEXT,
+    processed_count INTEGER NOT NULL,
+    remaining_count INTEGER NOT NULL,
+    notes TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_claims_policy ON claims(policy_id);

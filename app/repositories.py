@@ -18,9 +18,11 @@ class Repositories:
             row = connection.execute("SELECT * FROM actors WHERE id = ?", (actor_id,)).fetchone()
         return actor_from_row(row)
 
-    def list_actors(self) -> list[Actor]:
+    def list_actors(self, *, kind: str = "person") -> list[Actor]:
         with connect(self.database_path) as connection:
-            rows = connection.execute("SELECT * FROM actors ORDER BY rowid").fetchall()
+            rows = connection.execute(
+                "SELECT * FROM actors WHERE kind = ? ORDER BY rowid", (kind,)
+            ).fetchall()
         return [actor_from_row(row) for row in rows if row is not None]
 
     def dashboard(self) -> dict[str, Any]:
@@ -117,6 +119,7 @@ class Repositories:
                 """
                 SELECT c.*, p.policy_number, p.holder_name, p.property_address,
                        p.effective_date, p.expiry_date, p.mirror_updated_at,
+                       p.status AS policy_status, p.coverage_json AS policy_coverage_json,
                        a.name AS assigned_name, a.title AS assigned_title
                 FROM claims c
                 JOIN policies p ON p.id = c.policy_id
@@ -179,6 +182,62 @@ class Repositories:
             item["details"] = json.loads(item.pop("details_json"))
             result.append(item)
         return result
+
+    def operations(self) -> dict[str, Any]:
+        """Operational posture for the system page: mirror, bridge, outbox, backfill."""
+        with connect(self.database_path) as connection:
+            extract = connection.execute(
+                "SELECT * FROM mirror_extracts ORDER BY sequence DESC LIMIT 1"
+            ).fetchone()
+            reject_total = connection.execute(
+                "SELECT COUNT(*) AS count FROM mirror_import_rejects"
+            ).fetchone()["count"]
+            recent_rejects = connection.execute(
+                "SELECT * FROM mirror_import_rejects ORDER BY id DESC LIMIT 5"
+            ).fetchall()
+            policy_count = connection.execute("SELECT COUNT(*) AS count FROM policies").fetchone()[
+                "count"
+            ]
+            outbox = connection.execute(
+                """
+                SELECT
+                    SUM(CASE WHEN status = 'PENDING' THEN 1 ELSE 0 END) AS pending,
+                    SUM(CASE WHEN status = 'DISPATCHED' THEN 1 ELSE 0 END) AS dispatched,
+                    SUM(dispatch_attempts) AS attempts
+                FROM payment_instructions
+                """
+            ).fetchone()
+            oldest_pending = connection.execute(
+                "SELECT instruction_id, created_at FROM payment_instructions "
+                "WHERE status = 'PENDING' ORDER BY id LIMIT 1"
+            ).fetchone()
+            bridge = connection.execute(
+                """
+                SELECT COUNT(*) AS submissions,
+                       COALESCE(SUM(received_count - 1), 0) AS duplicate_retries,
+                       COALESCE(SUM(conflict_count), 0) AS conflicts
+                FROM fnol_submissions
+                """
+            ).fetchone()
+            backfills = connection.execute(
+                "SELECT * FROM backfill_jobs ORDER BY job_name"
+            ).fetchall()
+        return {
+            "mirror": {
+                "extract": dict(extract) if extract else None,
+                "policy_count": policy_count,
+                "reject_total": reject_total,
+                "recent_rejects": [dict(row) for row in recent_rejects],
+            },
+            "outbox": {
+                "pending": outbox["pending"] or 0,
+                "dispatched": outbox["dispatched"] or 0,
+                "attempts": outbox["attempts"] or 0,
+                "oldest_pending": dict(oldest_pending) if oldest_pending else None,
+            },
+            "bridge": dict(bridge),
+            "backfills": [dict(row) for row in backfills],
+        }
 
     @staticmethod
     def _policy(row: Any) -> dict[str, Any]:

@@ -82,11 +82,24 @@ def test_complete_claim_evidence_and_decision_journey(client, app):
     )
     assert ready.status_code == 303
     page = client.get(f"/claims/{claim_number}")
+    missing_amount = client.post(
+        f"/claims/{claim_number}/decision",
+        data={
+            "csrf": csrf_from(page),
+            "decision": "APPROVED",
+            "reason": "Coverage snapshot and verified synthetic evidence support this decision.",
+        },
+        follow_redirects=True,
+    )
+    assert "settlement amount" in missing_amount.text
+
+    page = client.get(f"/claims/{claim_number}")
     decided = client.post(
         f"/claims/{claim_number}/decision",
         data={
             "csrf": csrf_from(page),
             "decision": "APPROVED",
+            "approved_amount": "2300",
             "reason": "Coverage snapshot and verified synthetic evidence support this decision.",
         },
         follow_redirects=False,
@@ -104,7 +117,13 @@ def test_complete_claim_evidence_and_decision_journey(client, app):
                 (claim_number, received[0]["evidence_number"]),
             )
         }
+        instruction = connection.execute(
+            "SELECT pi.* FROM payment_instructions pi "
+            "JOIN claims c ON c.id = pi.claim_id WHERE c.claim_number = ?",
+            (claim_number,),
+        ).fetchone()
     assert {"claim.create", "claim.transition", "claim.decide", "evidence.review"} <= audit_actions
+    assert instruction is not None and instruction["status"] == "PENDING"
 
 
 def test_ready_for_decision_requires_two_verified_records(client):

@@ -2,20 +2,25 @@
 {% block content %}
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/policies">Policies</a><span aria-hidden="true">/</span><code>{{ policy.policy_number }}</code></nav>
 <header class="page-head page-head--split">
-  <div><h1>{{ policy.policy_number }}</h1><p>{{ policy.holder_name }}, {{ policy.property_address }}</p></div>
-  {% if 'create_claim' in permissions %}<a class="button button--primary" href="/claims/new?policy_number={{ policy.policy_number }}">Record loss</a>{% endif %}
+  <div><div class="claim-id-line"><h1>{{ policy.policy_number }}</h1><span class="status status--{{ policy.status|lower }}">{{ policy.status|title }}</span></div><p>{{ policy.holder_name }}, {{ policy.property_address }}</p></div>
+  {% if 'create_claim' in permissions and policy.status == 'ACTIVE' %}<a class="button button--primary" href="/claims/new?policy_number={{ policy.policy_number }}">Record loss</a>{% endif %}
 </header>
+{% if policy.status != 'ACTIVE' %}<div class="notice notice--error" role="note">Polaris marks this policy {{ policy.status|lower }}. New first notices are rejected; claims already frozen against it continue under their snapshots.</div>{% endif %}
 <section class="record-grid">
   <div class="record-sheet">
     <h2>Coverage on the mirror</h2>
+    {% set view = policy.coverage|coverage %}
     <dl class="fact-grid">
-      {% for key, value in policy.coverage.items() %}
-      <div><dt>{{ key|replace('_', ' ')|title }}</dt><dd>{{ value|money }}</dd></div>
+      {% for line in view.lines %}
+      <div><dt>{{ line.label }}</dt><dd>{% if line.amount_usd is none %}<span class="unmigrated-mark">Not migrated</span>{% else %}{{ line.amount_usd|money }}{% endif %}</dd></div>
+      {% endfor %}
+      {% for line in view.deductibles %}
+      <div><dt>{{ line.label }}</dt><dd>{% if line.amount_usd is none %}<span class="unmigrated-mark">Not migrated</span>{% else %}{{ line.amount_usd|money }}{% endif %}</dd></div>
       {% endfor %}
       <div><dt>Policy term</dt><dd>{{ policy.effective_date }} to {{ policy.expiry_date }}</dd></div>
       <div><dt>Mirror refreshed</dt><dd>{{ policy.mirror_updated_at }}</dd></div>
     </dl>
-    <p class="constraint-note">Inherited constraint: the mirror refreshes overnight. A new claim freezes this coverage JSON so later mirror changes do not rewrite loss-date evidence.</p>
+    <p class="constraint-note">Inherited constraint: this row is a read-only nightly Polaris mirror fed by sequenced extracts. A new claim freezes this coverage JSON so later mirror changes do not rewrite loss-date evidence.</p>
   </div>
   <div class="record-sheet">
     <h2>Claim history</h2>

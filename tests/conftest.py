@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.main import create_app
+from app.seed import seed_database
 
 
 @pytest.fixture
@@ -17,6 +18,7 @@ def app(tmp_path):
         environment_name="synthetic-test",
         seed_on_start=True,
     )
+    seed_database(settings.database_path)
     return create_app(settings)
 
 

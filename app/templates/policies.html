@@ -22,7 +22,7 @@
     <dl>
       <div><dt>Term</dt><dd>{{ policy.effective_date }} to {{ policy.expiry_date }}</dd></div>
       <div><dt>Claims</dt><dd>{{ policy.claim_count }}</dd></div>
-      <div><dt>Status</dt><dd><span class="status status--active">{{ policy.status|title }}</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status status--{{ policy.status|lower }}">{{ policy.status|title }}</span></dd></div>
     </dl>
   </article>
   {% else %}

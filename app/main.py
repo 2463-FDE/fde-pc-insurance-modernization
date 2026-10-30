@@ -9,13 +9,15 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import STATIC_DIR, TEMPLATES_DIR, Settings
 from app.domain import ALLOWED_TRANSITIONS
+from app.legacy.coverage import coverage_view
+from app.legacy.fnol_v1 import FnolBridgeService
 from app.modernization.local_baseline import (
     TOOL_SPECS,
     DeterministicSummaryGateway,
     KeywordEvidenceRetriever,
 )
 from app.repositories import Repositories
-from app.routes import api, web
+from app.routes import api, api_v1, web
 from app.routes.context import page_context
 from app.seed import seed_database
 from app.services.claims import ClaimService
@@ -53,11 +55,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     repositories = Repositories(active_settings.database_path)
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     templates.env.filters["money"] = lambda value: f"${value:,.0f}"
+    templates.env.filters["coverage"] = coverage_view
     app.state.settings = active_settings
     app.state.repositories = repositories
     app.state.templates = templates
     app.state.claim_service = ClaimService(repositories)
     app.state.evidence_service = EvidenceService(repositories)
+    app.state.fnol_bridge = FnolBridgeService(repositories, app.state.claim_service)
     app.state.model_gateway = DeterministicSummaryGateway()
     app.state.retriever = KeywordEvidenceRetriever(repositories)
     app.state.tool_specs = TOOL_SPECS
@@ -66,6 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     app.include_router(web.router)
     app.include_router(api.router)
+    app.include_router(api_v1.router)
 
     @app.middleware("http")
     async def secure_local_response(request: Request, call_next):

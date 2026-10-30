@@ -15,6 +15,7 @@ from app.auth import (
 )
 from app.config import TRAINING_DIR
 from app.domain import ClaimStatus, DomainError, EvidenceStatus, Permission
+from app.legacy.coverage import coverage_view
 from app.routes.context import page_context
 
 router = APIRouter()
@@ -172,6 +173,11 @@ def claim_detail(request: Request, claim_number: str):
         raise HTTPException(status_code=404, detail="Claim not found.")
     current = ClaimStatus(claim["status"])
     transitions = [item.value for item in request.app.state.allowed_transitions[current]]
+    snapshot_view = coverage_view(claim["coverage_snapshot"])
+    mirror_diverged = (
+        claim["policy_status"] != "ACTIVE"
+        or json.loads(claim["policy_coverage_json"]) != claim["coverage_snapshot"]
+    )
     return templates(request).TemplateResponse(
         request,
         "claim_detail.html",
@@ -179,6 +185,8 @@ def claim_detail(request: Request, claim_number: str):
             request,
             title=claim_number,
             claim=claim,
+            snapshot_view=snapshot_view,
+            mirror_diverged=mirror_diverged,
             transitions=transitions,
             evidence_statuses=[EvidenceStatus.VERIFIED.value, EvidenceStatus.REJECTED.value],
         ),
@@ -264,6 +272,7 @@ def decide_claim(
     decision: str = Form(...),
     reason: str = Form(...),
     csrf: str = Form(...),
+    approved_amount: str = Form(""),
 ):
     actor = require_permission(request, Permission.DECIDE_CLAIM)
     verify_csrf(request.app.state.settings.session_secret, actor.id, csrf)
@@ -273,6 +282,7 @@ def decide_claim(
             claim_number=claim_number,
             decision=ClaimStatus(decision),
             reason=reason,
+            approved_amount=approved_amount,
         )
     except (DomainError, ValueError) as exc:
         return redirect(f"/claims/{claim_number}", error=str(exc))
@@ -307,5 +317,6 @@ def system_evidence(request: Request):
             title="System evidence",
             audit=request.app.state.repositories.list_audit(),
             tool_specs=request.app.state.tool_specs,
+            operations=request.app.state.repositories.operations(),
         ),
     )

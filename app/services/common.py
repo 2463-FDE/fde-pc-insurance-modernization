@@ -37,11 +37,15 @@ def record_audit(
 
 
 def next_number(connection: Any, *, table: str, column: str, prefix: str) -> str:
-    allowed = {("claims", "claim_number"), ("evidence", "evidence_number")}
+    allowed = {
+        ("claims", "claim_number"): 260000,
+        ("evidence", "evidence_number"): 260000,
+        ("payment_instructions", "instruction_id"): 0,
+    }
     if (table, column) not in allowed:
         raise ValueError("Unsupported number sequence.")
     row = connection.execute(
         f"SELECT {column} FROM {table} ORDER BY id DESC LIMIT 1"  # noqa: S608
     ).fetchone()
-    last = int(row[column].split("-")[-1]) if row else 260000
+    last = int(row[column].split("-")[-1]) if row else allowed[(table, column)]
     return f"{prefix}{last + 1:06d}"
