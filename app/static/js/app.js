@@ -4,10 +4,10 @@ for (const button of document.querySelectorAll("[data-disclosure-button]")) {
   const target = document.getElementById(button.dataset.disclosureButton);
   if (!target) continue;
   button.addEventListener("click", () => {
-    const willOpen = target.hidden;
-    target.hidden = !willOpen;
+    const willOpen = !target.classList.contains("is-open");
+    target.classList.toggle("is-open", willOpen);
     button.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen) target.querySelector("input, select, textarea")?.focus();
+    if (willOpen) target.querySelector('input:not([type="hidden"]), select, textarea')?.focus();
   });
 }
 

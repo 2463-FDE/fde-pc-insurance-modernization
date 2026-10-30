@@ -7,7 +7,7 @@ Juniper Vale Mutual Loss Desk is a fictional, local-only P&C operations starter 
 - **Runtime:** Python 3.12+, FastAPI, Jinja2, Uvicorn
 - **State:** SQLite with deterministic synthetic seed data
 - **Interface:** server-rendered HTML, local CSS, and a small progressive JavaScript layer
-- **Verification:** Pytest, Ruff, JSON Schema, composed-page Hallmark checks
+- **Verification:** Pytest, Ruff, JSON Schema, composed-page Hallmark checks, and a contained real-browser matrix
 - **Hard boundary:** no production data, cloud credentials, outbound messaging, or external model calls
 
 Start with [README.md](../README.md), then run:
@@ -105,7 +105,7 @@ Core navigation and forms work through ordinary server requests. `app/static/js/
 5. **Walk a claim:** first notice, evidence prerequisites, transitions, and human decision logic in `app/services/claims.py`, alongside `tests/test_business_journey.py`.
 6. **Review evidence:** append and review behavior in `app/services/evidence.py`, then see how `app/templates/claim_detail.html` exposes it.
 7. **Find learner work:** compare `app/modernization/contracts.py` and `local_baseline.py` with `training/change_requests.json`.
-8. **Close with evidence:** run the tests, inspect `docs/teaching-debt.md`, and validate the bounded handoff in `docs/handoff.md`.
+8. **Close with evidence:** run the tests, inspect `docs/validation/browser-matrix.md` and `docs/teaching-debt.md`, and validate the bounded handoff in `docs/handoff.md`.
 
 ## File map
 
@@ -118,7 +118,7 @@ Core navigation and forms work through ordinary server requests. `app/static/js/
 | Data | `app/db.py`, `app/repositories.py`, `app/seed.py` | Schema, SQL queries, deterministic fixtures |
 | UI | `app/templates/`, `app/static/` | Accessible workbench and progressive enhancement |
 | Learning | `app/modernization/`, `training/` | Extension contracts, baselines, requests, evaluations |
-| Validation | `tests/`, `scripts/render_hallmark_snapshots.py` | Executable behavior and composed-page checks |
+| Validation | `tests/`, `scripts/render_hallmark_snapshots.py`, `docs/validation/browser-matrix.md` | Executable behavior, composed-page lint, and contained browser evidence |
 | Handoff | `handoff/`, `docs/handoff.md` | File-only engineering evidence exchange |
 
 ## Complexity hotspots

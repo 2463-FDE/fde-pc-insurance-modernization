@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from tests.conftest import choose_role
 
 
@@ -27,6 +29,15 @@ def test_empty_error_and_not_found_states(client):
     missing = client.get("/policies/JVM-HO-00000")
     assert missing.status_code == 404
     assert "Policy not found" in missing.text
+
+
+def test_evidence_form_remains_available_without_javascript(client):
+    choose_role(client, "maya.chen")
+    response = client.get("/claims/JVM-CL-260014")
+    form = re.search(r'<form id="evidence-form"[^>]*>', response.text)
+    assert form is not None
+    assert "data-disclosure-panel" in form.group()
+    assert " hidden" not in form.group()
 
 
 def test_claim_and_policy_links_resolve(client):

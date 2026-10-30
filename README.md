@@ -61,7 +61,7 @@ uv run pytest
 uv run python -m scripts.check_docs
 ```
 
-The tests exercise business behavior, direct authorization failures, CSRF, escaped evidence output, deterministic fixtures, retrieval limits, local security headers, links, handoff schemas, and documentation freshness. Composed-page Hallmark validation is documented in [docs/validation/hallmark.md](docs/validation/hallmark.md).
+The tests exercise business behavior, direct authorization failures, CSRF, escaped evidence output, deterministic fixtures, retrieval limits, local security headers, links, handoff schemas, and documentation freshness. Composed-page Hallmark validation is documented in [docs/validation/hallmark.md](docs/validation/hallmark.md); the fresh-context responsive, keyboard, permission, reduced-motion, no-JavaScript, and native-zoom run is recorded in [docs/validation/browser-matrix.md](docs/validation/browser-matrix.md).
 
 ## What is implemented and what is not
 

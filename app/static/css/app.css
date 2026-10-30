@@ -235,6 +235,7 @@ input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacit
 .form-section { display: grid; gap: var(--space-lg); }
 .form-actions { display: flex; justify-content: flex-end; gap: var(--space-sm); }
 .work-form--inline { max-width: none; margin-bottom: var(--space-xl); border-radius: var(--radius-panel); }
+html.js [data-disclosure-panel]:not(.is-open) { display: none; }
 
 .register-list { border-top: 1px solid var(--color-ink); }
 .register-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(28rem, 1fr); gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
