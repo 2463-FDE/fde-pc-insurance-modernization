@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.2.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Loss Desk claim and evidence journey Diagram</title>
+  <title>Loss Desk claim, evidence, and payment-instruction journey Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -5194,17 +5194,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Loss Desk claim and evidence journey</h1>
+        <h1>Loss Desk claim, evidence, and payment-instruction journey</h1>
       </div>
     </div>
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"git@localhost:fde-pc-insurance-modernization.git","revision":"115fa15ea3b424203d12872772e17a8d72c608b4","shortRevision":"115fa15","label":"localhost:fde-pc-insurance-modernization.git","linkMode":"local-only"},"referenceCount":14,"nodes":{"confirm_policy":[{"path":"app/routes/web.py","line":83,"endLine":104}],"record_notice":[{"path":"app/routes/web.py","line":125,"endLine":164}],"append_evidence":[{"path":"app/routes/web.py","line":188,"endLine":211},{"path":"app/services/evidence.py","line":15,"endLine":76}],"review_evidence":[{"path":"app/routes/web.py","line":214,"endLine":235},{"path":"app/services/evidence.py","line":78,"endLine":136}],"ready_decision":[{"path":"app/services/claims.py","line":82,"endLine":129}],"human_decision":[{"path":"app/routes/web.py","line":260,"endLine":279},{"path":"app/services/claims.py","line":131,"endLine":176}],"coverage_snapshot":[{"path":"app/services/claims.py","line":29,"endLine":80}],"audit_log":[{"path":"app/services/claims.py","line":160,"endLine":176},{"path":"app/services/evidence.py","line":110,"endLine":135}],"evidence_required":[{"path":"app/domain.py","line":78,"endLine":87},{"path":"app/services/claims.py","line":99,"endLine":109}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"git@localhost:fde-pc-insurance-modernization.git","revision":"9e06b3598166a0ebafc910d737bbf0571c339d34","shortRevision":"9e06b35","label":"localhost:fde-pc-insurance-modernization.git","linkMode":"local-only"},"referenceCount":17,"nodes":{"confirm_policy":[{"path":"app/routes/web.py","line":82,"endLine":104}],"record_notice":[{"path":"app/routes/web.py","line":119,"endLine":168},{"path":"app/services/claims.py","line":29,"endLine":129}],"append_evidence":[{"path":"app/routes/web.py","line":196,"endLine":221},{"path":"app/services/evidence.py","line":12,"endLine":76}],"review_evidence":[{"path":"app/routes/web.py","line":224,"endLine":246},{"path":"app/services/evidence.py","line":78,"endLine":136}],"ready_decision":[{"path":"app/services/claims.py","line":131,"endLine":180}],"human_decision":[{"path":"app/routes/web.py","line":271,"endLine":294},{"path":"app/services/claims.py","line":182,"endLine":267}],"coverage_snapshot":[{"path":"app/services/claims.py","line":66,"endLine":129}],"snapshot_reader":[{"path":"app/legacy/coverage.py","line":40,"endLine":111}],"audit_log":[{"path":"app/services/claims.py","line":222,"endLine":267}],"payment_outbox":[{"path":"app/services/claims.py","line":214,"endLine":267},{"path":"app/services/outbox.py","line":26,"endLine":65}],"evidence_required":[{"path":"app/domain.py","line":78,"endLine":87},{"path":"app/services/claims.py","line":150,"endLine":160}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"to cycle","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.svg.auto":"SVG · Auto","viewer.export.svg.auto.hint":"Matches host theme","viewer.export.svg.light":"SVG · Light","viewer.export.svg.light.hint":"Always light","viewer.export.svg.dark":"SVG · Dark","viewer.export.svg.dark.hint":"Always dark","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Path: {source} → {target} · {count} step","viewer.export.card.routeSummary.other":"Path: {source} → {target} · {count} steps","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guide.title":"Explore this system","viewer.focus.selectedNodes":"{count} selected nodes","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.credit":"Find Archify useful? A star on GitHub helps","viewer.guide.star":"Star","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.open":"Open diagram guide","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.verificationScope":"Verified against local Git at the pinned revision. Remote access has not been checked.","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.move":"Move semantic passport. Drag, use arrow keys, or press Home to reset.","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Path","viewer.route.start":"Click where the path starts","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Path","viewer.route.pickTwo":"Click two nodes on the diagram","viewer.route.pickOne":"Click a node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Click a start, then an end. Paths follow the arrows.","viewer.route.destination":"Where does the path from {label} end?","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"Pick two different nodes.","viewer.route.unreachable":"Cannot reach {label} from here","viewer.route.unreachable.detail":"{target} cannot be reached from {source} along the arrows. Pick a highlighted node.","viewer.route.start.instructions":"Next, pick the end. Only nodes you can reach will light up.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest path","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} step","viewer.route.overview.hop.other":"{count} steps","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} reachable node is highlighted. Click it.","viewer.route.destination.count.other":"{count} reachable nodes are highlighted. Click one.","viewer.route.noOutgoing":"No arrows lead out of this node. Clear it and pick another start.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"ROUTE","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.outline.title":"Node index","viewer.rail.show":"Notes \u0026 index","viewer.rail.controls":"Side panel","viewer.rail.collapse":"Collapse side panel","viewer.rail.bottom":"Move panel below the diagram","viewer.rail.right":"Move panel beside the diagram","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1144 786" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
-        <title id="archify-diagram-title">Loss Desk claim and evidence journey</title>
+      <svg viewBox="0 0 1197 912" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
+        <title id="archify-diagram-title">Loss Desk claim, evidence, and payment-instruction journey</title>
         <desc id="archify-diagram-description">A workflow diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -5250,233 +5250,273 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Swimlanes -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="1060" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">01 / Policy service representative</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="178" width="1060" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="178" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="200" class="t-muted" font-size="10" font-weight="600">02 / Evidence reviewer</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="304" width="1060" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="304" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="326" class="t-muted" font-size="10" font-weight="600">03 / Adjuster</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="430" width="1060" height="106" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="452" class="t-muted" font-size="10" font-weight="600">04 / Loss Desk system</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="430" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="452" class="t-muted" font-size="10" font-weight="600">04 / Loss Desk transaction</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-4" x="40" y="556" width="1060" height="106" rx="10" class="c-lane" stroke-width="1"/>
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="exception-lane" data-composition-frame-id="lane-4-exception" x="46" y="562" width="1048" height="94" rx="8" class="c-security-group" stroke-width="1"/>
-        <text x="54" y="578" class="t-security" font-size="10" font-weight="600">EX / Evidence exception</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-4" x="40" y="556" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="exception-lane" data-composition-frame-id="lane-4-exception" x="46" y="562" width="1101" height="94" rx="8" class="c-security-group" stroke-width="1"/>
+        <text x="54" y="578" class="t-security" font-size="10" font-weight="600">EX / Payment delivery</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-5" x="40" y="682" width="1113" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="exception-lane" data-composition-frame-id="lane-5-exception" x="46" y="688" width="1101" height="94" rx="8" class="c-security-group" stroke-width="1"/>
+        <text x="54" y="704" class="t-security" font-size="10" font-weight="600">EX / Recoverable exception</text>
 
         <!-- Phase headers -->
-        <path d="M 80 35 H 358.8" class="a-default phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
-        <rect x="149.4" y="27" width="140" height="16" rx="8" class="c-mask phase-chip"/>
-        <text x="219.4" y="38.5" class="t-muted" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Coverage and first notice</text>
-        <path d="M 482.79999999999995 35 H 678.8" class="a-emphasis phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
-        <rect x="525.1999999999999" y="27" width="111.2" height="16" rx="8" class="c-mask phase-chip"/>
-        <text x="580.8" y="38.5" class="t-backend" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Evidence and review</text>
-        <path d="M 722.8 35 H 1049.1999999999998" class="a-security phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
-        <rect x="832.7999999999998" y="27" width="106.39999999999999" height="16" rx="8" class="c-mask phase-chip"/>
-        <text x="885.9999999999999" y="38.5" class="t-security" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Decision readiness</text>
+        <path d="M 86 35 H 370.8" class="a-default phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <rect x="158.4" y="27" width="140" height="16" rx="8" class="c-mask phase-chip"/>
+        <text x="228.4" y="38.5" class="t-muted" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Coverage and first notice</text>
+        <path d="M 518 35 H 714" class="a-emphasis phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <rect x="560.4" y="27" width="111.2" height="16" rx="8" class="c-mask phase-chip"/>
+        <text x="616" y="38.5" class="t-backend" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Evidence and review</text>
+        <path d="M 758 35 H 1084.4" class="a-security phase-rule" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <rect x="846.4000000000001" y="27" width="149.6" height="16" rx="8" class="c-mask phase-chip"/>
+        <text x="921.2" y="38.5" class="t-security" font-size="8" font-weight="600" text-anchor="middle" letter-spacing=".04em">Human decision and delivery</text>
 
         <!-- Workflow groups -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-0" x="236.8" y="468" width="854.3999999999999" height="64" rx="9" class="c-lane" stroke-width="1"/>
-        <text x="246.8" y="466" class="t-messagebus" font-size="7" font-weight="600">Append-only evidence trail</text>
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-1" x="470.79999999999995" y="594" width="350" height="64" rx="9" class="c-security-group" stroke-width="1"/>
-        <text x="480.79999999999995" y="592" class="t-security" font-size="7" font-weight="600">Recoverable evidence loop</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-0" x="262.8" y="468" width="859.6000000000001" height="64" rx="9" class="c-lane" stroke-width="1"/>
+        <text x="272.8" y="466" class="t-messagebus" font-size="7" font-weight="600">Append-only business evidence</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-1" x="746" y="594" width="398.4000000000001" height="64" rx="9" class="c-security-group" stroke-width="1"/>
+        <text x="756" y="592" class="t-security" font-size="7" font-weight="600">At-least-once delivery boundary</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-2" x="506" y="720" width="350" height="64" rx="9" class="c-security-group" stroke-width="1"/>
+        <text x="516" y="718" class="t-security" font-size="7" font-weight="600">Recoverable evidence loop</text>
 
         <!-- Edge paths -->
-        <path data-edge-from="human_decision" data-edge-to="audit_log" data-edge-label="decision + rationale" data-edge-key="0" data-edge-id="decision-audit" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="1011.1999999999999,406;1011.1999999999999,472" d="M 1011.1999999999999 406 L 1011.1999999999999 472" class="a-dashed" data-animate="edge" style="--step:6" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="append_evidence" data-edge-to="review_evidence" data-edge-label="received" data-edge-key="1" data-edge-id="evidence-review" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="568.8,120;640.8,120;640.8,220" d="M 568.8 120 L 632.8 120 Q 640.8 120 640.8 128 L 640.8 220" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="record_notice" data-edge-to="coverage_snapshot" data-edge-label="copy coverage" data-edge-key="2" data-edge-id="freeze" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="320.8,146;320.8,294;224.8,294;224.8,498;240.8,498" d="M 320.8 146 L 320.8 286 Q 320.8 294 312.8 294 L 232.8 294 Q 224.8 294 224.8 302 L 224.8 490 Q 224.8 498 232.8 498 L 240.8 498" class="a-dashed" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="record_notice" data-edge-to="append_evidence" data-edge-label="claim submitted" data-edge-key="3" data-edge-id="notice-evidence" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="382.8,120;472.79999999999995,120" d="M 382.8 120 L 472.79999999999995 120" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="confirm_policy" data-edge-to="record_notice" data-edge-label="active term" data-edge-key="4" data-edge-id="policy-notice" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="188,120;258.8,120" d="M 188 120 L 258.8 120" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="ready_decision" data-edge-to="human_decision" data-edge-label="authority retained" data-edge-key="5" data-edge-id="ready-human" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="836.8,372;941.1999999999999,372" d="M 836.8 372 L 941.1999999999999 372" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="review_evidence" data-edge-to="ready_decision" data-edge-label="verified set" data-edge-key="6" data-edge-id="review-ready" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="633.8,272;633.8,372;684.8,372" d="M 633.8 272 L 633.8 364 Q 633.8 372 641.8 372 L 684.8 372" class="a-security" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="review_evidence" data-edge-to="evidence_required" data-edge-label="insufficient proof" data-edge-key="7" data-edge-id="review-rework" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="692.8,246;1112,246;1112,624;816.8,624" d="M 692.8 246 L 1104 246 Q 1112 246 1112 254 L 1112 616 Q 1112 624 1104 624 L 816.8 624" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="evidence_required" data-edge-to="append_evidence" data-edge-label="add or replace source" data-edge-key="8" data-edge-id="rework-evidence" data-composition-routing="workflow-v2-auto" data-edge-role="return" data-composition-points="760.8,650;760.8,666;1128,666;1128,78;520.8,78;520.8,94" d="M 760.8 650 L 760.8 658 Q 760.8 666 768.8 666 L 1120 666 Q 1128 666 1128 658 L 1128 86 Q 1128 78 1120 78 L 528.8 78 Q 520.8 78 520.8 86 L 520.8 94" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="coverage_snapshot" data-edge-to="audit_log" data-edge-label="claim created" data-edge-key="9" data-edge-id="snapshot-audit" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="400.8,498;935.1999999999999,498" d="M 400.8 498 L 935.1999999999999 498" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="human_decision" data-edge-to="audit_log" data-edge-label="decision + rationale" data-edge-key="0" data-edge-id="decision-audit" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="1046.4,406;1046.4,472" d="M 1046.4 406 L 1046.4 472" class="a-dashed" data-animate="edge" style="--step:6" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="human_decision" data-edge-to="payment_outbox" data-edge-label="approve: same commit" data-edge-key="1" data-edge-id="decision-outbox" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="1046.4,338;1046.4,322;1165,322;1165,624;1140.4,624" d="M 1046.4 338 L 1046.4 330 Q 1046.4 322 1054.4 322 L 1157 322 Q 1165 322 1165 330 L 1165 616 Q 1165 624 1157 624 L 1140.4 624" class="a-security" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="append_evidence" data-edge-to="review_evidence" data-edge-label="received" data-edge-key="2" data-edge-id="evidence-review" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="556,146;556,246;622,246" d="M 556 146 L 556 238 Q 556 246 564 246 L 622 246" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="record_notice" data-edge-to="coverage_snapshot" data-edge-label="copy mirror coverage" data-edge-key="3" data-edge-id="freeze" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="332.8,146;332.8,294;250.8,294;250.8,498;266.8,498" d="M 332.8 146 L 332.8 286 Q 332.8 294 324.8 294 L 258.8 294 Q 250.8 294 250.8 302 L 250.8 490 Q 250.8 498 258.8 498 L 266.8 498" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="record_notice" data-edge-to="append_evidence" data-edge-label="claim submitted" data-edge-key="4" data-edge-id="notice-evidence" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="394.8,120;506,120" d="M 394.8 120 L 506 120" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="confirm_policy" data-edge-to="record_notice" data-edge-label="active term" data-edge-key="5" data-edge-id="policy-notice" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="200,120;270.8,120" d="M 200 120 L 270.8 120" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="ready_decision" data-edge-to="human_decision" data-edge-label="authority retained" data-edge-key="6" data-edge-id="ready-human" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="872,372;976.4000000000001,372" d="M 872 372 L 976.4000000000001 372" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="review_evidence" data-edge-to="ready_decision" data-edge-label="verified set" data-edge-key="7" data-edge-id="review-ready" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="669,272;669,372;720,372" d="M 669 272 L 669 364 Q 669 372 677 372 L 720 372" class="a-security" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="review_evidence" data-edge-to="evidence_required" data-edge-label="insufficient proof" data-edge-key="8" data-edge-id="review-rework" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="730,246;1181,246;1181,750;852,750" d="M 730 246 L 1173 246 Q 1181 246 1181 254 L 1181 742 Q 1181 750 1173 750 L 852 750" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="evidence_required" data-edge-to="append_evidence" data-edge-label="add and review" data-edge-key="9" data-edge-id="rework-evidence" data-composition-routing="workflow-v2-auto" data-edge-role="return" data-composition-points="740,750;724,750;724,420;532,420;532,146" d="M 740 750 L 732 750 Q 724 750 724 742 L 724 428 Q 724 420 716 420 L 540 420 Q 532 420 532 412 L 532 146" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="coverage_snapshot" data-edge-to="snapshot_reader" data-edge-label="v1 or v2 shape" data-edge-key="10" data-edge-id="snapshot-adapter" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="398.8,498;484,498" d="M 398.8 498 L 484 498" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Nodes -->
-        <g id="node-confirm_policy" data-node-id="confirm_policy" data-node-label="Confirm active policy" tabindex="0" role="button" aria-label="Focus Confirm active policy, overnight mirror, Policy service representative › Coverage and first notice" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="overnight mirror" data-node-context="Policy service representative › Coverage and first notice">
-          <title>Confirm active policy · overnight mirror · Policy service representative › Coverage and first notice</title>
-          <rect x="48" y="94" width="140" height="52" rx="8" class="c-mask"/>
-          <rect x="48" y="94" width="140" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+        <g id="node-confirm_policy" data-node-id="confirm_policy" data-node-label="Confirm mirrored policy" tabindex="0" role="button" aria-label="Focus Confirm mirrored policy, status + loss-date term, Policy service representative › Coverage and first notice" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="status + loss-date term" data-node-context="Policy service representative › Coverage and first notice">
+          <title>Confirm mirrored policy · status + loss-date term · Policy service representative › Coverage and first notice</title>
+          <rect x="48" y="94" width="152" height="52" rx="8" class="c-mask"/>
+          <rect x="48" y="94" width="152" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 100) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="125.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Confirm active policy</text>
-          <text data-detail="context" x="118" y="137.6" class="t-muted" font-size="8" text-anchor="middle">overnight mirror</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="125.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Confirm mirrored policy</text>
+          <text data-detail="context" x="124" y="137.6" class="t-muted" font-size="8" text-anchor="middle">status + loss-date term</text>
         </g>
 
-        <g id="node-record_notice" data-node-id="record_notice" data-node-label="Record first notice" tabindex="0" role="button" aria-label="Focus Record first notice, loss date + account, Policy service representative › Coverage and first notice" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="loss date + account" data-node-context="Policy service representative › Coverage and first notice">
-          <title>Record first notice · loss date + account · Policy service representative › Coverage and first notice</title>
-          <rect x="258.8" y="94" width="124" height="52" rx="8" class="c-mask"/>
-          <rect x="258.8" y="94" width="124" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(264.8 100) scale(0.6875)">
+        <g id="node-record_notice" data-node-id="record_notice" data-node-label="Record first notice" tabindex="0" role="button" aria-label="Focus Record first notice, role + CSRF checked, Policy service representative › Coverage and first notice" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="role + CSRF checked" data-node-context="Policy service representative › Coverage and first notice">
+          <title>Record first notice · role + CSRF checked · Policy service representative › Coverage and first notice</title>
+          <rect x="270.8" y="94" width="124" height="52" rx="8" class="c-mask"/>
+          <rect x="270.8" y="94" width="124" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(276.8 100) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="320.8" y="125.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Record first notice</text>
-          <text data-detail="context" x="320.8" y="137.2" class="t-muted" font-size="8" text-anchor="middle">loss date + account</text>
+          <text data-node-label="" data-detail-anchor="" x="332.8" y="125.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Record first notice</text>
+          <text data-detail="context" x="332.8" y="137.2" class="t-muted" font-size="8" text-anchor="middle">role + CSRF checked</text>
         </g>
 
         <g id="node-append_evidence" data-node-id="append_evidence" data-node-label="Append evidence" tabindex="0" role="button" aria-label="Focus Append evidence, synthetic text only, Policy service representative › Evidence and review" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="synthetic text only" data-node-context="Policy service representative › Evidence and review">
           <title>Append evidence · synthetic text only · Policy service representative › Evidence and review</title>
-          <rect x="472.79999999999995" y="94" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="472.79999999999995" y="94" width="96" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(478.79999999999995 100) scale(0.6875)">
+          <rect x="506" y="94" width="100" height="52" rx="8" class="c-mask"/>
+          <rect x="506" y="94" width="100" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(512 100) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="520.8" y="126.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Append evidence</text>
-          <text data-detail="context" x="520.8" y="140.9" class="t-muted" font-size="7.7" text-anchor="middle">synthetic text only</text>
+          <text data-node-label="" data-detail-anchor="" x="556" y="125.2" class="t-primary" font-size="10.2" font-weight="600" text-anchor="middle">Append evidence</text>
+          <text data-detail="context" x="556" y="137.3" class="t-muted" font-size="8" text-anchor="middle">synthetic text only</text>
         </g>
 
-        <g id="node-review_evidence" data-node-id="review_evidence" data-node-label="Verify or reject" tabindex="0" role="button" aria-label="Focus Verify or reject, reviewer note, Evidence reviewer › Evidence and review" aria-pressed="false" data-node-kind="security" data-node-sublabel="reviewer note" data-node-context="Evidence reviewer › Evidence and review">
-          <title>Verify or reject · reviewer note · Evidence reviewer › Evidence and review</title>
-          <rect x="588.8" y="220" width="104" height="52" rx="8" class="c-mask"/>
-          <rect x="588.8" y="220" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(594.8 226) scale(0.6875)">
+        <g id="node-review_evidence" data-node-id="review_evidence" data-node-label="Verify or reject" tabindex="0" role="button" aria-label="Focus Verify or reject, append review outcome, Evidence reviewer › Evidence and review" aria-pressed="false" data-node-kind="security" data-node-sublabel="append review outcome" data-node-context="Evidence reviewer › Evidence and review">
+          <title>Verify or reject · append review outcome · Evidence reviewer › Evidence and review</title>
+          <rect x="622" y="220" width="108" height="52" rx="8" class="c-mask"/>
+          <rect x="622" y="220" width="108" height="52" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(628 226) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="640.8" y="253" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Verify or reject</text>
-          <text data-detail="context" x="640.8" y="267.6" class="t-muted" font-size="8" text-anchor="middle">reviewer note</text>
+          <text data-node-label="" data-detail-anchor="" x="676" y="251.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Verify or reject</text>
+          <text data-detail="context" x="676" y="263.5" class="t-muted" font-size="7.9" text-anchor="middle">append review outcome</text>
         </g>
 
-        <g id="node-ready_decision" data-node-id="ready_decision" data-node-label="Move to decision review" tabindex="0" role="button" aria-label="Focus Move to decision review, two verified records, Adjuster › Decision readiness" aria-pressed="false" data-node-kind="security" data-node-sublabel="two verified records" data-node-context="Adjuster › Decision readiness">
-          <title>Move to decision review · two verified records · Adjuster › Decision readiness</title>
-          <rect x="684.8" y="346" width="152" height="52" rx="8" class="c-mask"/>
-          <rect x="684.8" y="346" width="152" height="52" rx="8" class="c-security" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(690.8 352) scale(0.6875)">
+        <g id="node-ready_decision" data-node-id="ready_decision" data-node-label="Move to decision review" tabindex="0" role="button" aria-label="Focus Move to decision review, two verified records, Adjuster › Human decision and delivery" aria-pressed="false" data-node-kind="security" data-node-sublabel="two verified records" data-node-context="Adjuster › Human decision and delivery">
+          <title>Move to decision review · two verified records · Adjuster › Human decision and delivery</title>
+          <rect x="720" y="346" width="152" height="52" rx="8" class="c-mask"/>
+          <rect x="720" y="346" width="152" height="52" rx="8" class="c-security" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(726 352) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="760.8" y="377.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Move to decision review</text>
-          <text data-detail="context" x="760.8" y="389.6" class="t-muted" font-size="8" text-anchor="middle">two verified records</text>
+          <text data-node-label="" data-detail-anchor="" x="796" y="377.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Move to decision review</text>
+          <text data-detail="context" x="796" y="389.6" class="t-muted" font-size="8" text-anchor="middle">two verified records</text>
         </g>
 
-        <g id="node-human_decision" data-node-id="human_decision" data-node-label="Record human decision" tabindex="0" role="button" aria-label="Focus Record human decision, approve or deny, Adjuster › Decision readiness" aria-pressed="false" data-node-kind="external" data-node-sublabel="approve or deny" data-node-tag="adjuster only" data-node-context="Adjuster › Decision readiness">
-          <title>Record human decision · approve or deny · Adjuster › Decision readiness · adjuster only</title>
-          <rect x="941.1999999999999" y="338" width="140" height="68" rx="8" class="c-mask"/>
-          <rect x="941.1999999999999" y="338" width="140" height="68" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(947.1999999999999 344) scale(0.6875)">
+        <g id="node-human_decision" data-node-id="human_decision" data-node-label="Record human decision" tabindex="0" role="button" aria-label="Focus Record human decision, amount + rationale, Adjuster › Human decision and delivery" aria-pressed="false" data-node-kind="external" data-node-sublabel="amount + rationale" data-node-tag="adjuster only" data-node-context="Adjuster › Human decision and delivery">
+          <title>Record human decision · amount + rationale · Adjuster › Human decision and delivery · adjuster only</title>
+          <rect x="976.4000000000001" y="338" width="140" height="68" rx="8" class="c-mask"/>
+          <rect x="976.4000000000001" y="338" width="140" height="68" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(982.4000000000001 344) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1011.1999999999999" y="371.5" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Record human decision</text>
-          <text data-detail="context" x="1011.1999999999999" y="386.3" class="t-muted" font-size="8" text-anchor="middle">approve or deny</text>
-        <text data-detail="fine" x="1011.1999999999999" y="399.1" class="t-external" font-size="7" text-anchor="middle">adjuster only</text>
+          <text data-node-label="" data-detail-anchor="" x="1046.4" y="371.5" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Record human decision</text>
+          <text data-detail="context" x="1046.4" y="386.3" class="t-muted" font-size="8" text-anchor="middle">amount + rationale</text>
+        <text data-detail="fine" x="1046.4" y="399.1" class="t-external" font-size="7" text-anchor="middle">adjuster only</text>
         </g>
 
-        <g id="node-coverage_snapshot" data-node-id="coverage_snapshot" data-node-label="Freeze coverage snapshot" tabindex="0" role="button" aria-label="Focus Freeze coverage snapshot, policy facts at notice, Loss Desk system › Append-only evidence trail › Coverage and first notice" aria-pressed="false" data-node-kind="database" data-node-sublabel="policy facts at notice" data-node-context="Loss Desk system › Append-only evidence trail › Coverage and first notice">
-          <title>Freeze coverage snapshot · policy facts at notice · Loss Desk system › Append-only evidence trail › Coverage and first notice</title>
-          <rect x="240.8" y="472" width="160" height="52" rx="8" class="c-mask"/>
-          <rect x="240.8" y="472" width="160" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(246.8 478) scale(0.6875)">
+        <g id="node-coverage_snapshot" data-node-id="coverage_snapshot" data-node-label="Freeze coverage JSON" tabindex="0" role="button" aria-label="Focus Freeze coverage JSON, policy facts at notice, Loss Desk transaction › Append-only business evidence › Coverage and first notice" aria-pressed="false" data-node-kind="database" data-node-sublabel="policy facts at notice" data-node-context="Loss Desk transaction › Append-only business evidence › Coverage and first notice">
+          <title>Freeze coverage JSON · policy facts at notice · Loss Desk transaction › Append-only business evidence › Coverage and first notice</title>
+          <rect x="266.8" y="472" width="132" height="52" rx="8" class="c-mask"/>
+          <rect x="266.8" y="472" width="132" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(272.8 478) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="320.8" y="503.5" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">Freeze coverage snapshot</text>
-          <text data-detail="context" x="320.8" y="515.7" class="t-muted" font-size="8" text-anchor="middle">policy facts at notice</text>
+          <text data-node-label="" data-detail-anchor="" x="332.8" y="503.3" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Freeze coverage JSON</text>
+          <text data-detail="context" x="332.8" y="515.4" class="t-muted" font-size="8" text-anchor="middle">policy facts at notice</text>
         </g>
 
-        <g id="node-audit_log" data-node-id="audit_log" data-node-label="Append events and audit" tabindex="0" role="button" aria-label="Focus Append events and audit, same transaction, Loss Desk system › Append-only evidence trail › Decision readiness" aria-pressed="false" data-node-kind="database" data-node-sublabel="same transaction" data-node-context="Loss Desk system › Append-only evidence trail › Decision readiness">
-          <title>Append events and audit · same transaction · Loss Desk system › Append-only evidence trail › Decision readiness</title>
-          <rect x="935.1999999999999" y="472" width="152" height="52" rx="8" class="c-mask"/>
-          <rect x="935.1999999999999" y="472" width="152" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(941.1999999999999 478) scale(0.6875)">
+        <g id="node-snapshot_reader" data-node-id="snapshot_reader" data-node-label="Read either generation" tabindex="0" role="button" aria-label="Focus Read either generation, preserve unmigrated sentinel, Loss Desk transaction › Append-only business evidence › Evidence and review" aria-pressed="false" data-node-kind="backend" data-node-sublabel="preserve unmigrated sentinel" data-node-context="Loss Desk transaction › Append-only business evidence › Evidence and review">
+          <title>Read either generation · preserve unmigrated sentinel · Loss Desk transaction › Append-only business evidence › Evidence and review</title>
+          <rect x="484" y="472" width="144" height="52" rx="8" class="c-mask"/>
+          <rect x="484" y="472" width="144" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(490 478) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="556" y="503.3" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Read either generation</text>
+          <text data-detail="context" x="556" y="515.4" class="t-muted" font-size="8" text-anchor="middle">preserve unmigrated sentinel</text>
+        </g>
+
+        <g id="node-audit_log" data-node-id="audit_log" data-node-label="Append event and audit" tabindex="0" role="button" aria-label="Focus Append event and audit, same decision transaction, Loss Desk transaction › Append-only business evidence › Human decision and delivery" aria-pressed="false" data-node-kind="database" data-node-sublabel="same decision transaction" data-node-context="Loss Desk transaction › Append-only business evidence › Human decision and delivery">
+          <title>Append event and audit · same decision transaction · Loss Desk transaction › Append-only business evidence › Human decision and delivery</title>
+          <rect x="974.4000000000001" y="472" width="144" height="52" rx="8" class="c-mask"/>
+          <rect x="974.4000000000001" y="472" width="144" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(980.4000000000001 478) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1011.1999999999999" y="503.4" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Append events and audit</text>
-          <text data-detail="context" x="1011.1999999999999" y="515.6" class="t-muted" font-size="8" text-anchor="middle">same transaction</text>
+          <text data-node-label="" data-detail-anchor="" x="1046.4" y="503.3" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Append event and audit</text>
+          <text data-detail="context" x="1046.4" y="515.4" class="t-muted" font-size="8" text-anchor="middle">same decision transaction</text>
         </g>
 
-        <g id="node-evidence_required" data-node-id="evidence_required" data-node-label="Evidence required" tabindex="0" role="button" aria-label="Focus Evidence required, return for more proof, Evidence exception › Recoverable evidence loop › Decision readiness" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="return for more proof" data-node-context="Evidence exception › Recoverable evidence loop › Decision readiness">
-          <title>Evidence required · return for more proof · Evidence exception › Recoverable evidence loop › Decision readiness</title>
-          <rect x="704.8" y="598" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="704.8" y="598" width="112" height="52" rx="8" class="c-messagebus" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(710.8 604) scale(0.6875)">
+        <g id="node-payment_outbox" data-node-id="payment_outbox" data-node-label="Queue payment-instruction/v1" tabindex="0" role="button" aria-label="Focus Queue payment-instruction/v1, approve only; consumer dedupes, Payment delivery › At-least-once delivery boundary › Human decision and delivery" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="approve only; consumer dedupes" data-node-context="Payment delivery › At-least-once delivery boundary › Human decision and delivery">
+          <title>Queue payment-instruction/v1 · approve only; consumer dedupes · Payment delivery › At-least-once delivery boundary › Human decision and delivery</title>
+          <rect x="952.4000000000001" y="598" width="188" height="52" rx="8" class="c-mask"/>
+          <rect x="952.4000000000001" y="598" width="188" height="52" rx="8" class="c-messagebus" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(958.4000000000001 604) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="760.8" y="629.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Evidence required</text>
-          <text data-detail="context" x="760.8" y="641.2" class="t-muted" font-size="8" text-anchor="middle">return for more proof</text>
+          <text data-node-label="" data-detail-anchor="" x="1046.4" y="629.7" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">Queue payment-instruction/v1</text>
+          <text data-detail="context" x="1046.4" y="642" class="t-muted" font-size="8" text-anchor="middle">approve only; consumer dedupes</text>
+        </g>
+
+        <g id="node-evidence_required" data-node-id="evidence_required" data-node-label="Evidence required" tabindex="0" role="button" aria-label="Focus Evidence required, return for more proof, Recoverable exception › Recoverable evidence loop › Human decision and delivery" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="return for more proof" data-node-context="Recoverable exception › Recoverable evidence loop › Human decision and delivery">
+          <title>Evidence required · return for more proof · Recoverable exception › Recoverable evidence loop › Human decision and delivery</title>
+          <rect x="740" y="724" width="112" height="52" rx="8" class="c-mask"/>
+          <rect x="740" y="724" width="112" height="52" rx="8" class="c-messagebus" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(746 730) scale(0.6875)">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="796" y="755.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Evidence required</text>
+          <text data-detail="context" x="796" y="767.2" class="t-muted" font-size="8" text-anchor="middle">return for more proof</text>
         </g>
 
         <!-- Edge labels -->
         <g data-detail="context" data-edge-from="human_decision" data-edge-to="audit_log" data-edge-label="decision + rationale" data-edge-key="0" data-edge-id="decision-audit">
-          <rect x="958.1999999999999" y="429" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="1011.1999999999999" y="439" class="t-edge-dashed" font-size="8" text-anchor="middle">decision + rationale</text>
+          <rect x="993.4000000000001" y="429" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="1046.4" y="439" class="t-edge-dashed" font-size="8" text-anchor="middle">decision + rationale</text>
         </g>
-        <g data-detail="context" data-edge-from="append_evidence" data-edge-to="review_evidence" data-edge-label="received" data-edge-key="1" data-edge-id="evidence-review">
-          <rect x="580.5999999999999" y="100" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="604.8" y="110" class="t-edge-emphasis" font-size="8" text-anchor="middle">received</text>
+        <g data-detail="context" data-edge-from="human_decision" data-edge-to="payment_outbox" data-edge-label="approve: same commit" data-edge-key="1" data-edge-id="decision-outbox">
+          <rect x="1052.7" y="302" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="1105.7" y="312" class="t-edge-security" font-size="8" text-anchor="middle">approve: same commit</text>
         </g>
-        <g data-detail="context" data-edge-from="record_notice" data-edge-to="coverage_snapshot" data-edge-label="copy coverage" data-edge-key="2" data-edge-id="freeze">
-          <rect x="236.60000000000002" y="274" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="272.8" y="284" class="t-edge-dashed" font-size="8" text-anchor="middle">copy coverage</text>
+        <g data-detail="context" data-edge-from="append_evidence" data-edge-to="review_evidence" data-edge-label="received" data-edge-key="2" data-edge-id="evidence-review">
+          <rect x="564.8" y="226" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="589" y="236" class="t-edge-emphasis" font-size="8" text-anchor="middle">received</text>
         </g>
-        <g data-detail="context" data-edge-from="record_notice" data-edge-to="append_evidence" data-edge-label="claim submitted" data-edge-key="3" data-edge-id="notice-evidence">
-          <rect x="386.79999999999995" y="100" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="427.79999999999995" y="110" class="t-edge-emphasis" font-size="8" text-anchor="middle">claim submitted</text>
+        <g data-detail="context" data-edge-from="record_notice" data-edge-to="coverage_snapshot" data-edge-label="copy mirror coverage" data-edge-key="3" data-edge-id="freeze">
+          <rect x="238.8" y="274" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="291.8" y="284" class="t-edge-dashed" font-size="8" text-anchor="middle">copy mirror coverage</text>
         </g>
-        <g data-detail="context" data-edge-from="confirm_policy" data-edge-to="record_notice" data-edge-label="active term" data-edge-key="4" data-edge-id="policy-notice">
-          <rect x="192" y="100" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="223.4" y="110" class="t-edge-emphasis" font-size="8" text-anchor="middle">active term</text>
+        <g data-detail="context" data-edge-from="record_notice" data-edge-to="append_evidence" data-edge-label="claim submitted" data-edge-key="4" data-edge-id="notice-evidence">
+          <rect x="409.4" y="100" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="450.4" y="110" class="t-edge-emphasis" font-size="8" text-anchor="middle">claim submitted</text>
         </g>
-        <g data-detail="context" data-edge-from="ready_decision" data-edge-to="human_decision" data-edge-label="authority retained" data-edge-key="5" data-edge-id="ready-human">
-          <rect x="840.8" y="352" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="889" y="362" class="t-edge-security" font-size="8" text-anchor="middle">authority retained</text>
+        <g data-detail="context" data-edge-from="confirm_policy" data-edge-to="record_notice" data-edge-label="active term" data-edge-key="5" data-edge-id="policy-notice">
+          <rect x="204" y="100" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="235.4" y="110" class="t-edge-emphasis" font-size="8" text-anchor="middle">active term</text>
         </g>
-        <g data-detail="context" data-edge-from="review_evidence" data-edge-to="ready_decision" data-edge-label="verified set" data-edge-key="6" data-edge-id="review-ready">
-          <rect x="600" y="312" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="633.8" y="322" class="t-edge-security" font-size="8" text-anchor="middle">verified set</text>
+        <g data-detail="context" data-edge-from="ready_decision" data-edge-to="human_decision" data-edge-label="authority retained" data-edge-key="6" data-edge-id="ready-human">
+          <rect x="876" y="352" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="924.2" y="362" class="t-edge-security" font-size="8" text-anchor="middle">authority retained</text>
         </g>
-        <g data-detail="context" data-edge-from="review_evidence" data-edge-to="evidence_required" data-edge-label="insufficient proof" data-edge-key="7" data-edge-id="review-rework">
-          <rect x="854.1999999999999" y="226" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="902.4" y="236" class="t-edge-security" font-size="8" text-anchor="middle">insufficient proof</text>
+        <g data-detail="context" data-edge-from="review_evidence" data-edge-to="ready_decision" data-edge-label="verified set" data-edge-key="7" data-edge-id="review-ready">
+          <rect x="635.2" y="312" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="669" y="322" class="t-edge-security" font-size="8" text-anchor="middle">verified set</text>
         </g>
-        <g data-detail="context" data-edge-from="evidence_required" data-edge-to="append_evidence" data-edge-label="add or replace source" data-edge-key="8" data-edge-id="rework-evidence">
-          <rect x="769" y="58" width="110.8" height="14" rx="3" class="c-mask"/>
-          <text x="824.4" y="68" class="t-edge-dashed" font-size="8" text-anchor="middle">add or replace source</text>
+        <g data-detail="context" data-edge-from="review_evidence" data-edge-to="evidence_required" data-edge-label="insufficient proof" data-edge-key="8" data-edge-id="review-rework">
+          <rect x="907.3" y="226" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="955.5" y="236" class="t-edge-security" font-size="8" text-anchor="middle">insufficient proof</text>
         </g>
-        <g data-detail="context" data-edge-from="coverage_snapshot" data-edge-to="audit_log" data-edge-label="claim created" data-edge-key="9" data-edge-id="snapshot-audit">
-          <rect x="631.8" y="478" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="668" y="488" class="t-edge-dashed" font-size="8" text-anchor="middle">claim created</text>
+        <g data-detail="context" data-edge-from="evidence_required" data-edge-to="append_evidence" data-edge-label="add and review" data-edge-key="9" data-edge-id="rework-evidence">
+          <rect x="589.4" y="400" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="628" y="410" class="t-edge-dashed" font-size="8" text-anchor="middle">add and review</text>
+        </g>
+        <g data-detail="context" data-edge-from="coverage_snapshot" data-edge-to="snapshot_reader" data-edge-label="v1 or v2 shape" data-edge-key="10" data-edge-id="snapshot-adapter">
+          <rect x="402.79999999999995" y="478" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="441.4" y="488" class="t-edge-dashed" font-size="8" text-anchor="middle">v1 or v2 shape</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="20" y="686" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="User UI" data-legend-x="20" data-legend-baseline="706" data-legend-width="76">
-            <rect x="20" y="698" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
-            <text x="42" y="706" class="t-muted" font-size="7.5" font-weight="500">User UI</text>
+          <text x="20" y="812" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="User UI" data-legend-x="20" data-legend-baseline="832" data-legend-width="76">
+            <rect x="20" y="824" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
+            <text x="42" y="832" class="t-muted" font-size="7.5" font-weight="500">User UI</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Policy" data-legend-x="103" data-legend-baseline="706" data-legend-width="71">
-            <rect x="103" y="698" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
-            <text x="125" y="706" class="t-muted" font-size="7.5" font-weight="500">Policy</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Agent logic" data-legend-x="103" data-legend-baseline="832" data-legend-width="95">
+            <rect x="103" y="824" width="14" height="9" rx="2" class="c-backend" stroke-width="1"/>
+            <text x="125" y="832" class="t-muted" font-size="7.5" font-weight="500">Agent logic</text>
           </g>
-          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Tool action" data-legend-x="181" data-legend-baseline="706" data-legend-width="95">
-            <rect x="181" y="698" width="14" height="9" rx="2" class="c-messagebus" stroke-width="1"/>
-            <text x="203" y="706" class="t-muted" font-size="7.5" font-weight="500">Tool action</text>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Policy" data-legend-x="205" data-legend-baseline="832" data-legend-width="71">
+            <rect x="205" y="824" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
+            <text x="227" y="832" class="t-muted" font-size="7.5" font-weight="500">Policy</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Context / trace" data-legend-x="283" data-legend-baseline="706" data-legend-width="113">
-            <rect x="283" y="698" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
-            <text x="305" y="706" class="t-muted" font-size="7.5" font-weight="500">Context / trace</text>
+          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Tool action" data-legend-x="283" data-legend-baseline="832" data-legend-width="95">
+            <rect x="283" y="824" width="14" height="9" rx="2" class="c-messagebus" stroke-width="1"/>
+            <text x="305" y="832" class="t-muted" font-size="7.5" font-weight="500">Tool action</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External system" data-legend-x="403" data-legend-baseline="706" data-legend-width="113">
-            <rect x="403" y="698" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
-            <text x="425" y="706" class="t-muted" font-size="7.5" font-weight="500">External system</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Context / trace" data-legend-x="385" data-legend-baseline="832" data-legend-width="113">
+            <rect x="385" y="824" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="407" y="832" class="t-muted" font-size="7.5" font-weight="500">Context / trace</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External system" data-legend-x="505" data-legend-baseline="832" data-legend-width="113">
+            <rect x="505" y="824" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
+            <text x="527" y="832" class="t-muted" font-size="7.5" font-weight="500">External system</text>
           </g>
         </g>
       </svg>
@@ -5658,35 +5698,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="cards">
       <div class="card">
         <div class="card-header">
-          <div class="card-dot emerald"></div>
-          <h3>Happy path</h3>
-        </div>
-        <ul>
-          <li>Coverage is confirmed before first notice</li>
-          <li>Evidence is reviewed before decision readiness</li>
-          <li>An adjuster records the terminal decision</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>Authority boundary</h3>
+          <h3>Authority and compatibility</h3>
         </div>
         <ul>
-          <li>Every mutation passes server permission and CSRF checks</li>
-          <li>Automation may advise later but cannot approve or deny</li>
+          <li>The adjuster is the only terminal decision owner.</li>
+          <li>The frozen snapshot remains readable in both persistent generations.</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot amber"></div>
-          <h3>Recoverable loop</h3>
+          <h3>Approval consequence</h3>
         </div>
         <ul>
-          <li>Insufficient evidence returns the claim for more proof</li>
-          <li>Events and audit evidence remain append-only</li>
+          <li>Approval validates the amount against the frozen snapshot, not the current mirror.</li>
+          <li>Generation-1 sentinel values are audited as unverified rather than fabricated.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>Delivery boundary</h3>
+        </div>
+        <ul>
+          <li>The decision and instruction commit together; delivery happens later.</li>
+          <li>At-least-once dispatch can duplicate the ledger line, so the consumer dedupes by instructionId.</li>
         </ul>
       </div>
     </div>

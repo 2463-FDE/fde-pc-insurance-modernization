@@ -174,10 +174,10 @@ Use `docs/troubleshooting.md` for startup and state recovery, `docs/operations.m
 
 The real Understand Anything core scan, import resolver, structural extractor, batch merger, inline validator, and fingerprint builder were run with `UNDERSTAND_NO_WORKTREE_REDIRECT=1`.
 
-- **Analyzed source commit:** `93d0d02183b35dade26b085995588999d73da1c6`
-- **Source content digest:** `e82eb71dca30f85648a0b723e44d5d43539cb6bd85366ecd91bb72db42086abb`
+- **Analyzed source commit:** `9e06b3598166a0ebafc910d737bbf0571c339d34`
+- **Source content digest:** `72b97639e63e12c5b40ee6a8307323e7936cb66835268e50f99f4a1322152be8`
 - **Coverage:** 97 files — 51 code, 26 docs, 13 markup, 7 config
-- **Graph:** 241 nodes, 435 edges, 10 layers, 9 guided-tour steps
+- **Graph:** 244 nodes, 441 edges, 10 layers, 9 guided-tour steps
 - **Validation:** zero issues; six expected orphan warnings are package-marker `__init__.py` files with no semantic behavior
 - **Details:** `.ua/analysis-report.json` records the complete inventory, tracked exclusions, warnings, and refresh command
 

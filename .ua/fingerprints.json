@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "c6073716343f22274917c8fce407c181db405717",
-  "generatedAt": "2026-10-30T05:23:49.385Z",
+  "gitCommitHash": "9e06b3598166a0ebafc910d737bbf0571c339d34",
+  "generatedAt": "2026-10-31T16:33:49.150Z",
   "files": {
     "AGENTS.md": {
       "filePath": "AGENTS.md",
@@ -35,12 +35,12 @@
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "f3fc70019dbd3a0eef8e752c3521504e19b75209d0a21b82f65d4e284bd1f9f1",
+      "contentHash": "74e4026daf8d481683df44c0a34e5b63bb16ddd7e344a67dabfcfdce9d13ffc2",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 96,
+      "totalLines": 111,
       "hasStructuralAnalysis": false
     },
     "app/__init__.py": {
@@ -161,7 +161,7 @@
     },
     "app/config.py": {
       "filePath": "app/config.py",
-      "contentHash": "d607219a8f338cf6ccaeff9d193500795d24c6c8756a96116ce876e90e3a9d55",
+      "contentHash": "ac3cb8d24ee0e3f7602ba03fccfc1819a9be6ca9308329ea8d8e319a05b2f38a",
       "functions": [],
       "classes": [
         {
@@ -173,10 +173,12 @@
             "database_path",
             "session_secret",
             "environment_name",
-            "seed_on_start"
+            "seed_on_start",
+            "bridge_key",
+            "outbox_ledger_path"
           ],
           "exported": true,
-          "lineCount": 17
+          "lineCount": 26
         }
       ],
       "imports": [
@@ -202,12 +204,12 @@
       "exports": [
         "Settings"
       ],
-      "totalLines": 33,
+      "totalLines": 43,
       "hasStructuralAnalysis": true
     },
     "app/db.py": {
       "filePath": "app/db.py",
-      "contentHash": "1c0cea035b162584269d79090081351a811fab21b5febe8334ed261d275d6ecb",
+      "contentHash": "f317cc30888f588627733e4fea62fa7938f85418b7219252a7bab18f4d70ebe7",
       "functions": [
         {
           "name": "connect",
@@ -269,7 +271,7 @@
         "initialize",
         "transaction"
       ],
-      "totalLines": 123,
+      "totalLines": 177,
       "hasStructuralAnalysis": true
     },
     "app/domain.py": {
@@ -373,9 +375,395 @@
       "totalLines": 109,
       "hasStructuralAnalysis": true
     },
+    "app/legacy/__init__.py": {
+      "filePath": "app/legacy/__init__.py",
+      "contentHash": "714546aa1245561deb8fad3b125b6202860246c96380c807a658656341628ef3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "app/legacy/coverage.py": {
+      "filePath": "app/legacy/coverage.py",
+      "contentHash": "e15e7e9bb9fbf9f8f5212f64ad5d7575403cb081c09cf673e52e0c8d0178ef68",
+      "functions": [
+        {
+          "name": "_gen1_view",
+          "params": [
+            "raw"
+          ],
+          "returnType": "CoverageView",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_gen2_view",
+          "params": [
+            "raw"
+          ],
+          "returnType": "CoverageView",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "coverage_view",
+          "params": [
+            "raw"
+          ],
+          "returnType": "CoverageView",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "CoverageLine",
+          "methods": [],
+          "properties": [
+            "code",
+            "label",
+            "amount_usd"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "CoverageView",
+          "methods": [
+            "unmigrated",
+            "max_limit_usd"
+          ],
+          "properties": [
+            "generation",
+            "lines",
+            "deductibles"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "UnknownCoverageShape",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "CoverageLine",
+        "CoverageView",
+        "UnknownCoverageShape",
+        "_gen1_view",
+        "_gen2_view",
+        "coverage_view"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "app/legacy/fnol_v1.py": {
+      "filePath": "app/legacy/fnol_v1.py",
+      "contentHash": "4067f58c49ae3b77aaf2287f1091fe57ce5cbedc95e2ae416a6a8e5c282e0d55",
+      "functions": [
+        {
+          "name": "to_v1_date",
+          "params": [
+            "iso_date"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "from_v1_date",
+          "params": [
+            "raw"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_error",
+          "params": [
+            "status_code",
+            "err_cd",
+            "err_msg"
+          ],
+          "returnType": "tuple[int, dict[str, Any]]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_domain_error_code",
+          "params": [
+            "exc"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "FnolBridgeService",
+          "methods": [
+            "submit"
+          ],
+          "properties": [
+            "repositories",
+            "claim_service"
+          ],
+          "exported": true,
+          "lineCount": 106
+        }
+      ],
+      "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "app.domain",
+          "specifiers": [
+            "DomainError"
+          ]
+        },
+        {
+          "source": "app.repositories",
+          "specifiers": [
+            "Repositories"
+          ]
+        },
+        {
+          "source": "app.services.claims",
+          "specifiers": [
+            "ClaimService"
+          ]
+        },
+        {
+          "source": "app.services.common",
+          "specifiers": [
+            "record_audit",
+            "utc_now"
+          ]
+        }
+      ],
+      "exports": [
+        "to_v1_date",
+        "from_v1_date",
+        "_error",
+        "_domain_error_code",
+        "FnolBridgeService"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "app/legacy/polaris.py": {
+      "filePath": "app/legacy/polaris.py",
+      "contentHash": "c29a91ffe44a73dac66148f2cfe1b1a6e9fc63ae015f245028337b7a4db7a055",
+      "functions": [
+        {
+          "name": "parse_polaris_date",
+          "params": [
+            "raw"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "parse_polaris_name",
+          "params": [
+            "raw"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "_normalize_address",
+          "params": [
+            "raw"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "_parse_amount_pairs",
+          "params": [
+            "raw",
+            "codes",
+            "kind"
+          ],
+          "returnType": "dict[str, int]",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "parse_policy_row",
+          "params": [
+            "fields"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "_parse_header",
+          "params": [
+            "line"
+          ],
+          "returnType": "tuple[int, str, int]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_reject_file",
+          "params": [
+            "connection",
+            "result",
+            "reason",
+            "applied_at"
+          ],
+          "returnType": "ImportResult",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "import_extract",
+          "params": [
+            "database_path",
+            "extract_path"
+          ],
+          "returnType": "ImportResult",
+          "exported": true,
+          "lineCount": 139
+        }
+      ],
+      "classes": [
+        {
+          "name": "RowError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ImportResult",
+          "methods": [],
+          "properties": [
+            "extract_file",
+            "sequence",
+            "status",
+            "reason",
+            "row_count",
+            "applied_count",
+            "rejects"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "transaction"
+          ]
+        }
+      ],
+      "exports": [
+        "RowError",
+        "ImportResult",
+        "parse_polaris_date",
+        "parse_polaris_name",
+        "_normalize_address",
+        "_parse_amount_pairs",
+        "parse_policy_row",
+        "_parse_header",
+        "_reject_file",
+        "import_extract"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
     "app/main.py": {
       "filePath": "app/main.py",
-      "contentHash": "b2d475035a51eccd58b4e9272e04a9ae515fd43edda715495f0ef8b630a54da4",
+      "contentHash": "9209b47b168cacd10c436220bdaab66ee3902fec8dfe1c83cdff3f0bb62bd42d",
       "functions": [
         {
           "name": "create_app",
@@ -384,7 +772,7 @@
           ],
           "returnType": "FastAPI",
           "exported": true,
-          "lineCount": 59
+          "lineCount": 62
         }
       ],
       "classes": [],
@@ -436,6 +824,18 @@
           ]
         },
         {
+          "source": "app.legacy.coverage",
+          "specifiers": [
+            "coverage_view"
+          ]
+        },
+        {
+          "source": "app.legacy.fnol_v1",
+          "specifiers": [
+            "FnolBridgeService"
+          ]
+        },
+        {
           "source": "app.modernization.local_baseline",
           "specifiers": [
             "TOOL_SPECS",
@@ -453,6 +853,7 @@
           "source": "app.routes",
           "specifiers": [
             "api",
+            "api_v1",
             "web"
           ]
         },
@@ -484,7 +885,7 @@
       "exports": [
         "create_app"
       ],
-      "totalLines": 98,
+      "totalLines": 103,
       "hasStructuralAnalysis": true
     },
     "app/modernization/__init__.py": {
@@ -694,7 +1095,7 @@
     },
     "app/repositories.py": {
       "filePath": "app/repositories.py",
-      "contentHash": "3e3c6909acf3c7360cd2609d2d7b3099c050a9ecd5419d952b80e0ae761b696b",
+      "contentHash": "c1496c617f68fa57ebd7f5cae5bf8510b1b5ba52bcc655a6d1d139625bd5ac9d",
       "functions": [],
       "classes": [
         {
@@ -710,13 +1111,14 @@
             "get_claim",
             "get_evidence",
             "list_audit",
+            "operations",
             "_policy",
             "_claim",
             "write"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 185
+          "lineCount": 244
         }
       ],
       "imports": [
@@ -761,7 +1163,7 @@
       "exports": [
         "Repositories"
       ],
-      "totalLines": 197,
+      "totalLines": 256,
       "hasStructuralAnalysis": true
     },
     "app/routes/__init__.py": {
@@ -864,6 +1266,60 @@
       "totalLines": 63,
       "hasStructuralAnalysis": true
     },
+    "app/routes/api_v1.py": {
+      "filePath": "app/routes/api_v1.py",
+      "contentHash": "a825c2d6885f98770e85e1b7c061358cead97c42e7431dd85c267d2c7b3e954d",
+      "functions": [
+        {
+          "name": "submit_fnol",
+          "params": [
+            "request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "hmac",
+          "specifiers": [
+            "hmac"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Request"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "app.legacy.fnol_v1",
+          "specifiers": [
+            "MSG_VERSION"
+          ]
+        }
+      ],
+      "exports": [
+        "submit_fnol"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
     "app/routes/context.py": {
       "filePath": "app/routes/context.py",
       "contentHash": "4e68000afc7d7763600c2882c0149fca4e672c69f3a7aced9e62e7effba3858e",
@@ -914,7 +1370,7 @@
     },
     "app/routes/web.py": {
       "filePath": "app/routes/web.py",
-      "contentHash": "1eee9720f3d48cc81ba1b0e057860d34a9c9fba7ca12ecbd6a92b63ca8571502",
+      "contentHash": "1563d12ece1ad0748199436d7c9df45d53821d94d5c5d63af5c885a456b27717",
       "functions": [
         {
           "name": "templates",
@@ -1027,7 +1483,7 @@
             "claim_number"
           ],
           "exported": true,
-          "lineCount": 18
+          "lineCount": 25
         },
         {
           "name": "add_evidence",
@@ -1074,10 +1530,11 @@
             "claim_number",
             "decision",
             "reason",
-            "csrf"
+            "csrf",
+            "approved_amount"
           ],
           "exported": true,
-          "lineCount": 19
+          "lineCount": 21
         },
         {
           "name": "change_desk",
@@ -1093,7 +1550,7 @@
             "request"
           ],
           "exported": true,
-          "lineCount": 12
+          "lineCount": 13
         }
       ],
       "classes": [],
@@ -1153,6 +1610,12 @@
           ]
         },
         {
+          "source": "app.legacy.coverage",
+          "specifiers": [
+            "coverage_view"
+          ]
+        },
+        {
           "source": "app.routes.context",
           "specifiers": [
             "page_context"
@@ -1179,12 +1642,12 @@
         "change_desk",
         "system_evidence"
       ],
-      "totalLines": 312,
+      "totalLines": 323,
       "hasStructuralAnalysis": true
     },
     "app/seed.py": {
       "filePath": "app/seed.py",
-      "contentHash": "a48e0a45435458ef83fdaa61db99108c2006213ef6dc3d659460c8f2f5f9d2bd",
+      "contentHash": "504f35e9c6072f77c571826e6b372f34eaa87b1189ceaefd6784952c8f7d52fe",
       "functions": [
         {
           "name": "seed_database",
@@ -1194,7 +1657,7 @@
           ],
           "returnType": "None",
           "exported": true,
-          "lineCount": 96
+          "lineCount": 197
         }
       ],
       "classes": [],
@@ -1218,6 +1681,12 @@
           ]
         },
         {
+          "source": "app.config",
+          "specifiers": [
+            "FIXTURES_DIR"
+          ]
+        },
+        {
           "source": "app.db",
           "specifiers": [
             "initialize",
@@ -1228,7 +1697,7 @@
       "exports": [
         "seed_database"
       ],
-      "totalLines": 235,
+      "totalLines": 488,
       "hasStructuralAnalysis": true
     },
     "app/services/__init__.py": {
@@ -1243,28 +1712,59 @@
     },
     "app/services/claims.py": {
       "filePath": "app/services/claims.py",
-      "contentHash": "0b85e0f4344a33066e95a471a09743a2533f0b4f98d29470f73805e1e46602e9",
-      "functions": [],
+      "contentHash": "4e5ac77f709e24e41770f46cd66a93dfc0b8bf4000c14eca71fb6e42039811ad",
+      "functions": [
+        {
+          "name": "parse_amount_cents",
+          "params": [
+            "raw"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
       "classes": [
         {
           "name": "ClaimService",
           "methods": [
             "create_claim",
+            "_create_claim",
             "transition",
-            "decide"
+            "decide",
+            "_check_frozen_limit"
           ],
           "properties": [
             "repositories"
           ],
           "exported": true,
-          "lineCount": 166
+          "lineCount": 254
         }
       ],
       "imports": [
         {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
           "source": "dataclasses",
           "specifiers": [
             "dataclass"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal",
+            "InvalidOperation"
           ]
         },
         {
@@ -1274,6 +1774,13 @@
             "ClaimStatus",
             "DomainError",
             "assert_transition"
+          ]
+        },
+        {
+          "source": "app.legacy.coverage",
+          "specifiers": [
+            "UnknownCoverageShape",
+            "coverage_view"
           ]
         },
         {
@@ -1289,17 +1796,24 @@
             "record_audit",
             "utc_now"
           ]
+        },
+        {
+          "source": "app.services.outbox",
+          "specifiers": [
+            "enqueue_payment_instruction"
+          ]
         }
       ],
       "exports": [
+        "parse_amount_cents",
         "ClaimService"
       ],
-      "totalLines": 177,
+      "totalLines": 280,
       "hasStructuralAnalysis": true
     },
     "app/services/common.py": {
       "filePath": "app/services/common.py",
-      "contentHash": "d121a24b27794b40cbc1c4092b4a939b40dae5064890f532980ec812fefdb43c",
+      "contentHash": "68dc52f350a854b1cbc271ac4ca351670a988dd4ad5ddfddbbbd0eb9958cebec",
       "functions": [
         {
           "name": "utc_now",
@@ -1333,7 +1847,7 @@
           ],
           "returnType": "str",
           "exported": true,
-          "lineCount": 9
+          "lineCount": 13
         }
       ],
       "classes": [],
@@ -1363,7 +1877,7 @@
         "record_audit",
         "next_number"
       ],
-      "totalLines": 48,
+      "totalLines": 52,
       "hasStructuralAnalysis": true
     },
     "app/services/evidence.py": {
@@ -1426,14 +1940,107 @@
       "totalLines": 137,
       "hasStructuralAnalysis": true
     },
+    "app/services/outbox.py": {
+      "filePath": "app/services/outbox.py",
+      "contentHash": "e61af913b2d444cc7862db8b883720090582c1826f2985a1907cde8823572749",
+      "functions": [
+        {
+          "name": "enqueue_payment_instruction",
+          "params": [
+            "connection",
+            "claim_id",
+            "claim_number",
+            "policy_number",
+            "legacy_case_ref",
+            "amount_cents",
+            "approved_at"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "dispatch_pending",
+          "params": [
+            "database_path",
+            "ledger_path",
+            "crash_after"
+          ],
+          "returnType": "DispatchResult",
+          "exported": true,
+          "lineCount": 46
+        }
+      ],
+      "classes": [
+        {
+          "name": "DispatchResult",
+          "methods": [
+            "count"
+          ],
+          "properties": [
+            "dispatched",
+            "interrupted_after"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "transaction"
+          ]
+        },
+        {
+          "source": "app.services.common",
+          "specifiers": [
+            "next_number",
+            "utc_now"
+          ]
+        }
+      ],
+      "exports": [
+        "enqueue_payment_instruction",
+        "DispatchResult",
+        "dispatch_pending"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
     "app/static/css/app.css": {
       "filePath": "app/static/css/app.css",
-      "contentHash": "dc892b90619f9ed5b2d7bc94c68e706aa1be095808f14b19cac322bbfafe1361",
+      "contentHash": "6baa39b4017fadaecec5bb189f8fdff927d305589e637b9d930bfbd09839d9a8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 413,
+      "totalLines": 431,
       "hasStructuralAnalysis": false
     },
     "app/static/css/tokens.css": {
@@ -1478,12 +2085,12 @@
     },
     "app/templates/claim_detail.html": {
       "filePath": "app/templates/claim_detail.html",
-      "contentHash": "1536675bd41319cc05e726c16a4969f09182764a7b93e90e4aec4380a4047a4e",
+      "contentHash": "8102abc57015fb0cd43bac5a079bbeb66a8b272e11836f2469caf717fd3fa1cb",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 103,
+      "totalLines": 107,
       "hasStructuralAnalysis": false
     },
     "app/templates/claim_new.html": {
@@ -1528,7 +2135,7 @@
     },
     "app/templates/policies.html": {
       "filePath": "app/templates/policies.html",
-      "contentHash": "741ce761bffa2d55693a90fc3981d0e5f7bb7fa4119a52720243c1a4fa7dadc3",
+      "contentHash": "06876291ee5c5a3345d798f5ff2a35e55f2e7972c5f35ee17be7cd466d6cd750",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1538,22 +2145,22 @@
     },
     "app/templates/policy_detail.html": {
       "filePath": "app/templates/policy_detail.html",
-      "contentHash": "370b7772f6f617fcc4c1476deb457836026c282cee3382fc896753773b8d7db5",
+      "contentHash": "d70c40277f37282b42aec793fb3fd76b3d1c0d5fe7d836016884a674a18bda27",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 34,
+      "totalLines": 39,
       "hasStructuralAnalysis": false
     },
     "app/templates/system.html": {
       "filePath": "app/templates/system.html",
-      "contentHash": "14f073e25e481a0e9ddaba8b8285ae8cf05d13890e660057ea09778bd6d5491b",
+      "contentHash": "e29c02b12966e4085296b518f59002b8ec388e032485f60f3f3f86052d55f0dc",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 26,
+      "totalLines": 82,
       "hasStructuralAnalysis": false
     },
     "app/templates/welcome.html": {
@@ -1568,12 +2175,12 @@
     },
     "docs/UA_ONBOARDING.md": {
       "filePath": "docs/UA_ONBOARDING.md",
-      "contentHash": "45171e9374a6e97aaffd50dbb2607707e311460c98c070147878b76c764bbdad",
+      "contentHash": "7170134e8f5af3746aed3882991b813496baf40c11b29647248e15eccccbf302",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 155,
+      "totalLines": 185,
       "hasStructuralAnalysis": false
     },
     "docs/adr/0001-modular-monolith.md": {
@@ -1596,14 +2203,44 @@
       "totalLines": 16,
       "hasStructuralAnalysis": false
     },
-    "docs/architecture.md": {
-      "filePath": "docs/architecture.md",
-      "contentHash": "3451880cc7d7d66fcd1d2b522b7e3a65ecf2c7a58746bf64b35c9c86e5f5cb56",
+    "docs/adr/0003-polaris-policy-mirror.md": {
+      "filePath": "docs/adr/0003-polaris-policy-mirror.md",
+      "contentHash": "172e4b5097e93ab338465302fe82ebe7679b5447f200d8bb5748dba884d75d00",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 69,
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/0004-fnol-v1-compatibility.md": {
+      "filePath": "docs/adr/0004-fnol-v1-compatibility.md",
+      "contentHash": "f18a0ea275a8b5cccbd5e014a7438b4bbb331a4119f46428f872a72a7b55fe22",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/0005-transactional-payment-outbox.md": {
+      "filePath": "docs/adr/0005-transactional-payment-outbox.md",
+      "contentHash": "5a62daa761c3d7c4a8e54de74cda118b8bea352324d6b0434ff4ace554abbeb9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture.md": {
+      "filePath": "docs/architecture.md",
+      "contentHash": "3eff3153ffa9bac4218150a8d82492e955ea764017290074208112d561437b91",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
       "hasStructuralAnalysis": false
     },
     "docs/cloud-paths.md": {
@@ -1618,7 +2255,7 @@
     },
     "docs/curriculum-map.md": {
       "filePath": "docs/curriculum-map.md",
-      "contentHash": "7211adab93a35f20639ac20d249c6d7339063c5a32bafa967ff963682b145a60",
+      "contentHash": "2c3d51dcdf16efdac9922f0b601db1691e69a8e1834ff93cac89c1004d2caf29",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1628,12 +2265,22 @@
     },
     "docs/handoff.md": {
       "filePath": "docs/handoff.md",
-      "contentHash": "2f398f554ede106d26a6bbe89883d775eb42614573fc52d7dc9f86d39efe3586",
+      "contentHash": "2ac00c188cc366addd88d855d6843b36cae025a7eb619ceb28cc3e3ab7e1f18f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
       "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "docs/operations.md": {
+      "filePath": "docs/operations.md",
+      "contentHash": "31d1c741c31710ae432c6d4c1e8c34c841294de687acbf4e0a5937cf0570fb48",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
       "hasStructuralAnalysis": false
     },
     "docs/product-direction.md": {
@@ -1648,12 +2295,12 @@
     },
     "docs/repository-map.md": {
       "filePath": "docs/repository-map.md",
-      "contentHash": "0dce33e1481c470a6e90634e05b3bf7b690f69c5fc85a2ca655c730c451e221a",
+      "contentHash": "39cf02004332de64f6e8df153ac953377480b9763b5204e429b08a327689c8b7",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 56,
+      "totalLines": 60,
       "hasStructuralAnalysis": false
     },
     "docs/roles-and-security.md": {
@@ -1678,22 +2325,22 @@
     },
     "docs/teaching-debt.md": {
       "filePath": "docs/teaching-debt.md",
-      "contentHash": "9ea5ea43a68b06075a7afac945742bb664d45a7a0239ca39e6de07a00871fa2b",
+      "contentHash": "8776604188c4371390b3383c475ea8efca0a505668baf1d7832d71c38a191853",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 16,
+      "totalLines": 21,
       "hasStructuralAnalysis": false
     },
     "docs/troubleshooting.md": {
       "filePath": "docs/troubleshooting.md",
-      "contentHash": "ac476a650767b23031dfdbb5f51910df17f25d7b1edbcbfed727a4c730872518",
+      "contentHash": "e4346b33a1143d6a26bad70829d271d2ef3b31117540210f004e1d60361d0734",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 30,
+      "totalLines": 42,
       "hasStructuralAnalysis": false
     },
     "docs/validation/browser-boundary-incident.md": {
@@ -1708,17 +2355,17 @@
     },
     "docs/validation/browser-matrix.md": {
       "filePath": "docs/validation/browser-matrix.md",
-      "contentHash": "b84dea46b7c953503440d209c68ee12cdd1a21d34b56eb995ce59f2d0e6f7ece",
+      "contentHash": "0bd839c6bc1a96df17f2bb7c90ef8dec014298e2ccba727f4a6b556daedda452",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 32,
+      "totalLines": 34,
       "hasStructuralAnalysis": false
     },
     "docs/validation/hallmark.md": {
       "filePath": "docs/validation/hallmark.md",
-      "contentHash": "a7812295e46e55987831bf9cf9f3413ab6ea278a8c50c3637a276ecbf0a051d8",
+      "contentHash": "ecaa326b21be9fccb90fbbb559fe9985b888b273efb8a964b32c71d38757f0f6",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1736,6 +2383,46 @@
       "totalLines": 11,
       "hasStructuralAnalysis": false
     },
+    "fixtures/fnol_v1/surge_wind_event.jsonl": {
+      "filePath": "fixtures/fnol_v1/surge_wind_event.jsonl",
+      "contentHash": "d9964d92e6d088f9aa8f432a5724c138d98ba9b28dacea3ff10b6b2a33ce7e42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/polaris/extract_0041.psv": {
+      "filePath": "fixtures/polaris/extract_0041.psv",
+      "contentHash": "a1f3edc77869b1f4fba496c8fa98c3497880edbb442f8d6f68905aefc8b24d2f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/polaris/extract_0042.psv": {
+      "filePath": "fixtures/polaris/extract_0042.psv",
+      "contentHash": "ce28ce6559870446d3da15331ccf00a2961cadce00343397b9ea2b8204e3e7d7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/polaris/extract_0043.psv": {
+      "filePath": "fixtures/polaris/extract_0043.psv",
+      "contentHash": "ce9368d98fb04887594b061a9a0d2cdb5fc9e528031398f4f57d5328c3d890c9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
     "handoff/engineering-evidence-v1.schema.json": {
       "filePath": "handoff/engineering-evidence-v1.schema.json",
       "contentHash": "ea596b03e4f1033df09f361621387c725e516f8e9810c8c9bac4e088cd0df20c",
@@ -1748,22 +2435,22 @@
     },
     "handoff/example-engineering-evidence.json": {
       "filePath": "handoff/example-engineering-evidence.json",
-      "contentHash": "6a90903c2c2dec8832c04cf542a7da84868d85b686abb1a173236faabf9e7b93",
+      "contentHash": "31aa920609a165efa5d0ae340f1abc800f8a64f3dde5b78c9eb0edb253f78b37",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 52,
+      "totalLines": 71,
       "hasStructuralAnalysis": false
     },
     "handoff/payments-insurance-evidence.json": {
       "filePath": "handoff/payments-insurance-evidence.json",
-      "contentHash": "13bcbb84bad51be2f2b5cbd21b99c8af37432b14498df81134595f2a06de1ded",
+      "contentHash": "4635e36e7ee576e592e99cb0f9899f6eb47b5c95cf6da01a943a35980c5c1b4a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 117,
+      "totalLines": 194,
       "hasStructuralAnalysis": false
     },
     "pyproject.toml": {
@@ -1805,7 +2492,7 @@
     },
     "scripts/check_docs.py": {
       "filePath": "scripts/check_docs.py",
-      "contentHash": "589d2574b0dd58349828538085d1cd9b030f0ebf8201994f5b0f7a6551e564cd",
+      "contentHash": "dde296a3506319030474a655d4892fb12de866eb324d0e63843c08cc9f47e5b0",
       "functions": [
         {
           "name": "local_target",
@@ -1818,19 +2505,60 @@
           "lineCount": 10
         },
         {
+          "name": "git_lines",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "is_generated",
+          "params": [
+            "path"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "architecture_artifact_errors",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
           "name": "main",
           "params": [],
           "returnType": "None",
           "exported": true,
-          "lineCount": 15
+          "lineCount": 17
         }
       ],
       "classes": [],
       "imports": [
         {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
           "source": "re",
           "specifiers": [
             "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
           ]
         },
         {
@@ -1848,14 +2576,173 @@
       ],
       "exports": [
         "local_target",
+        "git_lines",
+        "is_generated",
+        "architecture_artifact_errors",
         "main"
       ],
-      "totalLines": 55,
+      "totalLines": 140,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/dispatch_outbox.py": {
+      "filePath": "scripts/dispatch_outbox.py",
+      "contentHash": "307255f9be9aaacac33fc831602ab55b36d1e6c37df52eca8216b57d3e682405",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "app.services.outbox",
+          "specifiers": [
+            "dispatch_pending"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/mirror_import.py": {
+      "filePath": "scripts/mirror_import.py",
+      "contentHash": "6831084f7223150a26a2f72de7eb3d9cb19ca342e5f677c413f8136d04425a2a",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "app.legacy.polaris",
+          "specifiers": [
+            "import_extract"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/pressure.py": {
+      "filePath": "scripts/pressure.py",
+      "contentHash": "fb976579b2ec4e0135bb82a0cbb84ba8205ade3c6de783fc439ae91a53c1c59f",
+      "functions": [
+        {
+          "name": "run_surge",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "FIXTURES_DIR",
+            "Settings"
+          ]
+        },
+        {
+          "source": "app.main",
+          "specifiers": [
+            "create_app"
+          ]
+        }
+      ],
+      "exports": [
+        "run_surge",
+        "main"
+      ],
+      "totalLines": 79,
       "hasStructuralAnalysis": true
     },
     "scripts/render_hallmark_snapshots.py": {
       "filePath": "scripts/render_hallmark_snapshots.py",
-      "contentHash": "9cfaca120c10b55fb8153d21e5601716d9e46e7945d4ed326848a9b36a4654af",
+      "contentHash": "8492d567a7790b3c016b7841a1b783e2330df2fca6f4a3a0342c9396d8db7d94",
       "functions": [
         {
           "name": "parse_args",
@@ -1869,7 +2756,7 @@
           "params": [],
           "returnType": "None",
           "exported": true,
-          "lineCount": 40
+          "lineCount": 42
         }
       ],
       "classes": [],
@@ -1903,12 +2790,12 @@
         "parse_args",
         "main"
       ],
-      "totalLines": 73,
+      "totalLines": 75,
       "hasStructuralAnalysis": true
     },
     "scripts/reset_db.py": {
       "filePath": "scripts/reset_db.py",
-      "contentHash": "49f1de6a00baac59145a2e5ca070de99cff6959ff129ede0c1c83d1574b64a7e",
+      "contentHash": "ca1c91879b44392db1e9073a1eca8a3155382e6d7d3d627f14d8da94c0c28aa6",
       "functions": [],
       "classes": [],
       "imports": [
@@ -1926,7 +2813,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 8,
+      "totalLines": 12,
       "hasStructuralAnalysis": true
     },
     "scripts/scenario.py": {
@@ -1980,7 +2867,7 @@
     },
     "tests/conftest.py": {
       "filePath": "tests/conftest.py",
-      "contentHash": "383792cffac0df72e5c58dce271879b27dad0a6a0ae0ddf98c73bc75cef56f12",
+      "contentHash": "99d41f6ef2b19fc04f014b889c84c54b07ba85452d12531f63cf93c5d1ef4a07",
       "functions": [
         {
           "name": "app",
@@ -1988,7 +2875,7 @@
             "tmp_path"
           ],
           "exported": true,
-          "lineCount": 8
+          "lineCount": 9
         },
         {
           "name": "client",
@@ -2049,6 +2936,12 @@
           "specifiers": [
             "create_app"
           ]
+        },
+        {
+          "source": "app.seed",
+          "specifiers": [
+            "seed_database"
+          ]
         }
       ],
       "exports": [
@@ -2057,12 +2950,12 @@
         "choose_role",
         "csrf_from"
       ],
-      "totalLines": 38,
+      "totalLines": 40,
       "hasStructuralAnalysis": true
     },
     "tests/test_business_journey.py": {
       "filePath": "tests/test_business_journey.py",
-      "contentHash": "241d65a6fe1a3ef210ca23e159b16c87aae61edefc66485ab42cf8e772ac5df0",
+      "contentHash": "2b37b737efc0ba863eb3d5ddd5792e54501d5640c89f97fdd2ab948dcb616ecf",
       "functions": [
         {
           "name": "test_complete_claim_evidence_and_decision_journey",
@@ -2071,7 +2964,7 @@
             "app"
           ],
           "exported": true,
-          "lineCount": 101
+          "lineCount": 120
         },
         {
           "name": "test_ready_for_decision_requires_two_verified_records",
@@ -2102,7 +2995,7 @@
         "test_complete_claim_evidence_and_decision_journey",
         "test_ready_for_decision_requires_two_verified_records"
       ],
-      "totalLines": 128,
+      "totalLines": 147,
       "hasStructuralAnalysis": true
     },
     "tests/test_fixtures_and_scenarios.py": {
@@ -2170,6 +3063,99 @@
       "totalLines": 53,
       "hasStructuralAnalysis": true
     },
+    "tests/test_fnol_v1.py": {
+      "filePath": "tests/test_fnol_v1.py",
+      "contentHash": "b7fcc3f2fb925c2e19f49d9fcd949b94002a8848272c2285749b996474becc34",
+      "functions": [
+        {
+          "name": "post_v1",
+          "params": [
+            "client",
+            "payload",
+            "key"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_accepted_ack_matches_the_pinned_v1_shape",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_exact_replay_returns_duplicate_with_the_original_claim",
+          "params": [
+            "client",
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_payload_drift_on_a_known_submission_is_a_conflict",
+          "params": [
+            "client",
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_missing_or_invalid_key_is_rejected_before_any_processing",
+          "params": [
+            "client",
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_v1_validation_error_codes",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_bridge_claims_are_attributed_to_the_system_actor_in_the_ui",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "connect"
+          ]
+        }
+      ],
+      "exports": [
+        "post_v1",
+        "test_accepted_ack_matches_the_pinned_v1_shape",
+        "test_exact_replay_returns_duplicate_with_the_original_claim",
+        "test_payload_drift_on_a_known_submission_is_a_conflict",
+        "test_missing_or_invalid_key_is_rejected_before_any_processing",
+        "test_v1_validation_error_codes",
+        "test_bridge_claims_are_attributed_to_the_system_actor_in_the_ui"
+      ],
+      "totalLines": 116,
+      "hasStructuralAnalysis": true
+    },
     "tests/test_handoff.py": {
       "filePath": "tests/test_handoff.py",
       "contentHash": "83d1c7d36b9c7b1f13addfccc1c113711fc6ade6a68541d6efb11a80f598616a",
@@ -2226,6 +3212,188 @@
         "test_handoff_is_file_only_and_domain_light"
       ],
       "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_legacy_data.py": {
+      "filePath": "tests/test_legacy_data.py",
+      "contentHash": "f2b3a9d94dd6b9e8b4b673f338305f9b712350e67749640f251fbff35c154943",
+      "functions": [
+        {
+          "name": "test_coverage_view_normalizes_both_generations",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "test_backfill_ledger_matches_the_unchecksummed_evidence",
+          "params": [
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_premigration_claim_renders_generation_one_snapshot",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_sentinel_claim_shows_unmigrated_limits_and_sentinel_case_ref",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_expired_policy_blocks_new_notices_but_keeps_history",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "connect"
+          ]
+        },
+        {
+          "source": "app.legacy.coverage",
+          "specifiers": [
+            "UnknownCoverageShape",
+            "coverage_view"
+          ]
+        },
+        {
+          "source": "tests.conftest",
+          "specifiers": [
+            "choose_role"
+          ]
+        }
+      ],
+      "exports": [
+        "test_coverage_view_normalizes_both_generations",
+        "test_backfill_ledger_matches_the_unchecksummed_evidence",
+        "test_premigration_claim_renders_generation_one_snapshot",
+        "test_sentinel_claim_shows_unmigrated_limits_and_sentinel_case_ref",
+        "test_expired_policy_blocks_new_notices_but_keeps_history"
+      ],
+      "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_mirror_import.py": {
+      "filePath": "tests/test_mirror_import.py",
+      "contentHash": "1c859cf2fc0599f7e0d43c2bd3347c241a4889fe86590aaf264bcc7139e88961",
+      "functions": [
+        {
+          "name": "test_reapplying_the_recorded_extract_is_an_idempotent_noop",
+          "params": [
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_stale_extract_is_rejected_whole_and_recorded",
+          "params": [
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_sequence_gap_is_rejected",
+          "params": [
+            "app",
+            "tmp_path"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_trailer_mismatch_rejects_the_file_without_consuming_the_sequence",
+          "params": [
+            "app",
+            "tmp_path"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_extract_0043_updates_cancels_inserts_and_quarantines",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "test_operations_panel_reports_mirror_bridge_and_quarantine_state",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "FIXTURES_DIR"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "connect"
+          ]
+        },
+        {
+          "source": "app.legacy.polaris",
+          "specifiers": [
+            "import_extract"
+          ]
+        },
+        {
+          "source": "tests.conftest",
+          "specifiers": [
+            "choose_role"
+          ]
+        }
+      ],
+      "exports": [
+        "test_reapplying_the_recorded_extract_is_an_idempotent_noop",
+        "test_stale_extract_is_rejected_whole_and_recorded",
+        "test_sequence_gap_is_rejected",
+        "test_trailer_mismatch_rejects_the_file_without_consuming_the_sequence",
+        "test_extract_0043_updates_cancels_inserts_and_quarantines",
+        "test_operations_panel_reports_mirror_bridge_and_quarantine_state"
+      ],
+      "totalLines": 124,
       "hasStructuralAnalysis": true
     },
     "tests/test_modernization_baseline.py": {
@@ -2288,6 +3456,114 @@
         "test_relationship_export_contains_only_synthetic_record_kinds"
       ],
       "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_outbox.py": {
+      "filePath": "tests/test_outbox.py",
+      "contentHash": "d8f7d9473e1bbca2dde0b9491927de045103a2ffa8a35a45d8debebc0045f8c1",
+      "functions": [
+        {
+          "name": "_drive_claim_to_ready",
+          "params": [
+            "app",
+            "client"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "test_approval_queues_a_v1_instruction_transactionally",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "test_approval_above_the_frozen_limit_is_refused",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_generation_one_sentinel_limits_are_recorded_as_unverifiable",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "test_denial_queues_nothing_and_decided_claims_are_immutable",
+          "params": [
+            "app",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "test_interrupted_dispatch_resumes_without_losing_instructions",
+          "params": [
+            "app",
+            "client",
+            "tmp_path"
+          ],
+          "exported": true,
+          "lineCount": 37
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "connect",
+            "transaction"
+          ]
+        },
+        {
+          "source": "app.domain",
+          "specifiers": [
+            "ClaimStatus",
+            "DomainError",
+            "EvidenceStatus"
+          ]
+        },
+        {
+          "source": "app.services.outbox",
+          "specifiers": [
+            "dispatch_pending"
+          ]
+        }
+      ],
+      "exports": [
+        "_drive_claim_to_ready",
+        "test_approval_queues_a_v1_instruction_transactionally",
+        "test_approval_above_the_frozen_limit_is_refused",
+        "test_generation_one_sentinel_limits_are_recorded_as_unverifiable",
+        "test_denial_queues_nothing_and_decided_claims_are_immutable",
+        "test_interrupted_dispatch_resumes_without_losing_instructions"
+      ],
+      "totalLines": 196,
       "hasStructuralAnalysis": true
     },
     "tests/test_pages.py": {
@@ -2435,12 +3711,12 @@
     },
     "training/change_requests.json": {
       "filePath": "training/change_requests.json",
-      "contentHash": "945e72ef31bb3644d84ad4a21d8a30d2f97a9efc24373470acf010d63b6ecd0e",
+      "contentHash": "d9829cf2cb44d1900a63f62e78d3e95fc37d6216b1fe457e2e269c815eef3d2a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 117,
+      "totalLines": 122,
       "hasStructuralAnalysis": false
     },
     "training/evaluation/rag_cases.json": {
@@ -2455,12 +3731,12 @@
     },
     "training/stakeholder_threads.json": {
       "filePath": "training/stakeholder_threads.json",
-      "contentHash": "2ba68869d9d26063528cbcd21e0f08b68d3183550b9e8ce150466a2a9f57e151",
+      "contentHash": "1e7651719cfa712e4b3404844627d648406a185b84e87e3aeccbc44756ee491b",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 52,
+      "totalLines": 57,
       "hasStructuralAnalysis": false
     }
   }

@@ -1,6 +1,8 @@
 {
-  "lastAnalyzedAt": "2026-10-30T05:23:49.210027Z",
-  "gitCommitHash": "c6073716343f22274917c8fce407c181db405717",
+  "lastAnalyzedAt": "2026-10-31T16:33:48.867170Z",
+  "gitCommitHash": "9e06b3598166a0ebafc910d737bbf0571c339d34",
   "version": "1.0.0",
-  "analyzedFiles": 76
+  "analyzedFiles": 97,
+  "sourceContentDigest": "72b97639e63e12c5b40ee6a8307323e7936cb66835268e50f99f4a1322152be8",
+  "analysisReport": ".ua/analysis-report.json"
 }

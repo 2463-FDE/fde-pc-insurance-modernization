@@ -2,26 +2,41 @@
   "schema_version": 1,
   "diagram_type": "erd",
   "meta": {
-    "title": "Loss Desk SQLite data model",
+    "title": "Loss Desk SQLite schema · core and inherited pressure",
     "locale": "en",
     "output": "docs/visualizations/loss-desk-erd.html",
     "quality_profile": "standard",
     "repository": {
       "url": "git@localhost:fde-pc-insurance-modernization.git",
       "link_mode": "local-only",
-      "revision": "115fa15ea3b424203d12872772e17a8d72c608b4"
+      "revision": "9e06b3598166a0ebafc910d737bbf0571c339d34"
     },
     "views": [
-      {"id": "reference", "label": "Reference and mirror", "focus": ["app_meta", "actors", "policies"], "note": "Local metadata, synthetic role identities, and the overnight policy mirror."},
-      {"id": "claim_core", "label": "Claim core", "focus": ["policies", "claims", "evidence"], "note": "A claim freezes policy coverage and owns append-only evidence records."},
-      {"id": "history", "label": "History and audit", "focus": ["claims", "claim_events", "audit_log", "actors"], "note": "Timeline facts and normalized mutation evidence retain the responsible actor."}
+      {
+        "id": "claim_core",
+        "label": "Claim core",
+        "focus": ["policies", "claims", "evidence", "claim_events", "audit_log", "actors"],
+        "note": "Claims freeze coverage and own append-only evidence, timeline, and audit records."
+      },
+      {
+        "id": "compatibility",
+        "label": "FNOL compatibility",
+        "focus": ["fnol_submissions", "claims", "actors"],
+        "note": "submission_id plus payload_sha256 distinguishes exact retry from content drift."
+      },
+      {
+        "id": "operations",
+        "label": "Mirror and delivery",
+        "focus": ["mirror_extracts", "mirror_import_rejects", "payment_instructions", "backfill_jobs"],
+        "note": "Sequencing, quarantine, delivery attempts, and paused migration state are durable evidence."
+      }
     ]
   },
   "layout": {
     "mode": "grid",
-    "gapX": 90,
-    "gapY": 52,
-    "entityW": 290
+    "gapX": 92,
+    "gapY": 46,
+    "entityW": 286
   },
   "entities": [
     {
@@ -46,9 +61,10 @@
         {"name": "id", "type": "TEXT", "key": "pk"},
         {"name": "name", "type": "TEXT"},
         {"name": "role", "type": "TEXT"},
-        {"name": "title", "type": "TEXT"}
+        {"name": "title", "type": "TEXT"},
+        {"name": "kind", "type": "TEXT DEFAULT 'person'"}
       ],
-      "sources": [{"path": "app/db.py", "line": 16, "end_line": 21}]
+      "sources": [{"path": "app/db.py", "line": 16, "end_line": 22}]
     },
     {
       "id": "policies",
@@ -67,7 +83,7 @@
         {"name": "coverage_json", "type": "TEXT"},
         {"name": "mirror_updated_at", "type": "TEXT"}
       ],
-      "sources": [{"path": "app/db.py", "line": 23, "end_line": 33}]
+      "sources": [{"path": "app/db.py", "line": 24, "end_line": 34}]
     },
     {
       "id": "claims",
@@ -93,7 +109,7 @@
         {"name": "decided_at", "type": "TEXT NULL"},
         {"name": "legacy_case_ref", "type": "TEXT"}
       ],
-      "sources": [{"path": "app/db.py", "line": 35, "end_line": 52}]
+      "sources": [{"path": "app/db.py", "line": 36, "end_line": 53}]
     },
     {
       "id": "evidence",
@@ -116,7 +132,44 @@
         {"name": "verified_at", "type": "TEXT NULL"},
         {"name": "sha256", "type": "TEXT"}
       ],
-      "sources": [{"path": "app/db.py", "line": 54, "end_line": 68}]
+      "sources": [{"path": "app/db.py", "line": 55, "end_line": 69}]
+    },
+    {
+      "id": "fnol_submissions",
+      "label": "fnol_submissions",
+      "tag": "claim core",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {"name": "id", "type": "INTEGER AUTOINCREMENT", "key": "pk"},
+        {"name": "submission_id", "type": "TEXT", "key": "uk"},
+        {"name": "payload_sha256", "type": "TEXT"},
+        {"name": "claim_id", "type": "INTEGER", "key": "fk", "references": "claims.id"},
+        {"name": "received_count", "type": "INTEGER DEFAULT 1"},
+        {"name": "conflict_count", "type": "INTEGER DEFAULT 0"},
+        {"name": "first_received_at", "type": "TEXT"},
+        {"name": "last_received_at", "type": "TEXT"}
+      ],
+      "sources": [{"path": "app/db.py", "line": 92, "end_line": 101}]
+    },
+    {
+      "id": "payment_instructions",
+      "label": "payment_instructions",
+      "tag": "claim core",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {"name": "id", "type": "INTEGER AUTOINCREMENT", "key": "pk"},
+        {"name": "instruction_id", "type": "TEXT", "key": "uk"},
+        {"name": "message_version", "type": "TEXT"},
+        {"name": "claim_id", "type": "INTEGER", "key": "fk", "references": "claims.id"},
+        {"name": "payload_json", "type": "TEXT"},
+        {"name": "status", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "dispatch_attempts", "type": "INTEGER DEFAULT 0"},
+        {"name": "dispatched_at", "type": "TEXT NULL"}
+      ],
+      "sources": [{"path": "app/db.py", "line": 123, "end_line": 133}]
     },
     {
       "id": "claim_events",
@@ -134,7 +187,7 @@
         {"name": "actor_id", "type": "TEXT", "key": "fk", "references": "actors.id"},
         {"name": "created_at", "type": "TEXT"}
       ],
-      "sources": [{"path": "app/db.py", "line": 70, "end_line": 79}]
+      "sources": [{"path": "app/db.py", "line": 71, "end_line": 80}]
     },
     {
       "id": "audit_log",
@@ -151,7 +204,58 @@
         {"name": "details_json", "type": "TEXT"},
         {"name": "created_at", "type": "TEXT"}
       ],
-      "sources": [{"path": "app/db.py", "line": 81, "end_line": 89}]
+      "sources": [{"path": "app/db.py", "line": 82, "end_line": 90}]
+    },
+    {
+      "id": "mirror_extracts",
+      "label": "mirror_extracts",
+      "tag": "operations",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {"name": "sequence", "type": "INTEGER", "key": "pk"},
+        {"name": "extract_file", "type": "TEXT"},
+        {"name": "extract_sha256", "type": "TEXT"},
+        {"name": "generated_at", "type": "TEXT"},
+        {"name": "applied_at", "type": "TEXT"},
+        {"name": "row_count", "type": "INTEGER"},
+        {"name": "applied_count", "type": "INTEGER"},
+        {"name": "rejected_count", "type": "INTEGER"}
+      ],
+      "sources": [{"path": "app/db.py", "line": 103, "end_line": 112}]
+    },
+    {
+      "id": "mirror_import_rejects",
+      "label": "mirror_import_rejects",
+      "tag": "operations",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {"name": "id", "type": "INTEGER AUTOINCREMENT", "key": "pk"},
+        {"name": "sequence", "type": "INTEGER"},
+        {"name": "line_number", "type": "INTEGER"},
+        {"name": "raw_line", "type": "TEXT"},
+        {"name": "reason", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"}
+      ],
+      "sources": [{"path": "app/db.py", "line": 114, "end_line": 121}]
+    },
+    {
+      "id": "backfill_jobs",
+      "label": "backfill_jobs",
+      "tag": "operations",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {"name": "job_name", "type": "TEXT", "key": "pk"},
+        {"name": "description", "type": "TEXT"},
+        {"name": "started_at", "type": "TEXT"},
+        {"name": "completed_at", "type": "TEXT NULL"},
+        {"name": "processed_count", "type": "INTEGER"},
+        {"name": "remaining_count", "type": "INTEGER"},
+        {"name": "notes", "type": "TEXT"}
+      ],
+      "sources": [{"path": "app/db.py", "line": 135, "end_line": 143}]
     }
   ],
   "relationships": [
@@ -163,23 +267,34 @@
     {"id": "evidence_reviewer", "from": "evidence", "to": "actors", "label": "reviewed by", "fromCardinality": "many", "fromOptional": true, "toCardinality": "one", "toOptional": true, "identifying": false, "variant": "dashed"},
     {"id": "events_claim", "from": "claim_events", "to": "claims", "label": "timeline for", "fromCardinality": "many", "toCardinality": "one"},
     {"id": "events_actor", "from": "claim_events", "to": "actors", "label": "performed by", "fromCardinality": "many", "toCardinality": "one"},
-    {"id": "audit_actor", "from": "audit_log", "to": "actors", "label": "attributed to", "fromCardinality": "many", "toCardinality": "one"}
+    {"id": "audit_actor", "from": "audit_log", "to": "actors", "label": "attributed to", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "fnol_claim", "from": "fnol_submissions", "to": "claims", "label": "accepted as", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "payment_claim", "from": "payment_instructions", "to": "claims", "label": "queued for", "fromCardinality": "many", "toCardinality": "one"}
   ],
   "cards": [
     {
-      "dot": "cyan",
-      "title": "Frozen decision context",
-      "items": ["claims.coverage_snapshot_json copies policy coverage at first notice", "Later policy-mirror changes do not rewrite that snapshot"]
+      "dot": "rose",
+      "title": "History cannot be replaced",
+      "items": [
+        "claims.coverage_snapshot_json persists both legacy and current generations.",
+        "Decided claims, events, audit rows, and older references remain append-only evidence."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Compatibility and operations",
+      "items": [
+        "fnol_submissions stores the canonical request digest and retry/conflict counters.",
+        "mirror tables preserve sequence and quarantine evidence; backfill_jobs exposes paused migration state."
+      ]
     },
     {
       "dot": "emerald",
-      "title": "Append-only evidence",
-      "items": ["Evidence text retains its SHA-256 checksum", "Reviewer outcomes add status, actor, time, events, and audit records"]
-    },
-    {
-      "dot": "rose",
-      "title": "Authority evidence",
-      "items": ["Actor foreign keys identify creators, assignees, reviewers, and event owners", "audit_log stores normalized mutation details in the same transaction"]
+      "title": "Delivery semantics",
+      "items": [
+        "payment_instructions is committed with an approved claim before delivery begins.",
+        "dispatch_attempts and status reveal restart pressure; the downstream consumer dedupes by instruction_id."
+      ]
     }
   ]
 }
