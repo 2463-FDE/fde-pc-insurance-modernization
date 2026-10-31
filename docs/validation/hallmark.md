@@ -14,6 +14,6 @@ node .local-tools/hallmark/sloplint.mjs \
 
 `.local-tools/hallmark/` is an ignored, pinned validation utility rather than an application dependency. The committed renderer uses an isolated disposable SQLite database and FastAPI's in-process test client. It makes no browser or network request.
 
-Expected result: nine composed pages, with `0 FAIL`, `0 REFLEX`, and `0 WARN`.
+Expected result: ten composed pages, with `0 FAIL`, `0 REFLEX`, and `0 WARN`.
 
 This is static composed-page lint, not browser acceptance evidence. The separately contained real-browser matrix is recorded in [browser-matrix.md](browser-matrix.md).

@@ -21,7 +21,7 @@ The fixture is deliberately domain-light so a payments team can inherit evidence
 - `compatibilityStatus`: `example-only-not-tested`
 - decision titles, evaluation baselines, portable graph patterns, and SHA-256-bound source evidence
 
-The projection preserves `handoff/example-engineering-evidence.json` as the richer producer truth. `example-only-not-tested` means the source project validated the shape locally; it does not claim that the payments owner accepted it.
+The projection preserves `handoff/example-engineering-evidence.json` as the richer producer truth. The depth-phase export SHA-256 is `4635e36e7ee576e592e99cb0f9899f6eb47b5c95cf6da01a943a35980c5c1b4a`; every listed evidence digest is validated by `tests/test_handoff.py`. `example-only-not-tested` means the source project validated the shape and source bytes locally; it does not claim that the payments owner accepted the exact export.
 
 ## Consumer behavior
 
@@ -29,4 +29,4 @@ The team repository may independently validate `handoff/payments-insurance-evide
 
 ## Alignment status
 
-The producer manifest remains `engineering-evidence/v1`. The committed payments projection matches the consumer's existing `contractVersion: 1.0` shape rather than replacing either contract. Any acceptance or change to `compatibilityStatus` belongs to the payments owner after its own validation.
+The producer manifest remains `engineering-evidence/v1`. The committed payments projection matches the consumer's existing `contractVersion: 1.0` shape rather than replacing either contract. It now carries all five accepted decisions and executable compatibility/outbox evidence. Any acceptance or change to `compatibilityStatus` belongs to the payments owner after validating the exact export hash above; producer completion does not rewrite consumer history.
