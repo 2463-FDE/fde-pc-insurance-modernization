@@ -1,6 +1,6 @@
 # Optional cloud teaching paths
 
-Local execution is the only baseline. These mappings preserve the curriculum’s AWS, GCP, and Both paths without provisioning resources, making live model calls, or claiming equivalent service behavior.
+Local execution is the only baseline. These mappings preserve the curriculum’s AWS, GCP, and Both paths without provisioning resources or claiming equivalent service behavior. Live model calls go only through the FDE program gateway (`docs/model-access.md`).
 
 | Week | Local baseline | AWS path | GCP path | Both path |
 | --- | --- | --- | --- | --- |
@@ -12,4 +12,4 @@ Local execution is the only baseline. These mappings preserve the curriculum’s
 
 ## Safety
 
-No Terraform, Ansible, cloud CLI, hosted service, credential, provider SDK, model endpoint, or email sender is required by this repository. A learner may add optional profiles only when their task calls for them. Instructions must stop at plan, configuration, or mock/evaluation boundaries unless a separately authorized environment exists.
+No Terraform, Ansible, cloud CLI, hosted service, cloud credential, or email sender is required by this repository. The only model endpoint is the FDE program gateway, reached with the learner's own gateway key. A learner may add optional profiles only when their task calls for them. Instructions must stop at plan, configuration, or mock/evaluation boundaries unless a separately authorized environment exists.

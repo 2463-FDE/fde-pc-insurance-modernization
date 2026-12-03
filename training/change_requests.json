@@ -1,28 +1,34 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "fictional": true,
   "requests": [
     {
       "id": "JVM-101",
       "week": 1,
       "title": "Put a budgeted model gateway behind claim summaries",
-      "request": "The claims director wants a concise evidence summary before morning review, but the starter must remain useful when no provider is configured.",
+      "request": "The claims director wants a concise, model-written evidence summary before morning review. The starter must stay useful when no model key is set.",
       "business_pressure": "Supervisors are manually reading every evidence note before assigning work, and surge mornings after a wind event double the queue.",
       "inherited_constraint": "The current deterministic gateway is extractive. Summaries must handle both coverage snapshot generations: a generation-1 claim can carry a 'Not migrated' limit the summary must not invent a number for. The legacy case reference (AS400-*) cannot leave the server, and no model may change claim state.",
       "service_seam": "app.modernization.contracts.ModelGateway",
-      "local_evidence": "Use synthetic claim fixtures including JVM-CL-250871 and JVM-CL-250902 (generation-1 snapshots, one unmigrated limit), record provider/model/version/unit counts/cost estimates, and prove the deterministic fallback.",
+      "local_evidence": "Use synthetic claim fixtures including JVM-CL-250871 and JVM-CL-250902 (generation-1 snapshots, one unmigrated limit), record provider/model/version/unit counts/cost estimates, and show one live summary and one forced fallback.",
       "acceptance_boundaries": [
-        "Keep the local rules provider as the default and test it without credentials.",
+        "Before coding, write a one-page spec in your fork (goal, acceptance checks, out of scope, small steps) and keep it current every week.",
+        "Call Claude Haiku through the FDE program model gateway with your personal key read from the FDE_GATEWAY_KEY environment variable; never commit, print, or log the key.",
+        "Keep the local rules provider as the fallback and in tests, so the suite passes with no key and no network.",
         "Return validated structured output with a prompt version and explicit fallback signal.",
         "Summaries of generation-1 claims must state the unmigrated-limit gap, never a fabricated amount.",
-        "Enforce a per-request output ceiling, retry/backoff policy, and a feature budget record.",
-        "Document AWS, GCP, and parity-check mappings without making live provider calls.",
+        "Enforce a per-request output ceiling, a retry/backoff policy that honors the gateway's 429 and x-should-retry signals, and a feature budget record.",
+        "Write a short AWS and GCP parity memo (Bedrock, Vertex AI) instead of building those paths.",
         "Do not expose policyholder fields or AS400 case references beyond the minimum synthetic context required."
       ],
       "coaching_prompts": [
         "Which failures belong in the gateway and which belong in the caller?",
         "How will you prove a fallback happened rather than silently presenting it as model output?",
         "What should a summary say about a limit that never left Polaris?"
+      ],
+      "stretch": [
+        "Add a provider-swap test that keeps the suite green.",
+        "Score 10 live summaries against their evidence and note each miss."
       ]
     },
     {
@@ -37,31 +43,36 @@
       "acceptance_boundaries": [
         "Build a reproducible ingestion and chunking path over the synthetic corpus, preserving migration provenance and the missing-checksum flag as metadata.",
         "Use Chroma locally with persistent and ephemeral modes documented honestly.",
-        "Return evidence citations and reject cross-claim leakage.",
-        "Compare at least two retrieval strategies and one reranking choice.",
+        "Write cited answers with Claude Haiku through the FDE program model gateway; return evidence citations and reject cross-claim leakage.",
+        "Compare at least two retrieval strategies.",
         "Show at least one evaluation case where the migration prefix would pollute retrieval if ingested naively.",
+        "Expose retrieval as a function the Week 3 assistant can call as a tool.",
         "Preserve optional ECS/GKE and BigQuery/Vertex AI Search mappings as later profiles only."
       ],
       "coaching_prompts": [
         "Which chunk boundary preserves the claim fact the current baseline loses?",
         "What negative case proves metadata filtering is not cosmetic?",
         "Should a migrated record with no checksum rank the same as a verified one, and who decides?"
+      ],
+      "stretch": [
+        "Add one reranker and show whether it changes the miss set."
       ]
     },
     {
       "id": "JVM-303",
       "week": 3,
-      "title": "Add a bounded adjuster assistant with inspectable tools",
-      "request": "The technical lead wants one agent that identifies missing evidence and drafts a next-step note. It must never decide a claim or widen its own authority.",
+      "title": "Add a bounded adjuster helper that finds, answers, and drafts",
+      "request": "Adjusters want a Loss Desk helper they can chat with. It finds and opens the right claim, evidence item, or work queue, answers from the claim's evidence, and drafts an evidence request. It must never decide coverage or a claim or widen its own authority.",
       "business_pressure": "Adjusters spend time comparing the same coverage, evidence, and state fields before requesting one more item.",
       "inherited_constraint": "The starter exposes two read-only tool schemas, server permissions remain authoritative, and every tool call needs an audit correlation. Claims created by the FNOL partner bridge are attributed to a system actor, and a tool reading a generation-1 claim will see 'Not migrated' limits the assistant must surface rather than guess around.",
       "service_seam": "app.modernization.local_baseline.TOOL_SPECS",
-      "local_evidence": "Replay a synthetic claim run from traces, including one bridge-created claim and one generation-1 claim, and show tool error, retry, confidence, and human-approval behavior.",
+      "local_evidence": "Replay a synthetic claim run from traces, including one bridge-created claim and one generation-1 claim, and report four metrics: task success, right tool, approval followed, and correct refusal.",
       "acceptance_boundaries": [
-        "Use LangChain v1 single-agent patterns and justify the selected pattern.",
-        "Validate tool inputs against explicit schemas and preserve idempotency.",
+        "Run one LangChain v1 single agent on Claude Haiku through the FDE program model gateway and justify the selected pattern; tests use a scripted fake model.",
+        "Give it navigation tools that return links, the Week 2 retrieval as a tool, and a drafting tool; validate tool inputs against explicit schemas and preserve idempotency.",
         "Require human approval before any drafted request becomes a claim event.",
         "Surface unmigrated generation-1 limits as an explicit gap in the draft, never as an estimated figure.",
+        "Refuse coverage or claim decisions and out-of-scope asks with a hand-off to a person; server permissions stay authoritative.",
         "Emit structured logs and OpenTelemetry-compatible spans with no synthetic PII in attributes.",
         "Keep MCP resources and tools scoped to the same server authorization rules."
       ],
@@ -69,29 +80,38 @@
         "What happens when a tool returns a valid empty result?",
         "Where is the final authority checked if the model asks for a forbidden action?",
         "Which trace attributes help replay without copying evidence text?"
+      ],
+      "stretch": [
+        "Write a short retro on the Claude Code hooks you used while building it.",
+        "Map the trace placement to one cloud's tracing service."
       ]
     },
     {
       "id": "JVM-404",
       "week": 4,
       "title": "Coordinate catastrophe intake without a chatty agent swarm",
-      "request": "A simulated wind event creates several related claims through the legacy bridge. The lead asks for coordinated intake, evidence triage, and assignment with a durable human interruption.",
+      "request": "A simulated wind event creates several related claims through the legacy bridge. The lead asks for coordinated intake, evidence triage, and assignment with a durable human interruption. Unlike the Week 3 helper, which waits for a person, this workflow runs on its own and stops only at set checkpoints.",
       "business_pressure": "Run `uv run python -m scripts.pressure surge` to reproduce the morning: duplicate bridge retries, a payload-drift conflict, a retired cause code, and an expired policy arrive together while the single-claim flow stays manual.",
       "inherited_constraint": "One modular application remains the deployment unit. The FNOL bridge dedupes on submissionId and the v1 acknowledgement contract is pinned by golden tests; orchestration must sit behind that contract, not replace it. The payment outbox is at-least-once with consumer-side dedupe, which is the same durability discipline a resumable workflow needs. The starter includes no orchestration runtime and no hidden background workers.",
       "service_seam": "app.modernization.contracts.WorkflowCheckpointStore",
-      "local_evidence": "Demonstrate conditional routing, checkpoint recovery, token-budget limits, provider swap, and a human resume path on the replayed surge fixtures, including the payload-drift conflict as a human-escalation branch.",
+      "local_evidence": "Demonstrate conditional routing, checkpoint recovery after a kill, token-budget limits, and a human resume path on the replayed surge fixtures, including the payload-drift conflict as a human-escalation branch.",
       "acceptance_boundaries": [
-        "Defend LangGraph, CrewAI Flow, or a smaller alternative against the actual workflow.",
+        "Build a typed LangGraph state graph of three or four nodes on Claude Haiku through the FDE program model gateway; a short note defends it against a smaller alternative.",
         "Use typed shared state and structural handoffs rather than conversation transcripts.",
-        "Bound retries, fan-out, recursion, and per-agent token budgets.",
+        "Bound retries, fan-out, recursion, and per-node token budgets.",
         "Persist checkpoints locally and prove resume after interruption, mirroring the outbox dispatcher’s crash-after rehearsal.",
+        "Pause at one human interrupt for the drifted RB-7731 call and resume from it.",
         "Keep the v1 bridge contract tests green; the surge replay must produce identical acknowledgements before and after orchestration.",
-        "Correlate traces across every worker and preserve the deterministic no-provider path."
+        "Correlate traces across every node and keep a deterministic fake-model path for tests."
       ],
       "coaching_prompts": [
         "Which step truly needs an agent rather than a function?",
         "What state must survive a process restart?",
         "The drifted second call for RB-7731 reports worse damage. Who should see that, and through which state?"
+      ],
+      "stretch": [
+        "Swap the model provider and rerun the golden tests.",
+        "Compare the same flow in CrewAI Flow in a written note."
       ]
     },
     {
@@ -107,14 +127,17 @@
         "Design labels, relationships, properties, constraints, and indexes before import, deciding explicitly how bridge submissions, payment instructions, and extract lineage enter the model.",
         "Run Neo4j locally in an optional profile and keep the application usable without it.",
         "Test variable-length and filtered Cypher paths against synthetic cases.",
+        "Give the Week 3 helper or the Week 4 triage a related-claims graph tool, and show it answering the Alder Fork path question on Claude Haiku through the FDE program model gateway.",
         "Compare Chroma plus Neo4j context with each store alone.",
-        "Represent snapshot generation and the unmigrated sentinel honestly rather than coercing them into one shape.",
-        "Document self-managed and Aura deployment topology without provisioning either."
+        "Represent snapshot generation and the unmigrated sentinel honestly rather than coercing them into one shape."
       ],
       "coaching_prompts": [
         "Which business rule belongs in the graph and which remains application logic?",
         "What query would expose a poor relationship direction?",
         "How will you detect an expensive context-assembly path before an agent calls it?"
+      ],
+      "stretch": [
+        "Document self-managed and Aura deployment topology without provisioning either."
       ]
     }
   ]

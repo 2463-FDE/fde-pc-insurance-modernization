@@ -42,6 +42,14 @@ def test_change_requests_cover_weeks_one_through_five():
     assert all(item["acceptance_boundaries"] and item["coaching_prompts"] for item in requests)
 
 
+def test_change_requests_route_live_models_through_the_gateway():
+    payload = json.loads((TRAINING_DIR / "change_requests.json").read_text())
+    text = json.dumps(payload["requests"])
+    assert "without making live provider calls" not in text
+    assert "FDE_GATEWAY_KEY" in text
+    assert all(item.get("stretch") for item in payload["requests"])
+
+
 def test_delayed_threads_are_bounded_and_formative():
     payload = json.loads((TRAINING_DIR / "stakeholder_threads.json").read_text())
     assert payload["fictional"] is True
