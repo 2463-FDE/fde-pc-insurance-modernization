@@ -5,7 +5,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 - Keep execution local: `uv sync --locked --group dev`, `uv run python -m scripts.reset_db`, then `uv run python run.py` on `127.0.0.1:8765`.
 - Validate with `uv run ruff check .`, `uv run ruff format --check .`, and `uv run pytest`.
 - Treat `app/domain.py` and `docs/roles-and-security.md` as the authority for role and human-decision boundaries; UI visibility never replaces server checks.
-- Seed state is fictional and deterministic. Do not add production credentials, external model calls, outbound messaging, or insurance records.
+- Seed state is fictional and deterministic. Do not add production credentials, outbound messaging, or insurance records. Live model calls go only through the FDE program gateway with the learner's `FDE_GATEWAY_KEY` read from the environment (`docs/model-access.md`); tests stay offline on the local or fake provider.
 - Modernization work belongs behind `app/modernization/contracts.py`; preserve the explicit limitations in `docs/teaching-debt.md` until the owning change request is implemented.
 - Refresh `.ua/knowledge-graph.json`, `docs/UA_ONBOARDING.md`, and `.archify/` artifacts when architecture-relevant files change.
 

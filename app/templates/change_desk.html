@@ -8,6 +8,7 @@
     <p>{{ item.request }}</p>
     <dl class="change-facts"><div><dt>Business pressure</dt><dd>{{ item.business_pressure }}</dd></div><div><dt>Inherited constraint</dt><dd>{{ item.inherited_constraint }}</dd></div><div><dt>Service seam</dt><dd><code>{{ item.service_seam }}</code></dd></div><div><dt>Local evidence</dt><dd>{{ item.local_evidence }}</dd></div></dl>
     <details><summary>Acceptance boundaries</summary><ul>{% for boundary in item.acceptance_boundaries %}<li>{{ boundary }}</li>{% endfor %}</ul></details>
+    {% if item.stretch %}<details><summary>Stretch (optional)</summary><ul>{% for extra in item.stretch %}<li>{{ extra }}</li>{% endfor %}</ul></details>{% endif %}
     <details><summary>Formative coaching prompts</summary><ul>{% for prompt in item.coaching_prompts %}<li>{{ prompt }}</li>{% endfor %}</ul></details>
   </article>
   {% endfor %}

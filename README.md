@@ -6,7 +6,7 @@ Loss Desk is a functioning inherited modular monolith, not a blank AI demo. A se
 
 ## Run locally
 
-Requirements: Python 3.12+ and [`uv`](https://docs.astral.sh/uv/). Docker, Node, cloud credentials, model credentials, email, and global installs are not required.
+Requirements: Python 3.12+ and [`uv`](https://docs.astral.sh/uv/). Docker, Node, cloud credentials, email, and global installs are not required. Model features call Claude Haiku through the FDE program gateway when you set your personal `FDE_GATEWAY_KEY`; without it, everything runs on local fallbacks. See [`docs/model-access.md`](docs/model-access.md).
 
 ```bash
 uv sync --locked --group dev
